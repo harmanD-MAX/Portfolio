@@ -14,6 +14,8 @@ import { ChevronDown, Github } from "lucide-react";
 
 import { profile } from "@/lib/site-data";
 
+import { XpBrand } from "./xp-mark";
+
 import { XP_SECTIONS, XP_STORAGE_KEY, type XpMode } from "./expo-data";
 
 /* ───────────── mode store (html[data-xp] is the source of truth) ───────────── */
@@ -627,8 +629,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         {/* Top bar */}
         <header className="xp-top">
           <Link href="/" className="xp-brand" aria-label="Portfolio home">
-            <span className="xp-brand-mark">h_</span>
-            <span className="xp-brand-season">Portfolio &apos;26</span>
+            <XpBrand />
           </Link>
           <nav className="xp-top-links" aria-label="Primary">
             <div style={{ position: "relative" }} className="xp-hide-sm">

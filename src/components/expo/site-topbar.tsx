@@ -3,13 +3,14 @@ import { Github } from "lucide-react";
 
 import { profile } from "@/lib/site-data";
 
+import { XpBrand } from "./xp-mark";
+
 /** Top bar for pages outside the home page (blog), matching the home page's. */
 export function SiteTopBar() {
   return (
     <header className="xp-top xp-top-solid">
       <Link href="/" className="xp-brand" aria-label="Portfolio home">
-        <span className="xp-brand-mark">h_</span>
-        <span className="xp-brand-season">Portfolio &apos;26</span>
+        <XpBrand />
       </Link>
       <nav className="xp-top-links" aria-label="Primary">
         <Link href="/">Index</Link>

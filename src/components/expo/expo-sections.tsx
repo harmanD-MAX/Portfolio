@@ -43,7 +43,6 @@ function Section({
   stat?: [string, string];
 }) {
   const idx = XP_SECTIONS.findIndex((s) => s.id === id);
-  const chapters = XP_SECTIONS.length - 1;
   return (
     <section
       id={id}
@@ -58,10 +57,6 @@ function Section({
         {title && (
           <div className="xp-block xp-reveal xp-title-block" data-xp-block>
             <div>
-              <p className="xp-mono xp-chapter">
-                Chapter {String(idx).padStart(2, "0")} /{" "}
-                {String(chapters).padStart(2, "0")}
-              </p>
               <h2 id={`${id}-title`} className="xp-title">
                 {title}
               </h2>
@@ -87,7 +82,7 @@ function Section({
 function NowCard() {
   const lines: [string, string][] = [
     ["whoami", "Backend & infrastructure engineer · CS @ UAlberta"],
-    ["now", "Contributing Go to Meshery (CNCF)"],
+    ["now", "In Google team matching · contributing to Meshery"],
     ["shipped", "UNTAPPED backend · 500+ users across Alberta"],
     ["stack", "Go · Java · C++ · Python · Kubernetes"],
     ["next", "Summer 2027 internship — backend / infra"],
@@ -122,16 +117,35 @@ const MILESTONES: [string, string][] = [
   ["Jan 2026", "First Go PRs to Volcano, a CNCF scheduler"],
   ["Jan–Apr 2026", "Backend intern at La Connexional, shipping UNTAPPED"],
   ["Oct 2026", "Contributing to Meshery (CNCF)"],
-  ["Summer 2027", "Next: a backend or infrastructure team"],
+  ["Nov 2026", "3 Meshery PRs merged · in Google team matching"],
 ];
 
-const CHAPTERS: [string, string][] = [
-  ["About", "Backend first"],
-  ["Experience", "Open source & industry"],
-  ["Skills", "From product to the metal"],
-  ["Projects", "Things I built"],
-  ["Writing", "Notes from the road"],
-  ["Contact", "Say hello"],
+/** Where my experience maps onto the Google teams I'm matching with. */
+const FIT: { team: string; focus: string; points: string[] }[] = [
+  {
+    team: "Gmail",
+    focus: "Reliable backends under real traffic",
+    points: [
+      "Auth, OAuth, password reset and idempotent payment flows in production (UNTAPPED, 500+ users)",
+      "Root-caused a Redis pipeline failure under LRU memory pressure in Volcano, with a regression test",
+    ],
+  },
+  {
+    team: "Google Workspace",
+    focus: "Collaborative products and APIs",
+    points: [
+      "REST APIs in Spring Boot and ASP.NET Core, scheduled jobs and event hooks",
+      "Real-time sync with Firebase and Firestore across web and Android clients",
+    ],
+  },
+  {
+    team: "Google Cloud",
+    focus: "Kubernetes-native infrastructure in Go",
+    points: [
+      "Go contributions to two CNCF projects: the Volcano scheduler and Meshery",
+      "Timeouts and context propagation for Kubernetes cluster discovery (Meshery #23812)",
+    ],
+  },
 ];
 
 /** A feature "slab": square-marked title, lede, actions, then a large visual. */
@@ -250,12 +264,36 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
       <Section id="home" hero>
         {/* Expo mode opens like a story… */}
         <div className="xp-block xp-expo-only" data-xp-block>
-          <p className="xp-mono xp-chapter">A portfolio in six chapters</p>
-          <p className="xp-statement">I like the parts nobody sees.</p>
-          <p className="xp-lede" style={{ color: "#fff" }}>
-            A drive through the systems, open source and products I&apos;ve
-            built — backend and infrastructure, from Edmonton, Canada.
+          <p className="xp-mono xp-kicker">Google team matching · 2026</p>
+          <p className="xp-statement">
+            I&apos;m in Google&apos;s team match.
+            <br />
+            Here&apos;s where I fit.
           </p>
+          <p className="xp-lede" style={{ color: "#fff" }}>
+            I build distributed, cloud-native backends in Go, Java and C++.
+            I&apos;m looking for a distributed systems, cloud or backend team in
+            Gmail, Google Workspace or Google Cloud.
+          </p>
+        </div>
+        <div
+          className="xp-block xp-expo-only"
+          data-xp-block
+          data-xp-callout="Where I'd fit"
+        >
+          <ul className="xp-fit">
+            {FIT.map((f) => (
+              <li key={f.team}>
+                <span className="xp-mono">{f.focus}</span>
+                <b>{f.team}</b>
+                <ul>
+                  {f.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
         </div>
         <div
           className="xp-block xp-expo-only"
@@ -271,25 +309,6 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
             ))}
           </ol>
         </div>
-        <div
-          className="xp-block xp-expo-only"
-          data-xp-block
-          data-xp-callout="The road ahead"
-        >
-          <ol className="xp-chapters">
-            {CHAPTERS.map(([name, line], i) => (
-              <li key={name}>
-                <a href={`#${name.toLowerCase()}`}>
-                  <span className="xp-mono">
-                    Chapter {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <b>{name}</b>
-                  <em>{line}</em>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
 
         {/* …flat mode opens with a classic introduction. */}
         <div className="xp-block xp-flat-only" data-xp-block>
@@ -297,7 +316,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
             className="xp-mono"
             style={{ margin: "0 0 14px", color: "rgba(255,255,255,.75)" }}
           >
-            CS @ University of Alberta · {profile.location}
+            CS @ University of Alberta · In Google team matching
           </p>
           <h1 className="xp-hero-name">Harmanpreet Singh</h1>
           <p className="xp-lede" style={{ marginTop: 18, color: "#fff" }}>
@@ -416,7 +435,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
             },
             {
               title: "Open to Summer 2027",
-              text: "Looking for backend, infrastructure or platform internships. Based in Edmonton, Canada.",
+              text: "In Google team matching, looking for a distributed systems, cloud or backend team.",
             },
           ]}
         />
@@ -637,7 +656,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
       <Section
         id="contact"
         title="Contact"
-        stat={["Open to Summer 2027", profile.location]}
+        stat={["Open to Summer 2027", "In Google team matching"]}
       >
         <Feature
           title="Let's build something that holds up"
