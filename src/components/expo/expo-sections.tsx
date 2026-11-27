@@ -56,10 +56,7 @@ function Section({
     >
       <div className="xp-section-inner">
         {title && (
-          <div
-            className="xp-block xp-reveal xp-title-block"
-            data-xp-block
-          >
+          <div className="xp-block xp-reveal xp-title-block" data-xp-block>
             <div>
               <h2 id={`${id}-title`} className="xp-title">
                 {title}
@@ -86,34 +83,34 @@ const MILESTONES: [string, string][] = [
   ["2025", "GeoScope wins the Google Maps Platform Hackathon"],
   ["Jan 2026", "First Go PRs to Volcano, a CNCF scheduler"],
   ["Jan–Apr 2026", "Backend intern at La Connexional, shipping UNTAPPED"],
-  ["Oct 2026", "Contributing to Meshery (CNCF)"],
-  ["Nov 2026", "3 Meshery pull requests merged"],
+  ["Oct 2026", "Started contributing to Meshery (CNCF)"],
+  ["Now", "Working on Meshery’s Go server and UI"],
 ];
 
-/** Kinds of problems I want to work on, and where I'm already working on them. */
+/** The range so far: where I've already shipped, across the stack. */
 const FIT: { theme: string; draw: string; doing: string[] }[] = [
   {
-    theme: "Infrastructure as a shared service",
-    draw: "Running containers, schedulers and accelerators for many tenants at once — reliable, fair, and fast to scale.",
+    theme: "Infrastructure",
+    draw: "Schedulers, Kubernetes tooling and the plumbing other teams build on.",
     doing: [
       "Go contributions to two CNCF projects: the Volcano scheduler and Meshery",
-      "Timeouts and context propagation for Kubernetes cluster discovery (Meshery #23812)",
+      "Timeouts and context propagation for Kubernetes cluster discovery in Meshery",
     ],
   },
   {
-    theme: "Real-time collaboration",
-    draw: "Products where many people work on the same thing at once, and every change has to converge.",
-    doing: [
-      "REST APIs in Spring Boot and ASP.NET Core, scheduled jobs and event hooks",
-      "Real-time sync with Firebase and Firestore across web and Android clients",
-    ],
-  },
-  {
-    theme: "Messaging and data that never go down",
-    draw: "Storing, delivering and protecting people's data at huge scale, where an outage is never an option.",
+    theme: "Backends",
+    draw: "Services and APIs that handle real users, real money and real failures.",
     doing: [
       "Auth, OAuth and idempotent payment flows in production (UNTAPPED, 500+ users)",
-      "Root-caused a Redis pipeline failure under memory pressure in Volcano, with a regression test",
+      "ArenaNet: a C++20 async TCP backend with matchmaking and ELO rankings",
+    ],
+  },
+  {
+    theme: "Products & AI",
+    draw: "End-to-end products, from Android apps to AI tools people actually use.",
+    doing: [
+      "Lyra: an AI vocal studio built on diffusion-based voice conversion",
+      "GeoScope: winner of the Google Maps Platform Hackathon 2025",
     ],
   },
 ];
@@ -234,32 +231,29 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
       <Section id="home" hero>
         {/* Expo mode opens like a story… */}
         <div className="xp-block xp-expo-only" data-xp-block>
-          <p className="xp-mono xp-kicker">
-            Distributed systems · Cloud · Backend
-          </p>
+          <p className="xp-mono xp-kicker">Open to any team · any stack</p>
           <p className="xp-statement">
             I build the systems
             <br />
             that stay up when everyone shows up.
           </p>
           <p className="xp-lede" style={{ color: "#fff" }}>
-            My work lives where scale gets hard: schedulers that place work
-            across clusters, services that sync in real time, and backends that
-            can&apos;t afford to drop a request. Here&apos;s the work I want to
-            do, and where I&apos;m already doing it.
+            Infrastructure, backends, mobile or AI — I go where the hard
+            problems are, learn the stack fast, and ship work that holds up in
+            production. Here&apos;s the range so far.
           </p>
         </div>
         <div
           className="xp-block xp-expo-only"
           data-xp-block
-          data-xp-callout="The work I want to do"
+          data-xp-callout="The range so far"
         >
           <ul className="xp-fit">
             {FIT.map((f) => (
               <li key={f.theme}>
                 <b>{f.theme}</b>
                 <p className="xp-fit-draw">{f.draw}</p>
-                <span className="xp-mono">Where I&apos;m doing it</span>
+                <span className="xp-mono">Where I&apos;ve done it</span>
                 <ul>
                   {f.doing.map((pt) => (
                     <li key={pt}>{pt}</li>

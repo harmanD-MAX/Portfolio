@@ -111,7 +111,7 @@ export const experiences: ExperienceEntry[] = [
     logo: "/assets/logos/meshery.svg",
     mergedPrs: { source: "meshery", label: "Meshery" },
     bullets: [
-      "Contributing to Meshery, the CNCF cloud-native manager for designing, deploying and operating Kubernetes infrastructure — 3 pull requests merged across its Go server and UI within weeks of starting.",
+      "Contributing to Meshery, the CNCF cloud-native manager for designing, deploying and operating Kubernetes infrastructure — with pull requests merged across its Go server and UI within weeks of starting.",
       "Hardened Kubernetes cluster discovery with timeout bounds and context propagation, so slow or unreachable clusters don't hang discovery (#23812).",
       "Deduplicated connection transfer lists and fixed active-environment state in the Meshery UI (#23820).",
       "Ship through Meshery's review process with CNCF maintainers: scoped changes, clear descriptions and fixes that land.",

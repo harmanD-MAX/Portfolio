@@ -1024,9 +1024,6 @@ html:not([data-xp="expo"]) .xp-title {
 
 html[data-xp="expo"] .xp-title-block {
   padding-bottom: 22px;
-  /* inset from the road edge so the standing letters sit on the road */
-  padding-left: clamp(32px, 5vw, 88px);
-  padding-right: clamp(16px, 3vw, 48px);
 }
 .xp-fit-draw {
   margin: 4px 0 10px;

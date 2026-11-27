@@ -15,8 +15,7 @@ export function XpBrand() {
   return (
     <>
       <XpMark />
-      <span className="xp-brand-word">Portfolio</span>
-      <span className="xp-brand-season">Edition &apos;26</span>
+      <span className="xp-brand-word">Harman</span>
     </>
   );
 }
