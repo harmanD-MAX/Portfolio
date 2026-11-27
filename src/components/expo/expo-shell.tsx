@@ -378,7 +378,24 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         lastStripsKey = key;
         setStrips(next);
       }
-      spacer.style.height = `${ribbon.offsetHeight + vh * 0.7}px`;
+      // Stop scrolling when the end of the road reaches the bottom of the screen
+      // (instead of scrolling on into empty space). Find, by bisection, the curve
+      // position whose projection lands exactly on the bottom edge.
+      const c = curveRef.current;
+      const end = ribbon.offsetHeight;
+      const projY = (sv: number) => {
+        const q = sample(c, sv);
+        return c.camera + ((q.y - c.camera) * c.persp) / (c.persp - q.z);
+      };
+      let lo = -(c.persp * 0.85) / FLOOR_SIN; // stay in front of the camera
+      let hi = 0;
+      for (let i = 0; i < 40; i++) {
+        const mid = (lo + hi) / 2;
+        if (projY(mid) > vh) lo = mid;
+        else hi = mid;
+      }
+      const maxScroll = Math.max(0, end - c.bend + hi);
+      spacer.style.height = `${maxScroll + vh}px`;
       for (const it of items) sliceBlock(it);
       collectSlices();
       dirty = true;
