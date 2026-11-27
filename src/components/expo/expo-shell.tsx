@@ -1,0 +1,610 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import Link from "next/link";
+import { ChevronDown, Github } from "lucide-react";
+
+import { profile } from "@/lib/site-data";
+
+import { XP_FORMULAS, XP_SECTIONS, XP_STORAGE_KEY, type XpMode } from "./expo-data";
+import { XpWireframes } from "./expo-wireframes";
+
+/* ───────────── mode store (html[data-xp] is the source of truth) ───────────── */
+
+const listeners = new Set<() => void>();
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  return () => {
+    listeners.delete(cb);
+  };
+}
+function readMode(): XpMode {
+  return document.documentElement.dataset.xp === "expo" ? "expo" : "flat";
+}
+function writeMode(mode: XpMode) {
+  document.documentElement.dataset.xp = mode;
+  try {
+    window.localStorage.setItem(XP_STORAGE_KEY, mode);
+  } catch {
+    // storage blocked — mode still applies for this visit
+  }
+  listeners.forEach((l) => l());
+}
+
+type XpContextValue = { scrollToSection: (id: string) => void };
+const XpContext = createContext<XpContextValue>({ scrollToSection: () => {} });
+export const useXp = () => useContext(XpContext);
+
+/* ───────────── ribbon geometry ─────────────
+   Content is laid out as a normal column. In expo mode every block is moved
+   onto a curve: near the bottom of the screen it faces the viewer, above the
+   bend it tilts back like a floor, then rises again into a far wall. */
+
+const NEAR_TILT = (16 * Math.PI) / 180;
+const NEAR_COS = Math.cos(NEAR_TILT);
+const NEAR_SIN = Math.sin(NEAR_TILT);
+
+type Curve = {
+  vh: number;
+  bend: number; // screen y where the ribbon starts to tilt
+  camera: number; // screen y of the vanishing point
+  persp: number;
+  step: number;
+  y: Float32Array;
+  z: Float32Array;
+  a: Float32Array;
+};
+
+function buildCurve(vh: number): Curve {
+  const bend = vh * 0.6;
+  const camera = vh * 0.12;
+  const persp = 1050;
+  const L1 = vh * 0.5;
+  const L2 = L1 + vh * 1.35;
+  const L3 = L2 + vh * 0.9;
+  const AMAX = (66 * Math.PI) / 180;
+  const ease = (t: number) => t * t * (3 - 2 * t);
+  const alpha = (s: number) =>
+    s <= 0
+      ? NEAR_TILT
+      : s < L1
+        ? NEAR_TILT + (AMAX - NEAR_TILT) * ease(s / L1)
+        : s < L2
+          ? AMAX
+          : s < L3
+            ? AMAX * (1 - ease((s - L2) / (L3 - L2)))
+            : 0;
+  const step = 4;
+  const n = Math.ceil((L3 + vh * 3) / step);
+  const y = new Float32Array(n + 1);
+  const z = new Float32Array(n + 1);
+  const a = new Float32Array(n + 1);
+  y[0] = bend;
+  for (let i = 1; i <= n; i++) {
+    const am = alpha((i - 0.5) * step);
+    y[i] = y[i - 1] - Math.cos(am) * step;
+    z[i] = z[i - 1] - Math.sin(am) * step;
+    a[i] = alpha(i * step);
+  }
+  a[0] = NEAR_TILT;
+  return { vh, bend, camera, persp, step, y, z, a };
+}
+
+function sample(c: Curve, s: number) {
+  // Below the bend the ribbon keeps a gentle tilt, so it comes toward the viewer.
+  if (s <= 0) return { y: c.bend - s * NEAR_COS, z: -s * NEAR_SIN, a: NEAR_TILT };
+  const f = s / c.step;
+  const n = c.y.length - 1;
+  if (f >= n) return { y: c.y[n] - (s - n * c.step), z: c.z[n], a: 0 };
+  const i = Math.floor(f);
+  const t = f - i;
+  return {
+    y: c.y[i] + (c.y[i + 1] - c.y[i]) * t,
+    z: c.z[i] + (c.z[i + 1] - c.z[i]) * t,
+    a: c.a[i] + (c.a[i + 1] - c.a[i]) * t,
+  };
+}
+
+type Item = { el: HTMLElement; T: number; h: number; hidden: boolean; section: string; callout?: string; idx: number };
+type Strip = { top: number; h: number; color: string; tick?: number };
+
+function offsetWithin(el: HTMLElement, root: HTMLElement) {
+  let y = 0;
+  let n: HTMLElement | null = el;
+  while (n && n !== root) {
+    y += n.offsetTop;
+    n = n.offsetParent as HTMLElement | null;
+  }
+  return y;
+}
+
+const STRIP_H = 36;
+const TICK_EVERY = 500;
+const CALLOUTS = 4;
+
+/* ───────────── shell ───────────── */
+
+export function ExpoShell({ children }: { children: React.ReactNode }) {
+  const mode = useSyncExternalStore(subscribe, readMode, () => "flat" as XpMode);
+  const [active, setActive] = useState<string>(XP_SECTIONS[0].id);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [strips, setStrips] = useState<Strip[]>([]);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const ribbonRef = useRef<HTMLDivElement>(null);
+  const stripsRef = useRef<HTMLDivElement>(null);
+  const spacerRef = useRef<HTMLDivElement>(null);
+  const overlayRef = useRef<SVGSVGElement>(null);
+  const calloutRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const indexRef = useRef<HTMLDivElement>(null);
+  const formulaRefs = useRef<(HTMLElement | null)[]>([]);
+  const wireRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(active);
+  const curveRef = useRef<Curve | null>(null);
+  const sectionTops = useRef<{ id: string; top: number; h: number }[]>([]);
+
+  // Leave the document clean when navigating away (e.g. to /blog).
+  useEffect(() => {
+    const html = document.documentElement;
+    return () => {
+      delete html.dataset.xp;
+    };
+  }, []);
+
+  const readingLine = useCallback(() => {
+    if (readMode() === "expo") return (curveRef.current?.bend ?? window.innerHeight * 0.6) - 40;
+    return window.innerHeight * 0.35;
+  }, []);
+
+  const scrollToSection = useCallback(
+    (id: string) => {
+      const ribbon = ribbonRef.current;
+      const el = document.getElementById(id);
+      if (!ribbon || !el) return;
+      const top =
+        readMode() === "expo"
+          ? offsetWithin(el, ribbon) - readingLine() + 60
+          : el.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      setMenuOpen(false);
+    },
+    [readingLine],
+  );
+
+  /** Switch mode, keeping the reader on the same section. */
+  const toggleMode = useCallback(() => {
+    const ribbon = ribbonRef.current;
+    const next: XpMode = readMode() === "expo" ? "flat" : "expo";
+    const id = activeRef.current;
+    const el = document.getElementById(id);
+    let frac = 0;
+    if (el && ribbon) {
+      const line = window.scrollY + readingLine();
+      const top = readMode() === "expo" ? offsetWithin(el, ribbon) : el.getBoundingClientRect().top + window.scrollY;
+      frac = Math.min(1, Math.max(0, (line - top) / Math.max(1, el.offsetHeight)));
+    }
+    writeMode(next);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        if (!target || !ribbonRef.current) return;
+        const top =
+          next === "expo"
+            ? offsetWithin(target, ribbonRef.current)
+            : target.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: Math.max(0, top + frac * target.offsetHeight - readingLine()), behavior: "instant" });
+      }),
+    );
+  }, [readingLine]);
+
+  /* Active section tracking + flat-mode reveal (both modes). */
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const onScroll = () => {
+      const ribbon = ribbonRef.current;
+      if (!ribbon) return;
+      const line = window.scrollY + readingLine();
+      let current: string = XP_SECTIONS[0].id;
+      for (const s of XP_SECTIONS) {
+        const el = document.getElementById(s.id);
+        if (!el) continue;
+        const top = readMode() === "expo" ? offsetWithin(el, ribbon) : el.getBoundingClientRect().top + window.scrollY;
+        if (top <= line) current = s.id;
+      }
+      if (current !== activeRef.current) {
+        activeRef.current = current;
+        setActive(current);
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.08 },
+    );
+    root.querySelectorAll(".xp-reveal").forEach((el) => io.observe(el));
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      io.disconnect();
+    };
+  }, [readingLine, mode]);
+
+  /* Expo engine. */
+  useEffect(() => {
+    if (mode !== "expo") return;
+    const ribbon = ribbonRef.current;
+    const spacer = spacerRef.current;
+    if (!ribbon || !spacer) return;
+
+    let items: Item[] = [];
+    let stripItems: Item[] = [];
+    let dirty = true;
+    let raf = 0;
+    let lastStripsKey = "";
+
+    const measure = () => {
+      const vh = window.innerHeight;
+      curveRef.current = buildCurve(vh);
+      items = [...ribbon.querySelectorAll<HTMLElement>("[data-xp-block]")].map((el, idx) => ({
+        el,
+        T: offsetWithin(el, ribbon),
+        h: el.offsetHeight,
+        hidden: false,
+        section: el.closest<HTMLElement>("[data-xp-section]")?.id ?? "",
+        callout: el.dataset.xpCallout,
+        idx,
+      }));
+      const secs = [...ribbon.querySelectorAll<HTMLElement>("[data-xp-section]")].map((el) => ({
+        id: el.id,
+        top: offsetWithin(el, ribbon),
+        h: el.offsetHeight,
+        color: el.dataset.xpColor ?? "#222",
+      }));
+      sectionTops.current = secs;
+      const next: Strip[] = [];
+      for (const s of secs) {
+        for (let y = s.top; y < s.top + s.h; y += STRIP_H) {
+          const h = Math.min(STRIP_H, s.top + s.h - y) + 1;
+          const k = Math.ceil(y / TICK_EVERY) * TICK_EVERY;
+          next.push({ top: y, h, color: s.color, tick: k < y + h && k > 0 ? k : undefined });
+        }
+      }
+      const key = next.length + ":" + (next[next.length - 1]?.top ?? 0);
+      if (key !== lastStripsKey) {
+        lastStripsKey = key;
+        setStrips(next);
+      }
+      spacer.style.height = `${ribbon.offsetHeight + vh * 0.7}px`;
+      dirty = true;
+    };
+
+    const collectStrips = () => {
+      const layer = stripsRef.current;
+      if (!layer) return;
+      stripItems = [...layer.children].map((n, idx) => {
+        const el = n as HTMLElement;
+        return { el, T: Number(el.dataset.top), h: Number(el.dataset.h), hidden: false, section: "", idx };
+      });
+      dirty = true;
+    };
+
+    const place = (it: Item, c: Curve, sy: number) => {
+      const uTop = it.T - sy;
+      const uBot = uTop + it.h;
+      const sB = c.bend - uBot;
+      const p = sample(c, sB);
+      // projected screen y of the item's bottom and top, for culling
+      const scaleB = c.persp / (c.persp - p.z);
+      const yB = c.camera + (p.y - c.camera) * scaleB;
+      const off = uTop > c.vh + 40 || yB < -60;
+      if (off) {
+        if (!it.hidden) {
+          it.el.style.visibility = "hidden";
+          it.hidden = true;
+        }
+        return;
+      }
+      if (it.hidden) {
+        it.el.style.visibility = "";
+        it.hidden = false;
+      }
+      const a = sample(c, sB + it.h / 2).a;
+      it.el.style.transformOrigin = `50% ${c.camera - it.T}px`;
+      it.el.style.transform = `perspective(${c.persp}px) translate3d(0, ${(p.y - c.camera).toFixed(2)}px, ${p.z.toFixed(
+        2,
+      )}px) rotateX(${a.toFixed(4)}rad) translateY(${(c.camera - it.T - it.h).toFixed(2)}px)`;
+    };
+
+    const drawOverlay = (sy: number) => {
+      const svg = overlayRef.current;
+      if (!svg) return;
+      const vh = window.innerHeight;
+      const vw = window.innerWidth;
+      const candidates = items
+        .filter((it) => it.callout && !it.hidden)
+        .map((it) => ({ it, r: it.el.getBoundingClientRect() }))
+        .filter(({ r }) => r.top > 90 && r.top < vh * 0.78 && r.height > 20)
+        .sort((x, y) => Math.abs(x.r.top - vh * 0.4) - Math.abs(y.r.top - vh * 0.4))
+        .slice(0, CALLOUTS)
+        .sort((x, y) => x.r.top - y.r.top);
+
+      let d = "";
+      calloutRefs.current.forEach((label, i) => {
+        if (!label) return;
+        const c = candidates[i];
+        if (!c) {
+          label.style.opacity = "0";
+          return;
+        }
+        if (label.textContent !== c.it.callout) label.textContent = c.it.callout ?? "";
+        const leftRoom = c.r.left - 230;
+        const side = c.it.idx % 2 === 0 && leftRoom > 150 ? "l" : "r";
+        const w = Math.min(280, side === "l" ? leftRoom - 30 : vw - c.r.right - 70);
+        if (w < 120) {
+          label.style.opacity = "0";
+          return;
+        }
+        label.style.width = `${w}px`;
+        const lh = label.offsetHeight;
+        const anchorX = side === "l" ? c.r.left : c.r.right;
+        const anchorY = c.r.top + 8;
+        const lx = side === "l" ? c.r.left - 44 - w : c.r.right + 44;
+        const ly = Math.max(70, anchorY - lh - 26);
+        label.style.transform = `translate(${lx}px, ${ly}px)`;
+        label.style.textAlign = side === "l" ? "right" : "left";
+        label.style.opacity = "1";
+        const fromX = side === "l" ? lx + w : lx;
+        const fromY = ly + lh;
+        d += `M${fromX},${fromY} L${fromX + (side === "l" ? 24 : -24)},${fromY} L${anchorX},${anchorY} `;
+        d += `M${anchorX - 3},${anchorY} a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 `;
+      });
+
+      // Lines from the active index entry to the active section's visible blocks.
+      const dot = indexRef.current?.querySelector<HTMLElement>('[aria-current="true"] .xp-index-dot');
+      if (dot) {
+        const dr = dot.getBoundingClientRect();
+        const x0 = dr.right + 4;
+        const y0 = dr.top + dr.height / 2;
+        items
+          .filter((it) => !it.hidden && it.section === activeRef.current && it.callout)
+          .map((it) => it.el.getBoundingClientRect())
+          .filter((r) => r.top > 70 && r.top < vh - 40)
+          .slice(0, 4)
+          .forEach((r) => {
+            const x1 = r.left;
+            const y1 = r.top + 8;
+            const mx = x0 + (x1 - x0) * 0.55;
+            d += `M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1} `;
+          });
+      }
+      const path = svg.firstElementChild as SVGPathElement | null;
+      if (path) path.setAttribute("d", d);
+
+      // Backdrop motion: formula phases and floating wireframes follow the scroll.
+      formulaRefs.current.forEach((f, i) => {
+        if (f) f.textContent = `φ ${(((sy / 900 + i * 1.3) % 6.28) + 0.01).toFixed(2)}`;
+      });
+      if (wireRef.current) {
+        wireRef.current.style.setProperty("--xp-drift", `${Math.sin(sy / 900) * 26}px`);
+        wireRef.current.style.setProperty("--xp-spin", `${(sy / 60) % 360}deg`);
+      }
+    };
+
+    const frame = () => {
+      raf = requestAnimationFrame(frame);
+      if (!dirty) return;
+      dirty = false;
+      const c = curveRef.current;
+      if (!c) return;
+      const sy = window.scrollY;
+      for (const it of stripItems) place(it, c, sy);
+      for (const it of items) place(it, c, sy);
+      drawOverlay(sy);
+    };
+
+    const onScroll = () => {
+      dirty = true;
+    };
+    const ro = new ResizeObserver(() => {
+      measure();
+    });
+    ro.observe(ribbon);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure);
+
+    // Strip elements re-render after measure(); pick them up when they change.
+    const mo = new MutationObserver(collectStrips);
+    if (stripsRef.current) mo.observe(stripsRef.current, { childList: true });
+
+    // Keyboard users: bring a focused block to the reading line.
+    const onFocus = (e: FocusEvent) => {
+      const block = (e.target as HTMLElement).closest<HTMLElement>("[data-xp-block]");
+      const c = curveRef.current;
+      if (!block || !c) return;
+      const T = offsetWithin(block, ribbon);
+      const want = T - c.bend + 120;
+      if (Math.abs(window.scrollY - want) > 200) window.scrollTo({ top: Math.max(0, want) });
+    };
+    ribbon.addEventListener("focusin", onFocus);
+
+    raf = requestAnimationFrame(() => {
+      measure();
+      collectStrips();
+      frame();
+    });
+
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      mo.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      ribbon.removeEventListener("focusin", onFocus);
+      // Back to a normal document flow.
+      for (const it of [...items, ...stripItems]) {
+        it.el.style.transform = "";
+        it.el.style.transformOrigin = "";
+        it.el.style.visibility = "";
+      }
+      spacer.style.height = "";
+    };
+  }, [mode]);
+
+  const activeColor = XP_SECTIONS.find((s) => s.id === active)?.color ?? XP_SECTIONS[0].color;
+
+  return (
+    <XpContext.Provider value={{ scrollToSection }}>
+      <div ref={rootRef} className="xp" style={{ ["--xp-top-bg" as string]: activeColor }}>
+        {/* Expo backdrop: drafting grid, arcs, wireframes, formulas */}
+        <div className="xp-backdrop" aria-hidden>
+          <svg className="xp-arc" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <circle cx="12" cy="8" r="40" vectorEffect="non-scaling-stroke" />
+            <circle cx="12" cy="8" r="58" vectorEffect="non-scaling-stroke" />
+            <circle cx="92" cy="96" r="34" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <XpWireframes ref={wireRef} />
+          {XP_FORMULAS.map((f, i) => (
+            <div key={f.text} className="xp-formula" style={{ left: f.x, top: f.y }}>
+              {f.text}
+              <small
+                ref={(el) => {
+                  formulaRefs.current[i] = el;
+                }}
+              >
+                φ 0.00
+              </small>
+            </div>
+          ))}
+        </div>
+
+        {/* Top bar */}
+        <header className="xp-top">
+          <Link href="/" className="xp-brand" aria-label="Harmanpreet Singh — home">
+            <span className="xp-brand-mark">h_</span>
+            <span>Harmanpreet Singh</span>
+            <span className="xp-brand-season xp-hide-sm">Portfolio &apos;26</span>
+          </Link>
+          <nav className="xp-top-links" aria-label="Primary">
+            <div style={{ position: "relative" }} className="xp-hide-sm">
+              <button type="button" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
+                Index <ChevronDown size={16} aria-hidden />
+              </button>
+              {menuOpen && (
+                <div className="xp-menu xp-mono" role="menu">
+                  {XP_SECTIONS.map((s, i) => (
+                    <button key={s.id} type="button" role="menuitem" onClick={() => scrollToSection(s.id)}>
+                      <span>{s.label}</span>
+                      <span style={{ opacity: 0.5 }}>{String(i).padStart(2, "0")}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <Link href="/blog">Blog</Link>
+          </nav>
+          <div className="xp-top-right">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="xp-hide-sm" aria-label="GitHub">
+              <Github size={18} aria-hidden />
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="xp-hide-sm">
+              LinkedIn
+            </a>
+            <a href={`mailto:${profile.email}`} className="xp-pill-white">
+              Say hello
+            </a>
+          </div>
+        </header>
+
+        {/* Left index */}
+        <div ref={indexRef} className="xp-index xp-mono" aria-label="Sections">
+          {XP_SECTIONS.map((s) => (
+            <button key={s.id} type="button" aria-current={active === s.id} onClick={() => scrollToSection(s.id)}>
+              <span>{s.label}</span>
+              <span className="xp-index-dot" aria-hidden />
+            </button>
+          ))}
+        </div>
+
+        {/* Content: a normal column in flat mode, a 3D ribbon in expo mode */}
+        <div className="xp-stage">
+          <div ref={stripsRef} className="xp-strips" aria-hidden>
+            {mode === "expo" &&
+              strips.map((s) => (
+                <div
+                  key={s.top}
+                  className="xp-strip"
+                  data-top={s.top}
+                  data-h={s.h}
+                  style={{ top: s.top, height: s.h, background: s.color }}
+                >
+                  {s.tick !== undefined && (
+                    <>
+                      <span className="xp-tick xp-tick-l" style={{ top: s.tick - s.top - 8 }}>
+                        {s.tick}
+                      </span>
+                      <span className="xp-tick xp-tick-r" style={{ top: s.tick - s.top - 8 }}>
+                        {s.tick}
+                      </span>
+                    </>
+                  )}
+                </div>
+              ))}
+          </div>
+          <div ref={ribbonRef} className="xp-ribbon">
+            {children}
+          </div>
+        </div>
+        <div ref={spacerRef} className="xp-spacer" aria-hidden />
+
+        {/* Callouts and leader lines (expo) */}
+        <div className="xp-overlay" aria-hidden>
+          <svg ref={overlayRef}>
+            <path d="" />
+          </svg>
+          {Array.from({ length: CALLOUTS }, (_, i) => (
+            <div
+              key={i}
+              className="xp-callout"
+              ref={(el) => {
+                calloutRefs.current[i] = el;
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Mode toggle */}
+        <button
+          type="button"
+          className="xp-toggle xp-mono"
+          onClick={toggleMode}
+          aria-label={mode === "expo" ? "Switch to flat reading mode" : "Switch to expo mode"}
+        >
+          <svg viewBox="0 0 28 28" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.2">
+            <path d="M14 3 L24 8.5 L24 19.5 L14 25 L4 19.5 L4 8.5 Z" />
+            <path d="M4 8.5 L14 14 L24 8.5 M14 14 L14 25" />
+          </svg>
+          <span>{mode === "expo" ? "Flat mode" : "Expo mode"}</span>
+        </button>
+      </div>
+    </XpContext.Provider>
+  );
+}

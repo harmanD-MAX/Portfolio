@@ -1,48 +1,46 @@
-import { AboutSection } from "@/components/site/about-section";
-import { ContactSection } from "@/components/site/contact-section";
-import { ExperienceSection } from "@/components/site/experience-section";
-import { HeroSection } from "@/components/site/hero-section";
-import { HyperspeedBackground } from "@/components/site/hyperspeed-background";
-import { SiteNavbar } from "@/components/site/navbar";
-import { ProjectsSection } from "@/components/site/projects-section";
-import { ScrollProgress } from "@/components/site/scroll-progress";
-import { SkillsSection } from "@/components/site/skills-section";
-import { VisitorCounter } from "@/components/site/visitor-counter";
-import { profile } from "@/lib/site-data";
+import { Geist, Geist_Mono } from "next/font/google";
 
-export default function Home() {
+import "@/components/expo/expo.css";
+import { XP_STORAGE_KEY } from "@/components/expo/expo-data";
+import { type XpArticle, XpContent } from "@/components/expo/expo-sections";
+import { ExpoShell } from "@/components/expo/expo-shell";
+import { BlogRepository } from "@/server/repositories/blog-repository";
+
+const sans = Geist({ variable: "--xp-font-sans", subsets: ["latin"], display: "swap" });
+const mono = Geist_Mono({ variable: "--xp-font-mono", subsets: ["latin"], display: "swap" });
+
+export const revalidate = 600;
+
+/* Runs before first paint: expo mode by default on desktop, flat on small
+   screens, and whatever the visitor last chose otherwise. */
+const MODE_SCRIPT = `(function(){try{var m=localStorage.getItem(${JSON.stringify(
+  XP_STORAGE_KEY,
+)});if(window.matchMedia('(max-width: 1023px)').matches)m='flat';else if(m!=='flat')m='expo';document.documentElement.dataset.xp=m}catch(e){document.documentElement.dataset.xp='flat'}})();`;
+
+async function latestArticles(): Promise<XpArticle[]> {
+  try {
+    const blogs = await BlogRepository.findAll();
+    return blogs.slice(0, 3).map((b) => ({
+      slug: b.slug,
+      title: b.title,
+      excerpt: b.excerpt,
+      category: b.category,
+      readTime: b.readTime,
+      publishedAt: b.publishedAt,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export default async function Home() {
+  const articles = await latestArticles();
   return (
-    <>
-      <HyperspeedBackground />
-      <ScrollProgress />
-      {/* Navbar is sticky, sits outside the scroll container */}
-      <SiteNavbar />
-      <div className="relative z-10 flex min-h-dvh flex-col">
-        <main className="flex-1">
-          <HeroSection />
-          <AboutSection />
-          <ExperienceSection />
-          <SkillsSection />
-          <ProjectsSection />
-          <ContactSection />
-        </main>
-        <footer className="page-wrap site-footer flex flex-col justify-between gap-4 border-t border-border/40 py-8 md:flex-row md:items-center">
-          <div className="flex items-center">
-            <span className="serif text-2xl font-normal italic tracking-tight text-foreground">
-              h<span className="text-primary not-italic font-mono">_</span>
-            </span>
-          </div>
-          <p className="serif italic text-sm text-foreground/75 text-center">
-            &ldquo;{profile.hindiQuote}&rdquo;
-          </p>
-          <div className="flex flex-col gap-1 md:items-end">
-            <VisitorCounter />
-            <span className="mono text-[0.68rem] text-muted-foreground/80 md:text-right">
-              {profile.tag} · © {new Date().getFullYear()}
-            </span>
-          </div>
-        </footer>
-      </div>
-    </>
+    <div className={`${sans.variable} ${mono.variable}`}>
+      <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
+      <ExpoShell>
+        <XpContent articles={articles} />
+      </ExpoShell>
+    </div>
   );
 }
