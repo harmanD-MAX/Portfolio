@@ -979,3 +979,28 @@ html[data-xp="expo"] .xp-gizmo {
     padding: 22px 18px 24px;
   }
 }
+
+/* ── Bending cards: sliced visual copies (expo only) ── */
+.xp-slices {
+  display: none;
+}
+html[data-xp="expo"] .xp-slices {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--xp-ribbon-w) / 2);
+  width: var(--xp-ribbon-w);
+  z-index: 3;
+  pointer-events: none;
+}
+.xp-slice {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: auto;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+html[data-xp="expo"] .xp-sliced {
+  opacity: 0;
+  pointer-events: none;
+}

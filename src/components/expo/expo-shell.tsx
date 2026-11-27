@@ -67,10 +67,10 @@ type Curve = {
 };
 
 function buildCurve(vh: number): Curve {
-  const bend = vh * 0.52;
-  const camera = vh * 0.1;
+  const bend = vh * 0.6;
+  const camera = vh * 0.2;
   const persp = 950;
-  const L = vh * 0.75; // length of the curve from floor to wall
+  const L = vh * 0.42; // length of the curve from floor to wall
   const ease = (t: number) => t * t * (3 - 2 * t);
   const alpha = (s: number) => (s <= 0 ? FLOOR_TILT : s < L ? FLOOR_TILT * (1 - ease(s / L)) : 0);
   const step = 4;
@@ -121,6 +121,19 @@ type Spot = { top: number; side: "l" | "r"; kind: number };
 const PROP_SIZE = 300;
 const PROP_EVERY = 640;
 
+function leftWithin(el: HTMLElement, root: HTMLElement) {
+  let x = 0;
+  let n: HTMLElement | null = el;
+  while (n && n !== root) {
+    x += n.offsetLeft;
+    n = n.offsetParent as HTMLElement | null;
+  }
+  return x;
+}
+
+/** Height of each horizontal slice a card is cut into so it can bend. */
+const SLICE_H = 48;
+
 function offsetWithin(el: HTMLElement, root: HTMLElement) {
   let y = 0;
   let n: HTMLElement | null = el;
@@ -146,6 +159,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
 
   const rootRef = useRef<HTMLDivElement>(null);
   const ribbonRef = useRef<HTMLDivElement>(null);
+  const slicesRef = useRef<HTMLDivElement>(null);
   const stripsRef = useRef<HTMLDivElement>(null);
   const spacerRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<SVGSVGElement>(null);
@@ -262,6 +276,57 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
 
     let items: Item[] = [];
     let stripItems: Item[] = [];
+    let sliceItems: Item[] = [];
+    // Visual copies of each card, cut into slices that follow the curve.
+    // The real card stays in place (invisible) so links and inputs still work.
+    const slicesByBlock = new Map<HTMLElement, { wraps: HTMLElement[]; items: Item[] }>();
+    const wrapOwner = new WeakMap<HTMLElement, HTMLElement>();
+
+    const sliceBlock = (it: Item) => {
+      const layer = slicesRef.current;
+      if (!layer) return;
+      slicesByBlock.get(it.el)?.wraps.forEach((w) => w.remove());
+      slicesByBlock.delete(it.el);
+      if (it.stand || it.h < SLICE_H * 1.5) {
+        it.el.classList.remove("xp-sliced");
+        return;
+      }
+      const el = it.el;
+      const left = leftWithin(el, ribbon);
+      const w = el.offsetWidth;
+      const half = ribbon.offsetWidth / 2;
+      const liveInputs = [...el.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input,textarea")];
+      const wraps: HTMLElement[] = [];
+      const its: Item[] = [];
+      for (let top = 0; top < it.h; top += SLICE_H) {
+        const h = Math.min(SLICE_H, it.h - top) + 1;
+        const wrap = document.createElement("div");
+        wrap.className = "xp-slice";
+        wrap.style.cssText = `top:${it.T + top}px;left:${left}px;width:${w}px;height:${h}px`;
+        const clone = el.cloneNode(true) as HTMLElement;
+        clone.removeAttribute("data-xp-block");
+        clone.removeAttribute("id");
+        clone.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+        clone.classList.remove("xp-sliced");
+        clone.style.cssText = `position:absolute;left:0;top:${-top}px;width:${w}px;margin:0;transform:none`;
+        clone.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input,textarea").forEach((c, i) => {
+          if (liveInputs[i]) c.value = liveInputs[i].value;
+        });
+        // Copies are visual only: keep them out of the tab order.
+        clone.querySelectorAll<HTMLElement>("a,button,input,textarea,select,[tabindex]").forEach((f) => f.setAttribute("tabindex", "-1"));
+        wrapOwner.set(wrap, el);
+        wrap.appendChild(clone);
+        layer.appendChild(wrap);
+        wraps.push(wrap);
+        its.push({ el: wrap, T: it.T + top, h, hidden: false, section: "", idx: -1, ox: half - left });
+      }
+      el.classList.add("xp-sliced");
+      slicesByBlock.set(el, { wraps, items: its });
+    };
+    const collectSlices = () => {
+      sliceItems = [...slicesByBlock.values()].flatMap((v) => v.items);
+      dirty = true;
+    };
     let dirty = true;
     let raf = 0;
     let lastStripsKey = "";
@@ -315,6 +380,8 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         setSpots(nextSpots);
       }
       spacer.style.height = `${ribbon.offsetHeight + vh * 0.7}px`;
+      for (const it of items) sliceBlock(it);
+      collectSlices();
       dirty = true;
     };
 
@@ -427,6 +494,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
       const sy = window.scrollY;
       for (const it of stripItems) place(it, c, sy);
       for (const it of items) place(it, c, sy);
+      for (const it of sliceItems) place(it, c, sy);
       drawOverlay(sy);
     };
 
@@ -443,6 +511,64 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
     // Strip elements re-render after measure(); pick them up when they change.
     const mo = new MutationObserver(collectStrips);
     if (stripsRef.current) mo.observe(stripsRef.current, { childList: true });
+
+    // Re-slice a card when its content changes (data loading, typing, toggles).
+    const pending = new Set<HTMLElement>();
+    let resliceTimer = 0;
+    const queueReslice = (node: Node | null) => {
+      const block = (node instanceof HTMLElement ? node : node?.parentElement)?.closest<HTMLElement>("[data-xp-block]");
+      if (!block) return;
+      pending.add(block);
+      window.clearTimeout(resliceTimer);
+      resliceTimer = window.setTimeout(() => {
+        for (const b of pending) {
+          const it = items.find((x) => x.el === b);
+          if (it) {
+            it.h = b.offsetHeight;
+            sliceBlock(it);
+          }
+        }
+        pending.clear();
+        collectSlices();
+      }, 120);
+    };
+    const contentMo = new MutationObserver((recs) => recs.forEach((r) => queueReslice(r.target)));
+    contentMo.observe(ribbon, { childList: true, characterData: true, subtree: true });
+    const onInput = (e: Event) => queueReslice(e.target as Node);
+    ribbon.addEventListener("input", onInput);
+
+    // Clicks on a bent copy are forwarded to the same element in the real card.
+    const sliceLayer = slicesRef.current;
+    const onSliceClick = (e: MouseEvent) => {
+      const wrap = (e.target as Element).closest<HTMLElement>(".xp-slice");
+      const owner = wrap && wrapOwner.get(wrap);
+      const root = wrap?.firstElementChild;
+      if (!owner || !root) return;
+      const path: number[] = [];
+      let n = e.target as Element;
+      while (n && n !== root) {
+        const parent = n.parentElement;
+        if (!parent) return;
+        path.unshift([...parent.children].indexOf(n));
+        n = parent;
+      }
+      let t: Element | undefined = owner;
+      for (const i of path) {
+        t = t?.children[i];
+        if (!t) return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      const field = t.closest<HTMLElement>("input,textarea,select");
+      if (field) {
+        field.focus({ preventScroll: true });
+        return;
+      }
+      const control = t.closest<HTMLElement>("a,button");
+      if (control) control.click();
+      else t.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    };
+    sliceLayer?.addEventListener("click", onSliceClick);
 
     // Keyboard users: bring a focused block to the reading line.
     const onFocus = (e: FocusEvent) => {
@@ -465,6 +591,14 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
       cancelAnimationFrame(raf);
       ro.disconnect();
       mo.disconnect();
+      contentMo.disconnect();
+      window.clearTimeout(resliceTimer);
+      ribbon.removeEventListener("input", onInput);
+      sliceLayer?.removeEventListener("click", onSliceClick);
+      slicesByBlock.forEach((v, el) => {
+        v.wraps.forEach((w) => w.remove());
+        el.classList.remove("xp-sliced");
+      });
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measure);
       ribbon.removeEventListener("focusin", onFocus);
@@ -599,6 +733,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
           <div ref={ribbonRef} className="xp-ribbon">
             {children}
           </div>
+          <div ref={slicesRef} className="xp-slices" aria-hidden />
         </div>
         <div ref={spacerRef} className="xp-spacer" aria-hidden />
 

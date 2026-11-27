@@ -112,7 +112,6 @@ export const experiences: ExperienceEntry[] = [
     mergedPrs: { source: "meshery", label: "Meshery" },
     bullets: [
       "Currently contributing to Meshery, the CNCF cloud-native manager for designing, deploying, and operating Kubernetes infrastructure.",
-      "Working in the Go server codebase — fixed environment lookups so GetEnvironmentConnections excludes soft-deleted connections and mappings.",
     ],
   },
   {
