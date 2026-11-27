@@ -6,11 +6,12 @@ import { BlogRepository } from "@/server/repositories/blog-repository";
 
 export const revalidate = 600;
 
-/* Runs before first paint: expo mode by default on desktop, flat on small
-   screens, and whatever the visitor last chose otherwise. */
+/* Runs before first paint. Expo mode is the default on desktops; phones and
+   small screens always get flat mode, and touch devices (tablets) default to
+   flat unless the visitor switched to expo themselves. */
 const MODE_SCRIPT = `(function(){try{var m=localStorage.getItem(${JSON.stringify(
   XP_STORAGE_KEY,
-)});if(window.matchMedia('(max-width: 1023px)').matches)m='flat';else if(m!=='flat')m='expo';document.documentElement.dataset.xp=m}catch(e){document.documentElement.dataset.xp='flat'}})();`;
+)});var small=window.matchMedia('(max-width: 1023px)').matches;var touch=window.matchMedia('(pointer: coarse)').matches;if(small)m='flat';else if(m!=='flat'&&m!=='expo')m=touch?'flat':'expo';document.documentElement.dataset.xp=m}catch(e){document.documentElement.dataset.xp='flat'}})();`;
 
 async function latestArticles(): Promise<XpArticle[]> {
   try {

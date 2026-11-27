@@ -175,6 +175,21 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
+  // If the window becomes phone/tablet-portrait sized, fall back to flat mode
+  // (without saving it as the visitor's preference).
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const onChange = () => {
+      if (mq.matches && readMode() === "expo") {
+        document.documentElement.dataset.xp = "flat";
+        listeners.forEach((l) => l());
+      }
+    };
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
   const readingLine = useCallback(() => {
     if (readMode() === "expo") return (curveRef.current?.bend ?? window.innerHeight * 0.6) - 40;
     return window.innerHeight * 0.35;
