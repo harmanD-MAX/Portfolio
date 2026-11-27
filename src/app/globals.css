@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
@@ -55,24 +55,32 @@
 }
 
 .dark {
-  --background: 192 100% 10.6%;
-  --foreground: 46 42.4% 88.4%;
-  --card: 192 80.8% 14.3%;
-  --card-foreground: 46 42.4% 88.4%;
-  --popover: 192 80.8% 14.3%;
-  --popover-foreground: 46 42.4% 88.4%;
-  --primary: 175 58.6% 39.8%;
-  --primary-foreground: 192 100% 10.6%;
-  --secondary: 192 80.8% 14.3%;
-  --secondary-foreground: 46 42.4% 88.4%;
-  --muted: 192 80.8% 14.3%;
-  --muted-foreground: 180 6.9% 60.4%;
-  --accent: 192 80.8% 14.3%;
-  --accent-foreground: 46 42.4% 88.4%;
-  --destructive: 1 71% 52%;
-  --border: 192 80.8% 25%;
-  --input: 192 80.8% 25%;
-  --ring: 175 58.6% 39.8%;
+  /* Matches the portfolio's "Writing" section (pine) */
+  --background: 162 53% 22%;
+  --foreground: 0 0% 98%;
+  --card: 162 40% 26%;
+  --card-foreground: 0 0% 98%;
+  --popover: 162 45% 20%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 156 60% 74%;
+  --primary-foreground: 162 60% 12%;
+  --secondary: 162 45% 18%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 162 45% 18%;
+  --muted-foreground: 160 14% 74%;
+  --accent: 162 45% 18%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 1 71% 60%;
+  --border: 160 25% 34%;
+  --input: 160 25% 34%;
+  --ring: 156 60% 74%;
+}
+
+/* Fonts: Geist everywhere (headings included), Geist Mono for mono labels */
+html.dark {
+  --app-font-sans: var(--xp-font-sans), system-ui, sans-serif;
+  --app-font-serif: var(--xp-font-sans), system-ui, sans-serif;
+  --app-font-mono: var(--xp-font-mono), ui-monospace, monospace;
 }
 html[data-accent="luxe"] {
   --grad-from: #2aa198;
@@ -155,7 +163,7 @@ h1, h2, h3, h4, h5, h6, .serif, .font-serif, .font-heading {
 
 /* Two-font system: mono uses sans with tight tracking instead of a third font */
 .mono, .font-mono, code, kbd, samp, pre {
-  font-family: var(--app-font-sans), 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--app-font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -213,7 +221,7 @@ button {
 }
 
 .mono {
-  font-family: var(--app-font-sans), 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--app-font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;

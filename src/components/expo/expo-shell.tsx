@@ -15,7 +15,6 @@ import { ChevronDown, Github } from "lucide-react";
 import { profile } from "@/lib/site-data";
 
 import { XP_SECTIONS, XP_STORAGE_KEY, type XpMode } from "./expo-data";
-import { XP_PROPS, XpProp } from "./expo-wireframes";
 
 /* ───────────── mode store (html[data-xp] is the source of truth) ───────────── */
 
@@ -119,10 +118,6 @@ type Item = {
   r?: { top: number; left: number; right: number }; // projected box, updated each frame
 };
 type Strip = { top: number; h: number; color: string; label?: string };
-/** A wireframe object standing beside the road. */
-type Spot = { top: number; side: "l" | "r"; kind: number };
-const PROP_SIZE = 280;
-const PROP_EVERY = 1500;
 
 function leftWithin(el: HTMLElement, root: HTMLElement) {
   let x = 0;
@@ -157,7 +152,6 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
   const [active, setActive] = useState<string>(XP_SECTIONS[0].id);
   const [menuOpen, setMenuOpen] = useState(false);
   const [strips, setStrips] = useState<Strip[]>([]);
-  const [spots, setSpots] = useState<Spot[]>([]);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const ribbonRef = useRef<HTMLDivElement>(null);
@@ -376,17 +370,10 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
           });
         }
       }
-      const total = secs.length ? secs[secs.length - 1].top + secs[secs.length - 1].h : 0;
-      const nextSpots: Spot[] = [];
-      for (let y = 900, i = 0; y < total; y += PROP_EVERY / 2, i++) {
-        // One object at a time, alternating shoulders of the road.
-        nextSpots.push({ top: y, side: i % 2 ? "l" : "r", kind: i % XP_PROPS.length });
-      }
       const key = next.length + ":" + (next[next.length - 1]?.top ?? 0);
       if (key !== lastStripsKey) {
         lastStripsKey = key;
         setStrips(next);
-        setSpots(nextSpots);
       }
       spacer.style.height = `${ribbon.offsetHeight + vh * 0.7}px`;
       for (const it of items) sliceBlock(it);
@@ -639,10 +626,9 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
 
         {/* Top bar */}
         <header className="xp-top">
-          <Link href="/" className="xp-brand" aria-label="Harmanpreet Singh — home">
+          <Link href="/" className="xp-brand" aria-label="Portfolio home">
             <span className="xp-brand-mark">h_</span>
-            <span>Harmanpreet Singh</span>
-            <span className="xp-brand-season xp-hide-sm">Portfolio &apos;26</span>
+            <span className="xp-brand-season">Portfolio &apos;26</span>
           </Link>
           <nav className="xp-top-links" aria-label="Primary">
             <div style={{ position: "relative" }} className="xp-hide-sm">
@@ -660,7 +646,6 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
                 </div>
               )}
             </div>
-            <Link href="/blog">Blog</Link>
           </nav>
           <div className="xp-top-right">
             <a href={profile.github} target="_blank" rel="noopener noreferrer" className="xp-hide-sm" aria-label="GitHub">
@@ -703,19 +688,6 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
                       <span className="xp-roadsign xp-tick-r">{s.label}</span>
                     </>
                   )}
-                </div>
-              ))}
-            {mode === "expo" &&
-              spots.map((sp) => (
-                <div
-                  key={`p${sp.side}${sp.top}`}
-                  className={`xp-prop xp-prop-${sp.side}`}
-                  data-top={sp.top - PROP_SIZE}
-                  data-h={PROP_SIZE}
-                  data-stand=""
-                  style={{ top: sp.top - PROP_SIZE, width: PROP_SIZE, height: PROP_SIZE }}
-                >
-                  <XpProp prop={XP_PROPS[sp.kind]} />
                 </div>
               ))}
           </div>

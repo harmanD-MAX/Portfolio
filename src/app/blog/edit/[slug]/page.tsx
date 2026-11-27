@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { SiteNavbar } from "@/components/site/navbar";
-import { BlogBackground } from "@/components/blog/blog-background";
 import { BlogEditor } from "@/components/blog/blog-editor";
 import { BlogEntity } from "@/server/repositories/blog-repository";
 
@@ -37,10 +35,8 @@ export default function EditBlogPage() {
 
   return (
     <>
-      <BlogBackground />
-      <SiteNavbar />
 
-      <main className="relative z-10 flex min-h-dvh flex-col">
+      <main className="relative z-10 flex min-h-[calc(100dvh-64px)] flex-col">
         <div className="page-wrap py-10 md:py-16">
           {isLoading ? (
             <div className="py-24 text-center mono text-xs text-muted-foreground">

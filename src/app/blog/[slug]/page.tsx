@@ -2,8 +2,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { BlogRepository } from "@/server/repositories/blog-repository";
-import { SiteNavbar } from "@/components/site/navbar";
-import { BlogBackground } from "@/components/blog/blog-background";
 import { BlogArticleView } from "@/components/blog/blog-renderer";
 
 export const dynamic = "force-dynamic";
@@ -23,10 +21,8 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <>
-      <BlogBackground />
-      <SiteNavbar />
 
-      <main className="relative z-10 flex min-h-dvh flex-col">
+      <main className="relative z-10 flex min-h-[calc(100dvh-64px)] flex-col">
         <div className="page-wrap py-10 md:py-16">
           {/* Top Breadcrumb Nav */}
           <div className="mx-auto max-w-3xl flex items-center justify-between border-b border-border/40 pb-4 mb-4">

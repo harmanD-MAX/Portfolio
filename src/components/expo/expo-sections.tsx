@@ -12,9 +12,7 @@ import {
   skills,
 } from "@/lib/site-data";
 
-import { XpCluster } from "./expo-cluster";
 import { XP_SECTIONS, type XpSectionId } from "./expo-data";
-import { XpNetwork } from "./expo-network";
 
 export type XpArticle = {
   slug: string;
@@ -35,13 +33,17 @@ function Section({
   title,
   children,
   hero,
+  stat,
 }: {
   id: XpSectionId;
   title?: string;
   children: React.ReactNode;
   hero?: boolean;
+  /** Two short facts shown in a marker beside the title. */
+  stat?: [string, string];
 }) {
   const idx = XP_SECTIONS.findIndex((s) => s.id === id);
+  const chapters = XP_SECTIONS.length - 1;
   return (
     <section
       id={id}
@@ -54,15 +56,25 @@ function Section({
     >
       <div className="xp-section-inner">
         {title && (
-          <div
-            className="xp-block xp-reveal xp-title-block"
-            data-xp-block
-            data-xp-stand
-          >
-            <h2 id={`${id}-title`} className="xp-title">
-              {title}
-            </h2>
-            <XpCluster label={title} seed={idx * 97 + 13} />
+          <div className="xp-block xp-reveal xp-title-block" data-xp-block>
+            <div>
+              <p className="xp-mono xp-chapter">
+                Chapter {String(idx).padStart(2, "0")} /{" "}
+                {String(chapters).padStart(2, "0")}
+              </p>
+              <h2 id={`${id}-title`} className="xp-title">
+                {title}
+              </h2>
+            </div>
+            {stat && (
+              <dl className="xp-marker xp-mono">
+                <dt>{String(idx).padStart(2, "0")}</dt>
+                <dd>
+                  <span>{stat[0]}</span>
+                  <span>{stat[1]}</span>
+                </dd>
+              </dl>
+            )}
           </div>
         )}
         {children}
@@ -70,6 +82,57 @@ function Section({
     </section>
   );
 }
+
+/** "Now" card: a short terminal session summarising where things stand. */
+function NowCard() {
+  const lines: [string, string][] = [
+    ["whoami", "Backend & infrastructure engineer · CS @ UAlberta"],
+    ["now", "Contributing Go to Meshery (CNCF)"],
+    ["shipped", "UNTAPPED backend · 500+ users across Alberta"],
+    ["stack", "Go · Java · C++ · Python · Kubernetes"],
+    ["next", "Summer 2027 internship — backend / infra"],
+  ];
+  return (
+    <figure className="xp-now" aria-label="Where things stand">
+      <div className="xp-now-bar xp-mono">
+        <span />
+        <span />
+        <span />
+        <em>harman — portfolio</em>
+      </div>
+      <div className="xp-now-body xp-mono">
+        {lines.map(([cmd, out]) => (
+          <div key={cmd}>
+            <p>
+              <b>~ %</b> {cmd}
+            </p>
+            <p className="xp-now-out">{out}</p>
+          </div>
+        ))}
+        <p>
+          <b>~ %</b> <i className="xp-caret" />
+        </p>
+      </div>
+    </figure>
+  );
+}
+
+const MILESTONES: [string, string][] = [
+  ["2025", "GeoScope wins the Google Maps Platform Hackathon"],
+  ["Jan 2026", "First Go PRs to Volcano, a CNCF scheduler"],
+  ["Jan–Apr 2026", "Backend intern at La Connexional, shipping UNTAPPED"],
+  ["Oct 2026", "Contributing to Meshery (CNCF)"],
+  ["Summer 2027", "Next: a backend or infrastructure team"],
+];
+
+const CHAPTERS: [string, string][] = [
+  ["About", "Backend first"],
+  ["Experience", "Open source & industry"],
+  ["Skills", "From product to the metal"],
+  ["Projects", "Things I built"],
+  ["Writing", "Notes from the road"],
+  ["Contact", "Say hello"],
+];
 
 /** A feature "slab": square-marked title, lede, actions, then a large visual. */
 function Feature({
@@ -183,38 +246,66 @@ const FOCUS = [
 export function XpContent({ articles }: { articles: XpArticle[] }) {
   return (
     <>
-      {/* ── Hero ── */}
+      {/* ── Opening ── */}
       <Section id="home" hero>
-        <div className="xp-block xp-title-block" data-xp-block data-xp-stand>
+        {/* Expo mode opens like a story… */}
+        <div className="xp-block xp-expo-only" data-xp-block>
+          <p className="xp-mono xp-chapter">A portfolio in six chapters</p>
+          <p className="xp-statement">I like the parts nobody sees.</p>
+          <p className="xp-lede" style={{ color: "#fff" }}>
+            A drive through the systems, open source and products I&apos;ve
+            built — backend and infrastructure, from Edmonton, Canada.
+          </p>
+        </div>
+        <div
+          className="xp-block xp-expo-only"
+          data-xp-block
+          data-xp-callout="The road so far"
+        >
+          <ol className="xp-timeline">
+            {MILESTONES.map(([when, what]) => (
+              <li key={when}>
+                <span className="xp-mono">{when}</span>
+                <p>{what}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div
+          className="xp-block xp-expo-only"
+          data-xp-block
+          data-xp-callout="The road ahead"
+        >
+          <ol className="xp-chapters">
+            {CHAPTERS.map(([name, line], i) => (
+              <li key={name}>
+                <a href={`#${name.toLowerCase()}`}>
+                  <span className="xp-mono">
+                    Chapter {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <b>{name}</b>
+                  <em>{line}</em>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* …flat mode opens with a classic introduction. */}
+        <div className="xp-block xp-flat-only" data-xp-block>
           <p
             className="xp-mono"
-            style={{ margin: "0 0 18px", color: "rgba(255,255,255,.75)" }}
+            style={{ margin: "0 0 14px", color: "rgba(255,255,255,.75)" }}
           >
             CS @ University of Alberta · {profile.location}
           </p>
-          <h1 className="xp-hero-name">
-            Harmanpreet
-            <br />
-            Singh
-          </h1>
-        </div>
-        <div className="xp-block" data-xp-block>
-          <p className="xp-lede" style={{ marginTop: 0, color: "#fff" }}>
+          <h1 className="xp-hero-name">Harmanpreet Singh</h1>
+          <p className="xp-lede" style={{ marginTop: 18, color: "#fff" }}>
             Backend and infrastructure engineer. I build the services,
             schedulers and data layers that keep products standing — in Java,
             C++, Go and Python.
           </p>
-          <ul
-            className="xp-mono"
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 8,
-              padding: 0,
-              margin: "22px 0 0",
-              listStyle: "none",
-            }}
-          >
+          <ul className="xp-mono xp-focus">
             {FOCUS.map((f) => (
               <li key={f} className="xp-chip">
                 {f}
@@ -226,7 +317,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
         <div
           className="xp-block"
           data-xp-block
-          data-xp-callout="Everything I build, one map"
+          data-xp-callout="Where things stand"
         >
           <div className="xp-hero-grid">
             <div style={{ display: "grid", gap: 14, alignContent: "start" }}>
@@ -251,7 +342,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
                   <p
                     style={{
                       margin: "6px 0 0",
-                      fontSize: 20,
+                      fontSize: 19,
                       letterSpacing: "-.02em",
                     }}
                   >
@@ -270,17 +361,23 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
                 <a href="#projects" className="xp-pill xp-mono">
                   View projects
                 </a>
-                <Pill href="/blog">Read articles</Pill>
+                <a href="#writing" className="xp-pill xp-mono">
+                  Read articles
+                </a>
               </div>
               <VisitorCounter />
             </div>
-            <XpNetwork />
+            <NowCard />
           </div>
         </div>
       </Section>
 
       {/* ── About ── */}
-      <Section id="about" title="About">
+      <Section
+        id="about"
+        title="About"
+        stat={["Final-year CS", "University of Alberta"]}
+      >
         <Feature
           title="Backend first"
           callout="I like the parts nobody sees"
@@ -326,7 +423,11 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
       </Section>
 
       {/* ── Experience ── */}
-      <Section id="experience" title="Experience">
+      <Section
+        id="experience"
+        title="Experience"
+        stat={[`${experiences.length} roles`, "2 CNCF projects"]}
+      >
         {experiences.map((exp) => {
           const [lead, ...rest] = exp.bullets;
           return (
@@ -380,7 +481,14 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
       </Section>
 
       {/* ── Skills ── */}
-      <Section id="skills" title="Skills">
+      <Section
+        id="skills"
+        title="Skills"
+        stat={[
+          `${skills.length} areas`,
+          `${skills.reduce((n, g) => n + g.items.length, 0)} tools`,
+        ]}
+      >
         <Feature
           title="Toolbox"
           callout="From product to the metal"
@@ -409,7 +517,11 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
       </Section>
 
       {/* ── Projects ── */}
-      <Section id="projects" title="Projects">
+      <Section
+        id="projects"
+        title="Projects"
+        stat={[`${projects.length} projects`, "1 hackathon win"]}
+      >
         {projects.map((p) => (
           <Feature
             key={p.name}
@@ -492,7 +604,11 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
       </Section>
 
       {/* ── Writing ── */}
-      <Section id="writing" title="Writing">
+      <Section
+        id="writing"
+        title="Writing"
+        stat={[`${articles.length} articles`, "Cloud infra · AI"]}
+      >
         {articles.map((a) => (
           <Feature
             key={a.slug}
@@ -518,7 +634,11 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
       </Section>
 
       {/* ── Contact ── */}
-      <Section id="contact" title="Contact">
+      <Section
+        id="contact"
+        title="Contact"
+        stat={["Open to Summer 2027", profile.location]}
+      >
         <Feature
           title="Let's build something that holds up"
           callout="Say hello"

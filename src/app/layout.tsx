@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--app-font-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--app-font-serif",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400"],
-  style: ["normal", "italic"],
-});
+const sans = Geist({ variable: "--xp-font-sans", subsets: ["latin"], display: "swap" });
+const mono = Geist_Mono({ variable: "--xp-font-mono", subsets: ["latin"], display: "swap" });
 
 const SITE_TITLE = "Harmanpreet Singh | Backend & Distributed Systems";
 const SITE_DESCRIPTION =
@@ -51,7 +40,7 @@ export default function RootLayout({
       lang="en"
       data-accent="luxe"
       suppressHydrationWarning
-      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} dark h-full scroll-smooth antialiased`}
+      className={`${sans.variable} ${mono.variable} dark h-full scroll-smooth antialiased`}
     >
       <body
         suppressHydrationWarning

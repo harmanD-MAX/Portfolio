@@ -1,6 +1,4 @@
 import { BlogRepository } from "@/server/repositories/blog-repository";
-import { SiteNavbar } from "@/components/site/navbar";
-import { BlogBackground } from "@/components/blog/blog-background";
 import { BlogListingClient } from "@/components/blog/blog-listing-client";
 
 export const dynamic = "force-dynamic";
@@ -10,10 +8,8 @@ export default async function BlogListingPage() {
 
   return (
     <>
-      <BlogBackground />
-      <SiteNavbar />
 
-      <main className="relative z-10 flex min-h-dvh flex-col" suppressHydrationWarning>
+      <main className="relative z-10 flex min-h-[calc(100dvh-64px)] flex-col" suppressHydrationWarning>
         <BlogListingClient initialBlogs={blogs} />
 
         {/* Footer */}

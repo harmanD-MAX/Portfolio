@@ -1,13 +1,8 @@
-import { Geist, Geist_Mono } from "next/font/google";
-
 import "@/components/expo/expo.css";
 import { XP_STORAGE_KEY } from "@/components/expo/expo-data";
 import { type XpArticle, XpContent } from "@/components/expo/expo-sections";
 import { ExpoShell } from "@/components/expo/expo-shell";
 import { BlogRepository } from "@/server/repositories/blog-repository";
-
-const sans = Geist({ variable: "--xp-font-sans", subsets: ["latin"], display: "swap" });
-const mono = Geist_Mono({ variable: "--xp-font-mono", subsets: ["latin"], display: "swap" });
 
 export const revalidate = 600;
 
@@ -36,7 +31,7 @@ async function latestArticles(): Promise<XpArticle[]> {
 export default async function Home() {
   const articles = await latestArticles();
   return (
-    <div className={`${sans.variable} ${mono.variable}`}>
+    <div>
       <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
       <ExpoShell>
         <XpContent articles={articles} />
