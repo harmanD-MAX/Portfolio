@@ -43,7 +43,7 @@ function Section({
       <div className="xp-dust" aria-hidden />
       <div className="xp-section-inner">
         {title && (
-          <div className="xp-block xp-reveal" data-xp-block>
+          <div className="xp-block xp-reveal xp-title-block" data-xp-block data-xp-stand>
             <h2 id={`${id}-title`} className="xp-title">
               {title}
             </h2>
@@ -100,7 +100,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
     <>
       {/* ── Hero ── */}
       <Section id="home" hero>
-        <div className="xp-block" data-xp-block>
+        <div className="xp-block xp-title-block" data-xp-block data-xp-stand>
           <p className="xp-mono" style={{ margin: "0 0 18px", color: "rgba(255,255,255,.75)" }}>
             CS @ University of Alberta · {profile.location}
           </p>
@@ -109,7 +109,9 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
             <br />
             Singh
           </h1>
-          <p className="xp-lede" style={{ marginTop: 22, color: "#fff" }}>
+        </div>
+        <div className="xp-block" data-xp-block>
+          <p className="xp-lede" style={{ marginTop: 0, color: "#fff" }}>
             Backend and infrastructure engineer. I build the services, schedulers and data layers that keep
             products standing — in Java, C++, Go and Python.
           </p>
@@ -283,7 +285,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
                     </a>
                   </div>
                   {p.demo && (
-                    <div style={{ marginTop: 14 }}>
+                    <div className="xp-demo" style={{ marginTop: 14 }}>
                       <DemoRequest project={p.name} />
                     </div>
                   )}

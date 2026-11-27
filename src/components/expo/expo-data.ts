@@ -1,12 +1,12 @@
 /** Sections of the home page, in ribbon order, with their surface colours. */
 export const XP_SECTIONS = [
-  { id: "home", label: "Index", color: "#2b36d9" },
-  { id: "about", label: "About", color: "#2b36d9" },
-  { id: "experience", label: "Experience", color: "#b8126c" },
-  { id: "skills", label: "Skills", color: "#6a14c4" },
-  { id: "projects", label: "Projects", color: "#c03f0c" },
-  { id: "writing", label: "Writing", color: "#0f7a3c" },
-  { id: "contact", label: "Contact", color: "#0d5a63" },
+  { id: "home", label: "Index", color: "#051daa" },
+  { id: "about", label: "About", color: "#051daa" },
+  { id: "experience", label: "Experience", color: "#b2005b" },
+  { id: "skills", label: "Skills", color: "#7000a9" },
+  { id: "projects", label: "Projects", color: "#b03400" },
+  { id: "writing", label: "Writing", color: "#00632d" },
+  { id: "contact", label: "Contact", color: "#051daa" },
 ] as const;
 
 export type XpSectionId = (typeof XP_SECTIONS)[number]["id"];

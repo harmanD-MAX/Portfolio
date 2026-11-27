@@ -167,7 +167,7 @@ export const projects: ProjectEntry[] = [
     description:
       "Analyzes commercial locations using Google Maps Platform APIs and mathematical scoring algorithms, calculating a comprehensive GeoScore evaluating foot traffic, safety, competition, and transit accessibility. 3D map visualizations and real-time hourly traffic trends.",
     href: "https://github.com/harmanD-MAX/GeoScope",
-    image: "/assets/proj-geoscope.png",
+    image: "/assets/projects/geoscope.webp",
     award: {
       label: "Awards",
       links: [
@@ -196,7 +196,7 @@ export const projects: ProjectEntry[] = [
       "Sing a take over any song and Lyra corrects pitch and timing, then renders it in your own trained voice using diffusion-based voice conversion. Every render exports studio stems and a MIDI file. Includes a Voice Lab for recording and training your voice, a Google sign-in \"My Songs\" library, and a Lite mode that auto-adjusts for low-RAM/low-disk machines.",
     href: "https://github.com/harmanD-MAX/Lyra",
     demo: true,
-    image: "/assets/proj-lyra.png",
+    image: "/assets/projects/lyra.webp",
     stack: [
       "Python",
       "Seed-VC (Diffusion)",
@@ -213,7 +213,7 @@ export const projects: ProjectEntry[] = [
     description:
       "A C++20 backend built to plug straight into Unity or Godot — handles login, friends, parties, custom lobbies, and full matchmaking. Networking runs on Asio for async TCP with a lightweight custom protocol. PostgreSQL handles accounts, match history, and ELO rankings via window functions; Redis for online tokens.",
     href: "https://github.com/harmanD-MAX/ArenaNet",
-    image: "/assets/proj-arenanet.png",
+    image: "/assets/projects/arenanet.webp",
     stack: [
       "C++20",
       "Asio",
@@ -228,7 +228,7 @@ export const projects: ProjectEntry[] = [
     description:
       "Give it a budget, destination, and travel style — it builds a full day-by-day itinerary. Route optimization uses a TSP algorithm over the OSRM API to minimize daily travel distance. AI budget predictions with local currency detection, an intelligence report that flags issues, and an in-app AI chat assistant.",
     href: "https://github.com/harmanD-MAX/TripWise",
-    image: "/assets/proj-tripwise.png",
+    image: "/assets/projects/tripwise.webp",
     stack: [
       "Spring Boot 3",
       "Next.js 16",
@@ -245,7 +245,7 @@ export const projects: ProjectEntry[] = [
     description:
       "A Spotify-inspired web music player that streams from YouTube's catalog — search any track, build custom playlists, like songs, and share collections with friends via generated share codes. Real-time canvas audio visualizer, Google sign-in, and Firestore-synced listening history across sessions.",
     href: "https://github.com/harmanD-MAX/Echo",
-    image: "/assets/proj-echo.png",
+    image: "/assets/projects/echo.webp",
     stack: [
       "React 18",
       "Tailwind CSS",
@@ -261,7 +261,7 @@ export const projects: ProjectEntry[] = [
     description:
       "Paste any GitHub repo URL and get back a full architectural breakdown — dependency graphs, technical debt audits, REST endpoint discovery across ASP.NET Core, Spring Boot, Express, Flask, and FastAPI. Clones with LibGit2Sharp, runs structure through Gemini, renders as an interactive Cytoscape.js graph.",
     href: "https://github.com/harmanD-MAX/Blueprint",
-    image: "/assets/proj-blueprint.png",
+    image: "/assets/projects/blueprint.webp",
     stack: [
       ".NET 10",
       "React 19",
@@ -277,7 +277,7 @@ export const projects: ProjectEntry[] = [
     description:
       "An Android application designed to track and manage emotional well-being, featuring mood logging with locations, a time machine view, interactive maps, and a social feed—powered by Firebase for real-time sync.",
     href: "https://github.com/cmput301-w25/project-team_16",
-    image: "/assets/proj-cmput301.png",
+    image: "/assets/projects/mood.webp",
     stack: ["Java", "Android Studio", "Firebase", "Google Maps API", "Spotify API"],
   },
 ];

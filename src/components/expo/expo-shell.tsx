@@ -48,13 +48,16 @@ export const useXp = () => useContext(XpContext);
    onto a curve: near the bottom of the screen it faces the viewer, above the
    bend it tilts back like a floor, then rises again into a far wall. */
 
-const NEAR_TILT = (16 * Math.PI) / 180;
-const NEAR_COS = Math.cos(NEAR_TILT);
-const NEAR_SIN = Math.sin(NEAR_TILT);
+/* Ribbon profile (concave, like a quarter-pipe seen from above):
+   near the bottom of the screen it is a floor tilted away from the viewer;
+   past the bend it curves up smoothly into an upright wall in the distance. */
+const FLOOR_TILT = (64 * Math.PI) / 180;
+const FLOOR_COS = Math.cos(FLOOR_TILT);
+const FLOOR_SIN = Math.sin(FLOOR_TILT);
 
 type Curve = {
   vh: number;
-  bend: number; // screen y where the ribbon starts to tilt
+  bend: number; // screen y where the floor starts curving up
   camera: number; // screen y of the vanishing point
   persp: number;
   step: number;
@@ -64,43 +67,31 @@ type Curve = {
 };
 
 function buildCurve(vh: number): Curve {
-  const bend = vh * 0.6;
-  const camera = vh * 0.12;
-  const persp = 1050;
-  const L1 = vh * 0.5;
-  const L2 = L1 + vh * 1.35;
-  const L3 = L2 + vh * 0.9;
-  const AMAX = (66 * Math.PI) / 180;
+  const bend = vh * 0.52;
+  const camera = vh * 0.1;
+  const persp = 950;
+  const L = vh * 0.75; // length of the curve from floor to wall
   const ease = (t: number) => t * t * (3 - 2 * t);
-  const alpha = (s: number) =>
-    s <= 0
-      ? NEAR_TILT
-      : s < L1
-        ? NEAR_TILT + (AMAX - NEAR_TILT) * ease(s / L1)
-        : s < L2
-          ? AMAX
-          : s < L3
-            ? AMAX * (1 - ease((s - L2) / (L3 - L2)))
-            : 0;
+  const alpha = (s: number) => (s <= 0 ? FLOOR_TILT : s < L ? FLOOR_TILT * (1 - ease(s / L)) : 0);
   const step = 4;
-  const n = Math.ceil((L3 + vh * 3) / step);
+  const n = Math.ceil((L + vh * 3) / step);
   const y = new Float32Array(n + 1);
   const z = new Float32Array(n + 1);
   const a = new Float32Array(n + 1);
   y[0] = bend;
+  a[0] = FLOOR_TILT;
   for (let i = 1; i <= n; i++) {
     const am = alpha((i - 0.5) * step);
     y[i] = y[i - 1] - Math.cos(am) * step;
     z[i] = z[i - 1] - Math.sin(am) * step;
     a[i] = alpha(i * step);
   }
-  a[0] = NEAR_TILT;
   return { vh, bend, camera, persp, step, y, z, a };
 }
 
 function sample(c: Curve, s: number) {
-  // Below the bend the ribbon keeps a gentle tilt, so it comes toward the viewer.
-  if (s <= 0) return { y: c.bend - s * NEAR_COS, z: -s * NEAR_SIN, a: NEAR_TILT };
+  // Below the bend: the floor comes toward the viewer.
+  if (s <= 0) return { y: c.bend - s * FLOOR_COS, z: -s * FLOOR_SIN, a: FLOOR_TILT };
   const f = s / c.step;
   const n = c.y.length - 1;
   if (f >= n) return { y: c.y[n] - (s - n * c.step), z: c.z[n], a: 0 };
@@ -113,7 +104,16 @@ function sample(c: Curve, s: number) {
   };
 }
 
-type Item = { el: HTMLElement; T: number; h: number; hidden: boolean; section: string; callout?: string; idx: number };
+type Item = {
+  el: HTMLElement;
+  T: number;
+  h: number;
+  hidden: boolean;
+  section: string;
+  callout?: string;
+  idx: number;
+  stand?: boolean;
+};
 type Strip = { top: number; h: number; color: string; tick?: number };
 
 function offsetWithin(el: HTMLElement, root: HTMLElement) {
@@ -272,6 +272,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         section: el.closest<HTMLElement>("[data-xp-section]")?.id ?? "",
         callout: el.dataset.xpCallout,
         idx,
+        stand: el.dataset.xpStand !== undefined,
       }));
       const secs = [...ribbon.querySelectorAll<HTMLElement>("[data-xp-section]")].map((el) => ({
         id: el.id,
@@ -308,14 +309,15 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
     };
 
     const place = (it: Item, c: Curve, sy: number) => {
-      const uTop = it.T - sy;
-      const uBot = uTop + it.h;
+      const uBot = it.T + it.h - sy;
       const sB = c.bend - uBot;
       const p = sample(c, sB);
-      // projected screen y of the item's bottom and top, for culling
-      const scaleB = c.persp / (c.persp - p.z);
-      const yB = c.camera + (p.y - c.camera) * scaleB;
-      const off = uTop > c.vh + 40 || yB < -60;
+      // Titles stand upright on the floor; everything else lies on the ribbon.
+      const a = it.stand ? 0 : sample(c, sB + it.h / 2).a;
+      const proj = (y: number, z: number) => c.camera + ((y - c.camera) * c.persp) / (c.persp - z);
+      const yBot = proj(p.y, p.z);
+      const yTop = proj(p.y - it.h * Math.cos(a), p.z - it.h * Math.sin(a));
+      const off = p.z > c.persp * 0.72 || Math.min(yTop, yBot) > c.vh + 40 || Math.max(yTop, yBot) < -60;
       if (off) {
         if (!it.hidden) {
           it.el.style.visibility = "hidden";
@@ -327,7 +329,6 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         it.el.style.visibility = "";
         it.hidden = false;
       }
-      const a = sample(c, sB + it.h / 2).a;
       it.el.style.transformOrigin = `50% ${c.camera - it.T}px`;
       it.el.style.transform = `perspective(${c.persp}px) translate3d(0, ${(p.y - c.camera).toFixed(2)}px, ${p.z.toFixed(
         2,
@@ -554,7 +555,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
                   className="xp-strip"
                   data-top={s.top}
                   data-h={s.h}
-                  style={{ top: s.top, height: s.h, background: s.color }}
+                  style={{ top: s.top, height: s.h, backgroundColor: s.color, backgroundPosition: `13px ${29 - s.top}px, 61px ${7 - s.top}px` }}
                 >
                   {s.tick !== undefined && (
                     <>
