@@ -78,6 +78,8 @@ export function DemoRequest({ project }: { project: string }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            // The form mounts after the button's exit animation, so focus it once it has appeared.
+            onAnimationComplete={() => inputRef.current?.focus({ preventScroll: true })}
           >
             <label htmlFor={`demo-email-${project}`} className="mono text-[0.6rem] uppercase tracking-wider text-muted-foreground">
               Your email, and I&apos;ll set up a live demo of {project}

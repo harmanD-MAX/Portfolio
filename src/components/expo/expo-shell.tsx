@@ -543,8 +543,21 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         collectSlices();
       }, 120);
     };
-    const contentMo = new MutationObserver((recs) => recs.forEach((r) => queueReslice(r.target)));
-    contentMo.observe(ribbon, { childList: true, characterData: true, subtree: true });
+    const contentMo = new MutationObserver((recs) =>
+      recs.forEach((r) => {
+        // Ignore the transforms/classes this engine writes on the blocks themselves;
+        // react to everything inside them (incl. JS-driven style animations).
+        if (r.type === "attributes" && (r.target as HTMLElement).dataset?.xpBlock !== undefined) return;
+        queueReslice(r.target);
+      }),
+    );
+    contentMo.observe(ribbon, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["style", "class"],
+    });
     const onInput = (e: Event) => queueReslice(e.target as Node);
     ribbon.addEventListener("input", onInput);
 
@@ -580,6 +593,9 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
       else t.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
     };
     sliceLayer?.addEventListener("click", onSliceClick);
+    // Pressing on a copy must not move focus onto it (focus belongs to the real card).
+    const onSliceDown = (e: MouseEvent) => e.preventDefault();
+    sliceLayer?.addEventListener("mousedown", onSliceDown);
 
     // Keyboard users: bring a focused block to the reading line.
     const onFocus = (e: FocusEvent) => {
@@ -606,6 +622,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
       window.clearTimeout(resliceTimer);
       ribbon.removeEventListener("input", onInput);
       sliceLayer?.removeEventListener("click", onSliceClick);
+      sliceLayer?.removeEventListener("mousedown", onSliceDown);
       slicesByBlock.forEach((v, el) => {
         v.wraps.forEach((w) => w.remove());
         el.classList.remove("xp-sliced");
