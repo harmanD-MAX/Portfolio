@@ -290,7 +290,8 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
       if (!layer) return;
       slicesByBlock.get(it.el)?.wraps.forEach((w) => w.remove());
       slicesByBlock.delete(it.el);
-      if (it.stand || it.h < SLICE_H * 1.5) {
+      // Standing titles and animated figures stay whole (copies would be static).
+      if (it.stand || it.el.dataset.xpNoslice !== undefined || it.h < SLICE_H * 1.5) {
         it.el.classList.remove("xp-sliced");
         return;
       }

@@ -12,6 +12,7 @@ import {
   skills,
 } from "@/lib/site-data";
 
+import { XpBuilding } from "./expo-building";
 import { XP_SECTIONS, type XpSectionId } from "./expo-data";
 
 export type XpArticle = {
@@ -79,40 +80,6 @@ function Section({
         {children}
       </div>
     </section>
-  );
-}
-
-/** "Now" card: a short terminal session summarising where things stand. */
-function NowCard() {
-  const lines: [string, string][] = [
-    ["whoami", "Backend & infrastructure engineer · CS @ UAlberta"],
-    ["now", "Contributing Go to Meshery (CNCF)"],
-    ["shipped", "UNTAPPED backend · 500+ users across Alberta"],
-    ["stack", "Go · Java · C++ · Python · Kubernetes"],
-    ["next", "Summer 2027 internship — backend / infra"],
-  ];
-  return (
-    <figure className="xp-now" aria-label="Where things stand">
-      <div className="xp-now-bar xp-mono">
-        <span />
-        <span />
-        <span />
-        <em>harman — portfolio</em>
-      </div>
-      <div className="xp-now-body xp-mono">
-        {lines.map(([cmd, out]) => (
-          <div key={cmd}>
-            <p>
-              <b>~ %</b> {cmd}
-            </p>
-            <p className="xp-now-out">{out}</p>
-          </div>
-        ))}
-        <p>
-          <b>~ %</b> <i className="xp-caret" />
-        </p>
-      </div>
-    </figure>
   );
 }
 
@@ -394,7 +361,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
               </div>
               <VisitorCounter />
             </div>
-            <NowCard />
+            <XpBuilding />
           </div>
         </div>
       </Section>
