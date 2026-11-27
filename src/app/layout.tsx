@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { NoImageSave } from "@/components/site/no-image-save";
+
 import "./globals.css";
 
 const sans = Geist({ variable: "--xp-font-sans", subsets: ["latin"], display: "swap" });
@@ -46,6 +48,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-dvh flex flex-col font-sans bg-background text-foreground"
       >
+        <NoImageSave />
         {children}
       </body>
     </html>

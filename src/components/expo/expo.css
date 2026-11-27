@@ -417,7 +417,7 @@ html[data-xp="expo"] .xp-hero-name {
   font-size: clamp(56px, 7vw, 120px);
 }
 html[data-xp="expo"] .xp-title {
-  font-size: clamp(64px, 7.5vw, 130px);
+  font-size: clamp(44px, 5vw, 84px);
 }
 html[data-xp="expo"] .xp-strip {
   backface-visibility: hidden;
@@ -1035,12 +1035,15 @@ html[data-xp="expo"] .xp-title {
 }
 html[data-xp="expo"] .xp-title-block {
   padding-bottom: 22px;
+  /* inset from the road edge so the standing letters sit on the road */
+  padding-left: clamp(32px, 5vw, 88px);
+  padding-right: clamp(16px, 3vw, 48px);
 }
 html[data-xp="expo"] .xp-title-block::after {
   /* soft contact shadow where the letters meet the road */
   content: "";
   position: absolute;
-  left: 0;
+  left: clamp(32px, 5vw, 88px);
   right: 45%;
   bottom: 14px;
   height: 16px;
@@ -1166,4 +1169,9 @@ html[data-xp="expo"] .xp-title-block::after {
   .xp-b-led {
     animation: none;
   }
+}
+
+/* Flat mode: the opening and About share one colour */
+html:not([data-xp="expo"]) #about {
+  --xp-color: #134a5c !important;
 }
