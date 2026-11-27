@@ -145,7 +145,7 @@ function offsetWithin(el: HTMLElement, root: HTMLElement) {
 }
 
 const STRIP_H = 64;
-const CALLOUTS = 3;
+const CALLOUTS = 1;
 
 /* ───────────── shell ───────────── */
 
@@ -436,59 +436,63 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
       )}px) rotateX(${a.toFixed(4)}rad) translateY(${(c.camera - it.T - it.h).toFixed(2)}px)`;
     };
 
+    /** One label at a time, always on the right, for the card in focus. */
+    let focused: Item | null = null;
     const drawOverlay = () => {
       const svg = overlayRef.current;
-      if (!svg) return;
+      const label = calloutRefs.current[0];
+      if (!svg || !label) return;
       const vh = window.innerHeight;
       const vw = window.innerWidth;
-      const candidates = items
-        .filter((it) => it.callout && !it.hidden)
-        .map((it) => ({ it, r: it.r! }))
-        .filter(({ r }) => r && r.top > 90 && r.top < vh * 0.78)
-        .sort((x, y) => Math.abs(x.r.top - vh * 0.4) - Math.abs(y.r.top - vh * 0.4))
-        .slice(0, CALLOUTS)
-        .sort((x, y) => x.r.top - y.r.top);
-
-      let d = "";
-      calloutRefs.current.forEach((label, i) => {
-        if (!label) return;
-        const c = candidates[i];
-        if (!c) {
-          label.style.opacity = "0";
-          return;
+      const focusLine = vh * 0.42;
+      let best: Item | null = null;
+      let bestDist = Infinity;
+      for (const it of items) {
+        if (!it.callout || it.hidden || !it.r) continue;
+        const top = it.r.top;
+        // "In focus": the card's top edge is in the middle band of the screen.
+        if (top < vh * 0.16 || top > vh * 0.66) continue;
+        const dist = Math.abs(top - focusLine);
+        if (dist < bestDist) {
+          best = it;
+          bestDist = dist;
         }
-        if (label.textContent !== c.it.callout) label.textContent = c.it.callout ?? "";
-        const leftRoom = c.r.left - 230;
-        const side = c.it.idx % 2 === 0 && leftRoom > 150 ? "l" : "r";
-        const w = Math.min(280, side === "l" ? leftRoom - 30 : vw - c.r.right - 70);
-        if (w < 120) {
-          label.style.opacity = "0";
-          return;
-        }
-        label.style.width = `${w}px`;
-        // Measure each label once per text/width instead of every frame.
-        const key = `${c.it.callout}|${Math.round(w / 20)}`;
-        let lh = labelHeights.get(key);
-        if (lh === undefined) {
-          lh = label.offsetHeight;
-          labelHeights.set(key, lh);
-        }
-        const anchorX = side === "l" ? c.r.left : c.r.right;
-        const anchorY = c.r.top + 8;
-        const lx = side === "l" ? c.r.left - 44 - w : c.r.right + 44;
-        const ly = Math.max(70, anchorY - lh - 26);
-        label.style.transform = `translate(${lx}px, ${ly}px)`;
-        label.style.textAlign = side === "l" ? "right" : "left";
-        label.style.opacity = "1";
-        const fromX = side === "l" ? lx + w : lx;
-        const fromY = ly + lh;
-        d += `M${fromX},${fromY} L${fromX + (side === "l" ? 24 : -24)},${fromY} L${anchorX},${anchorY} `;
-        d += `M${anchorX - 3},${anchorY} a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 `;
-      });
-
+      }
       const path = svg.firstElementChild as SVGPathElement | null;
-      if (path) path.setAttribute("d", d);
-
+      if (!best || !best.r) {
+        label.style.opacity = "0";
+        if (path) path.setAttribute("d", "");
+        focused = null;
+        return;
+      }
+      if (best !== focused) {
+        focused = best;
+        label.textContent = best.callout ?? "";
+      }
+      const w = Math.min(280, Math.max(180, vw * 0.18));
+      label.style.width = `${w}px`;
+      const key = `${best.callout}|${Math.round(w / 20)}`;
+      let lh = labelHeights.get(key);
+      if (lh === undefined) {
+        lh = label.offsetHeight;
+        labelHeights.set(key, lh);
+      }
+      const anchorX = Math.min(best.r.right, vw - 12);
+      const anchorY = best.r.top + 10;
+      const lx = vw - 28 - w;
+      const ly = Math.min(vh - 140, Math.max(84, anchorY - lh - 34));
+      label.style.transform = `translate(${lx}px, ${ly}px)`;
+      label.style.textAlign = "left";
+      label.style.opacity = "1";
+      const fromY = ly + lh;
+      const elbowX = Math.min(lx, anchorX + 30);
+      if (path) {
+        path.setAttribute(
+          "d",
+          `M${lx + w},${fromY} L${lx},${fromY} L${elbowX},${fromY} L${anchorX},${anchorY} ` +
+            `M${anchorX - 3},${anchorY} a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0`,
+        );
+      }
     };
 
     const frame = () => {

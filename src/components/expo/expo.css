@@ -1071,3 +1071,47 @@ html:not([data-xp="expo"]) .xp-title {
   font-weight: 600;
   letter-spacing: -0.02em;
 }
+
+/* Callout: one at a time, readable over the road */
+.xp-callout {
+  border-bottom: 0 !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+  transition: opacity 300ms ease;
+}
+
+/* ── Standing 3D section titles (expo) ── */
+html[data-xp="expo"] .xp-title {
+  text-shadow:
+    0 1px 0 #e9e9ee,
+    0 2px 0 #d6d6de,
+    0 3px 0 #c2c2cc,
+    0 4px 0 #aeaeba,
+    0 5px 0 #9a9aa8,
+    0 6px 0 #868696,
+    0 14px 20px rgba(0, 0, 0, 0.35);
+}
+html[data-xp="expo"] .xp-title-block {
+  padding-bottom: 22px;
+}
+html[data-xp="expo"] .xp-title-block::after {
+  /* soft contact shadow where the letters meet the road */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 45%;
+  bottom: 14px;
+  height: 16px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.32), transparent);
+  filter: blur(4px);
+  pointer-events: none;
+}
+.xp-fit-draw {
+  margin: 4px 0 10px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+.xp-fit > li > b {
+  order: -1;
+}

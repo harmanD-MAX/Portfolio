@@ -55,7 +55,11 @@ function Section({
     >
       <div className="xp-section-inner">
         {title && (
-          <div className="xp-block xp-reveal xp-title-block" data-xp-block>
+          <div
+            className="xp-block xp-reveal xp-title-block"
+            data-xp-block
+            data-xp-stand
+          >
             <div>
               <h2 id={`${id}-title`} className="xp-title">
                 {title}
@@ -82,7 +86,7 @@ function Section({
 function NowCard() {
   const lines: [string, string][] = [
     ["whoami", "Backend & infrastructure engineer · CS @ UAlberta"],
-    ["now", "In Google team matching · contributing to Meshery"],
+    ["now", "Contributing Go to Meshery (CNCF)"],
     ["shipped", "UNTAPPED backend · 500+ users across Alberta"],
     ["stack", "Go · Java · C++ · Python · Kubernetes"],
     ["next", "Summer 2027 internship — backend / infra"],
@@ -117,33 +121,33 @@ const MILESTONES: [string, string][] = [
   ["Jan 2026", "First Go PRs to Volcano, a CNCF scheduler"],
   ["Jan–Apr 2026", "Backend intern at La Connexional, shipping UNTAPPED"],
   ["Oct 2026", "Contributing to Meshery (CNCF)"],
-  ["Nov 2026", "3 Meshery PRs merged · in Google team matching"],
+  ["Nov 2026", "3 Meshery pull requests merged"],
 ];
 
-/** Where my experience maps onto the Google teams I'm matching with. */
-const FIT: { team: string; focus: string; points: string[] }[] = [
+/** The work I'm drawn to, and what I already bring to it. */
+const FIT: { team: string; draw: string; bring: string[] }[] = [
   {
-    team: "Gmail",
-    focus: "Reliable backends under real traffic",
-    points: [
-      "Auth, OAuth, password reset and idempotent payment flows in production (UNTAPPED, 500+ users)",
-      "Root-caused a Redis pipeline failure under LRU memory pressure in Volcano, with a regression test",
+    team: "Google Cloud",
+    draw: "Running Kubernetes, schedulers and accelerators as a service — multi-tenant, reliable, at enormous scale.",
+    bring: [
+      "Go contributions to two CNCF projects: the Volcano scheduler and Meshery",
+      "Timeouts and context propagation for Kubernetes cluster discovery (Meshery #23812)",
     ],
   },
   {
     team: "Google Workspace",
-    focus: "Collaborative products and APIs",
-    points: [
+    draw: "Real-time collaboration, where many people edit the same thing at once and every change has to converge.",
+    bring: [
       "REST APIs in Spring Boot and ASP.NET Core, scheduled jobs and event hooks",
       "Real-time sync with Firebase and Firestore across web and Android clients",
     ],
   },
   {
-    team: "Google Cloud",
-    focus: "Kubernetes-native infrastructure in Go",
-    points: [
-      "Go contributions to two CNCF projects: the Volcano scheduler and Meshery",
-      "Timeouts and context propagation for Kubernetes cluster discovery (Meshery #23812)",
+    team: "Gmail",
+    draw: "Storing, delivering and protecting mail for billions of people, with availability that never blinks.",
+    bring: [
+      "Auth, OAuth and idempotent payment flows in production (UNTAPPED, 500+ users)",
+      "Root-caused a Redis pipeline failure under memory pressure in Volcano, with a regression test",
     ],
   },
 ];
@@ -264,30 +268,34 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
       <Section id="home" hero>
         {/* Expo mode opens like a story… */}
         <div className="xp-block xp-expo-only" data-xp-block>
-          <p className="xp-mono xp-kicker">Google team matching · 2026</p>
+          <p className="xp-mono xp-kicker">
+            Distributed systems · Cloud · Backend
+          </p>
           <p className="xp-statement">
-            I&apos;m in Google&apos;s team match.
+            I want to build the systems
             <br />
-            Here&apos;s where I fit.
+            billions of people rely on.
           </p>
           <p className="xp-lede" style={{ color: "#fff" }}>
-            I build distributed, cloud-native backends in Go, Java and C++.
-            I&apos;m looking for a distributed systems, cloud or backend team in
-            Gmail, Google Workspace or Google Cloud.
+            The work behind Google Cloud, Google Workspace and Gmail is the work
+            I want to do: distributed systems, cloud infrastructure and backends
+            that never go down. Here&apos;s what draws me to it, and what I
+            bring.
           </p>
         </div>
         <div
           className="xp-block xp-expo-only"
           data-xp-block
-          data-xp-callout="Where I'd fit"
+          data-xp-callout="The work I want to do"
         >
           <ul className="xp-fit">
             {FIT.map((f) => (
               <li key={f.team}>
-                <span className="xp-mono">{f.focus}</span>
                 <b>{f.team}</b>
+                <p className="xp-fit-draw">{f.draw}</p>
+                <span className="xp-mono">What I bring</span>
                 <ul>
-                  {f.points.map((pt) => (
+                  {f.bring.map((pt) => (
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
@@ -316,7 +324,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
             className="xp-mono"
             style={{ margin: "0 0 14px", color: "rgba(255,255,255,.75)" }}
           >
-            CS @ University of Alberta · In Google team matching
+            CS @ University of Alberta
           </p>
           <h1 className="xp-hero-name">Harmanpreet Singh</h1>
           <p className="xp-lede" style={{ marginTop: 18, color: "#fff" }}>
@@ -435,7 +443,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
             },
             {
               title: "Open to Summer 2027",
-              text: "In Google team matching, looking for a distributed systems, cloud or backend team.",
+              text: "Looking for distributed systems, cloud or backend work.",
             },
           ]}
         />
@@ -656,7 +664,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
       <Section
         id="contact"
         title="Contact"
-        stat={["Open to Summer 2027", "In Google team matching"]}
+        stat={["Open to Summer 2027", "Backend · Cloud · Distributed"]}
       >
         <Feature
           title="Let's build something that holds up"
