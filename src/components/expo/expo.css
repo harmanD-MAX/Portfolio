@@ -400,7 +400,7 @@ html[data-xp="expo"] .xp-strips {
 }
 html[data-xp="expo"] .xp-ribbon {
   z-index: 2;
-  padding-top: 18vh;
+  padding-top: 2vh;
 }
 html[data-xp="expo"] .xp-section {
   background: transparent;
@@ -411,7 +411,7 @@ html[data-xp="expo"] .xp-section-inner {
   margin: 0 48px;
 }
 html[data-xp="expo"] .xp-hero {
-  padding-top: 40px;
+  padding-top: 24px;
 }
 html[data-xp="expo"] .xp-hero-name {
   font-size: clamp(56px, 7vw, 120px);
@@ -871,8 +871,8 @@ html:not([data-xp="expo"]) .xp-title {
 
 /* ── Expo opening: statement, team fit, milestones ── */
 .xp-statement {
-  margin: 0 0 22px;
-  font-size: clamp(56px, 7vw, 120px);
+  margin: 0 0 18px;
+  font-size: clamp(38px, 4.4vw, 72px);
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 0.92;
@@ -1022,34 +1022,11 @@ html:not([data-xp="expo"]) .xp-title {
   transition: opacity 300ms ease;
 }
 
-/* ── Standing 3D section titles (expo) ── */
-html[data-xp="expo"] .xp-title {
-  text-shadow:
-    0 1px 0 #e9e9ee,
-    0 2px 0 #d6d6de,
-    0 3px 0 #c2c2cc,
-    0 4px 0 #aeaeba,
-    0 5px 0 #9a9aa8,
-    0 6px 0 #868696,
-    0 14px 20px rgba(0, 0, 0, 0.35);
-}
 html[data-xp="expo"] .xp-title-block {
   padding-bottom: 22px;
   /* inset from the road edge so the standing letters sit on the road */
   padding-left: clamp(32px, 5vw, 88px);
   padding-right: clamp(16px, 3vw, 48px);
-}
-html[data-xp="expo"] .xp-title-block::after {
-  /* soft contact shadow where the letters meet the road */
-  content: "";
-  position: absolute;
-  left: clamp(32px, 5vw, 88px);
-  right: 45%;
-  bottom: 14px;
-  height: 16px;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.32), transparent);
-  filter: blur(4px);
-  pointer-events: none;
 }
 .xp-fit-draw {
   margin: 4px 0 10px;
@@ -1171,7 +1148,9 @@ html[data-xp="expo"] .xp-title-block::after {
   }
 }
 
-/* Flat mode: the opening and About share one colour */
-html:not([data-xp="expo"]) #about {
-  --xp-color: #134a5c !important;
+
+/* Bent copies are visual only: selecting/copying text shouldn't duplicate it */
+.xp-slice {
+  user-select: none;
+  -webkit-user-select: none;
 }

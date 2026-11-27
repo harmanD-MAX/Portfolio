@@ -623,9 +623,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
     };
   }, [mode]);
 
-  // In flat mode the opening and About share the opening's colour.
-  const activeId = mode === "flat" && active === "about" ? "home" : active;
-  const activeColor = XP_SECTIONS.find((s) => s.id === activeId)?.color ?? XP_SECTIONS[0].color;
+  const activeColor = XP_SECTIONS.find((s) => s.id === active)?.color ?? XP_SECTIONS[0].color;
 
   return (
     <XpContext.Provider value={{ scrollToSection }}>

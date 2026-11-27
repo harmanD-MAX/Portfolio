@@ -59,7 +59,6 @@ function Section({
           <div
             className="xp-block xp-reveal xp-title-block"
             data-xp-block
-            data-xp-stand
           >
             <div>
               <h2 id={`${id}-title`} className="xp-title">
@@ -91,28 +90,28 @@ const MILESTONES: [string, string][] = [
   ["Nov 2026", "3 Meshery pull requests merged"],
 ];
 
-/** The work I'm drawn to, and what I already bring to it. */
-const FIT: { team: string; draw: string; bring: string[] }[] = [
+/** Kinds of problems I want to work on, and where I'm already working on them. */
+const FIT: { theme: string; draw: string; doing: string[] }[] = [
   {
-    team: "Google Cloud",
-    draw: "Running Kubernetes, schedulers and accelerators as a service — multi-tenant, reliable, at enormous scale.",
-    bring: [
+    theme: "Infrastructure as a shared service",
+    draw: "Running containers, schedulers and accelerators for many tenants at once — reliable, fair, and fast to scale.",
+    doing: [
       "Go contributions to two CNCF projects: the Volcano scheduler and Meshery",
       "Timeouts and context propagation for Kubernetes cluster discovery (Meshery #23812)",
     ],
   },
   {
-    team: "Google Workspace",
-    draw: "Real-time collaboration, where many people edit the same thing at once and every change has to converge.",
-    bring: [
+    theme: "Real-time collaboration",
+    draw: "Products where many people work on the same thing at once, and every change has to converge.",
+    doing: [
       "REST APIs in Spring Boot and ASP.NET Core, scheduled jobs and event hooks",
       "Real-time sync with Firebase and Firestore across web and Android clients",
     ],
   },
   {
-    team: "Gmail",
-    draw: "Storing, delivering and protecting mail for billions of people, with availability that never blinks.",
-    bring: [
+    theme: "Messaging and data that never go down",
+    draw: "Storing, delivering and protecting people's data at huge scale, where an outage is never an option.",
+    doing: [
       "Auth, OAuth and idempotent payment flows in production (UNTAPPED, 500+ users)",
       "Root-caused a Redis pipeline failure under memory pressure in Volcano, with a regression test",
     ],
@@ -239,15 +238,15 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
             Distributed systems · Cloud · Backend
           </p>
           <p className="xp-statement">
-            I want to build the systems
+            I build the systems
             <br />
-            billions of people rely on.
+            that stay up when everyone shows up.
           </p>
           <p className="xp-lede" style={{ color: "#fff" }}>
-            The work behind Google Cloud, Google Workspace and Gmail is the work
-            I want to do: distributed systems, cloud infrastructure and backends
-            that never go down. Here&apos;s what draws me to it, and what I
-            bring.
+            My work lives where scale gets hard: schedulers that place work
+            across clusters, services that sync in real time, and backends that
+            can&apos;t afford to drop a request. Here&apos;s the work I want to
+            do, and where I&apos;m already doing it.
           </p>
         </div>
         <div
@@ -257,12 +256,12 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
         >
           <ul className="xp-fit">
             {FIT.map((f) => (
-              <li key={f.team}>
-                <b>{f.team}</b>
+              <li key={f.theme}>
+                <b>{f.theme}</b>
                 <p className="xp-fit-draw">{f.draw}</p>
-                <span className="xp-mono">What I bring</span>
+                <span className="xp-mono">Where I&apos;m doing it</span>
                 <ul>
-                  {f.bring.map((pt) => (
+                  {f.doing.map((pt) => (
                     <li key={pt}>{pt}</li>
                   ))}
                 </ul>
