@@ -15,7 +15,7 @@ import { ChevronDown, Github } from "lucide-react";
 import { profile } from "@/lib/site-data";
 
 import { XP_FORMULAS, XP_SECTIONS, XP_STORAGE_KEY, type XpMode } from "./expo-data";
-import { XpWireframes } from "./expo-wireframes";
+import { XP_PROPS, XpProp } from "./expo-wireframes";
 
 /* ───────────── mode store (html[data-xp] is the source of truth) ───────────── */
 
@@ -113,8 +113,13 @@ type Item = {
   callout?: string;
   idx: number;
   stand?: boolean;
+  ox?: number; // transform-origin x (the ribbon centre, relative to the element)
 };
-type Strip = { top: number; h: number; color: string; tick?: number };
+type Strip = { top: number; h: number; color: string; tick?: number; label?: string };
+/** A wireframe object standing beside the road. */
+type Spot = { top: number; side: "l" | "r"; kind: number };
+const PROP_SIZE = 300;
+const PROP_EVERY = 640;
 
 function offsetWithin(el: HTMLElement, root: HTMLElement) {
   let y = 0;
@@ -137,6 +142,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
   const [active, setActive] = useState<string>(XP_SECTIONS[0].id);
   const [menuOpen, setMenuOpen] = useState(false);
   const [strips, setStrips] = useState<Strip[]>([]);
+  const [spots, setSpots] = useState<Spot[]>([]);
 
   const rootRef = useRef<HTMLDivElement>(null);
   const ribbonRef = useRef<HTMLDivElement>(null);
@@ -146,7 +152,6 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
   const calloutRefs = useRef<(HTMLDivElement | null)[]>([]);
   const indexRef = useRef<HTMLDivElement>(null);
   const formulaRefs = useRef<(HTMLElement | null)[]>([]);
-  const wireRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(active);
   const curveRef = useRef<Curve | null>(null);
   const sectionTops = useRef<{ id: string; top: number; h: number }[]>([]);
@@ -279,6 +284,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         top: offsetWithin(el, ribbon),
         h: el.offsetHeight,
         color: el.dataset.xpColor ?? "#222",
+        label: el.dataset.xpLabel ?? "",
       }));
       sectionTops.current = secs;
       const next: Strip[] = [];
@@ -286,13 +292,27 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         for (let y = s.top; y < s.top + s.h; y += STRIP_H) {
           const h = Math.min(STRIP_H, s.top + s.h - y) + 1;
           const k = Math.ceil(y / TICK_EVERY) * TICK_EVERY;
-          next.push({ top: y, h, color: s.color, tick: k < y + h && k > 0 ? k : undefined });
+          next.push({
+            top: y,
+            h,
+            color: s.color,
+            tick: k < y + h && k > 0 ? k : undefined,
+            label: y === s.top && s.label !== "Index" ? s.label : undefined,
+          });
         }
+      }
+      const total = secs.length ? secs[secs.length - 1].top + secs[secs.length - 1].h : 0;
+      const nextSpots: Spot[] = [];
+      for (let y = 640, i = 0; y < total; y += PROP_EVERY, i++) {
+        // Both shoulders of the road, staggered so they don't mirror each other.
+        nextSpots.push({ top: y, side: "r", kind: i % XP_PROPS.length });
+        nextSpots.push({ top: y + PROP_EVERY / 2, side: "l", kind: (i + 2) % XP_PROPS.length });
       }
       const key = next.length + ":" + (next[next.length - 1]?.top ?? 0);
       if (key !== lastStripsKey) {
         lastStripsKey = key;
         setStrips(next);
+        setSpots(nextSpots);
       }
       spacer.style.height = `${ribbon.offsetHeight + vh * 0.7}px`;
       dirty = true;
@@ -301,9 +321,19 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
     const collectStrips = () => {
       const layer = stripsRef.current;
       if (!layer) return;
+      const half = layer.offsetWidth / 2;
       stripItems = [...layer.children].map((n, idx) => {
         const el = n as HTMLElement;
-        return { el, T: Number(el.dataset.top), h: Number(el.dataset.h), hidden: false, section: "", idx };
+        return {
+          el,
+          T: Number(el.dataset.top),
+          h: Number(el.dataset.h),
+          hidden: false,
+          section: "",
+          idx,
+          stand: el.dataset.stand !== undefined,
+          ox: half - el.offsetLeft,
+        };
       });
       dirty = true;
     };
@@ -329,7 +359,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         it.el.style.visibility = "";
         it.hidden = false;
       }
-      it.el.style.transformOrigin = `50% ${c.camera - it.T}px`;
+      it.el.style.transformOrigin = `${it.ox === undefined ? "50%" : `${it.ox}px`} ${c.camera - it.T}px`;
       it.el.style.transform = `perspective(${c.persp}px) translate3d(0, ${(p.y - c.camera).toFixed(2)}px, ${p.z.toFixed(
         2,
       )}px) rotateX(${a.toFixed(4)}rad) translateY(${(c.camera - it.T - it.h).toFixed(2)}px)`;
@@ -379,35 +409,13 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         d += `M${anchorX - 3},${anchorY} a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 `;
       });
 
-      // Lines from the active index entry to the active section's visible blocks.
-      const dot = indexRef.current?.querySelector<HTMLElement>('[aria-current="true"] .xp-index-dot');
-      if (dot) {
-        const dr = dot.getBoundingClientRect();
-        const x0 = dr.right + 4;
-        const y0 = dr.top + dr.height / 2;
-        items
-          .filter((it) => !it.hidden && it.section === activeRef.current && it.callout)
-          .map((it) => it.el.getBoundingClientRect())
-          .filter((r) => r.top > 70 && r.top < vh - 40)
-          .slice(0, 4)
-          .forEach((r) => {
-            const x1 = r.left;
-            const y1 = r.top + 8;
-            const mx = x0 + (x1 - x0) * 0.55;
-            d += `M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1} `;
-          });
-      }
       const path = svg.firstElementChild as SVGPathElement | null;
       if (path) path.setAttribute("d", d);
 
-      // Backdrop motion: formula phases and floating wireframes follow the scroll.
+      // Backdrop motion: formula phases follow the scroll.
       formulaRefs.current.forEach((f, i) => {
         if (f) f.textContent = `φ ${(((sy / 900 + i * 1.3) % 6.28) + 0.01).toFixed(2)}`;
       });
-      if (wireRef.current) {
-        wireRef.current.style.setProperty("--xp-drift", `${Math.sin(sy / 900) * 26}px`);
-        wireRef.current.style.setProperty("--xp-spin", `${(sy / 60) % 360}deg`);
-      }
     };
 
     const frame = () => {
@@ -482,7 +490,6 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
             <circle cx="12" cy="8" r="58" vectorEffect="non-scaling-stroke" />
             <circle cx="92" cy="96" r="34" vectorEffect="non-scaling-stroke" />
           </svg>
-          <XpWireframes ref={wireRef} />
           {XP_FORMULAS.map((f, i) => (
             <div key={f.text} className="xp-formula" style={{ left: f.x, top: f.y }}>
               {f.text}
@@ -557,6 +564,12 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
                   data-h={s.h}
                   style={{ top: s.top, height: s.h, backgroundColor: s.color, backgroundPosition: `13px ${29 - s.top}px, 61px ${7 - s.top}px` }}
                 >
+                  {s.label && (
+                    <>
+                      <span className="xp-roadsign xp-tick-l">{s.label}</span>
+                      <span className="xp-roadsign xp-tick-r">{s.label}</span>
+                    </>
+                  )}
                   {s.tick !== undefined && (
                     <>
                       <span className="xp-tick xp-tick-l" style={{ top: s.tick - s.top - 8 }}>
@@ -567,6 +580,19 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
                       </span>
                     </>
                   )}
+                </div>
+              ))}
+            {mode === "expo" &&
+              spots.map((sp) => (
+                <div
+                  key={`p${sp.side}${sp.top}`}
+                  className={`xp-prop xp-prop-${sp.side}`}
+                  data-top={sp.top - PROP_SIZE}
+                  data-h={PROP_SIZE}
+                  data-stand=""
+                  style={{ top: sp.top - PROP_SIZE, width: PROP_SIZE, height: PROP_SIZE }}
+                >
+                  <XpProp prop={XP_PROPS[sp.kind]} />
                 </div>
               ))}
           </div>

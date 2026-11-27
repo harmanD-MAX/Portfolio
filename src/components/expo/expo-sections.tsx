@@ -6,6 +6,7 @@ import { MergedPrTable } from "@/components/site/merged-pr-table";
 import { VisitorCounter } from "@/components/site/visitor-counter";
 import { experiences, moreProjectsUrl, profile, projects, skills } from "@/lib/site-data";
 
+import { XpCluster } from "./expo-cluster";
 import { XP_SECTIONS, type XpSectionId } from "./expo-data";
 import { XpNetwork } from "./expo-network";
 
@@ -20,22 +21,16 @@ export type XpArticle = {
 
 const colorOf = (id: XpSectionId) => XP_SECTIONS.find((s) => s.id === id)!.color;
 
-function Section({
-  id,
-  title,
-  children,
-  hero,
-}: {
-  id: XpSectionId;
-  title?: string;
-  children: React.ReactNode;
-  hero?: boolean;
-}) {
+/* ───────────── building blocks ───────────── */
+
+function Section({ id, title, children, hero }: { id: XpSectionId; title?: string; children: React.ReactNode; hero?: boolean }) {
+  const idx = XP_SECTIONS.findIndex((s) => s.id === id);
   return (
     <section
       id={id}
       data-xp-section
       data-xp-color={colorOf(id)}
+      data-xp-label={XP_SECTIONS[idx].label}
       className={`xp-section${hero ? " xp-hero" : ""}`}
       style={{ ["--xp-color" as string]: colorOf(id) }}
       aria-labelledby={title ? `${id}-title` : undefined}
@@ -47,6 +42,7 @@ function Section({
             <h2 id={`${id}-title`} className="xp-title">
               {title}
             </h2>
+            <XpCluster label={title} seed={idx * 97 + 13} />
           </div>
         )}
         {children}
@@ -55,35 +51,89 @@ function Section({
   );
 }
 
-function PanelHead({ title, lede }: { title: string; lede?: React.ReactNode }) {
+/** Axis gizmo drawn at a slab's corner (expo only). */
+function Gizmo() {
   return (
-    <div className="xp-panel-head">
-      <span className="xp-square" aria-hidden />
-      <div>
-        <h3>{title}</h3>
-        {lede && <p className="xp-lede">{lede}</p>}
-      </div>
+    <svg className="xp-gizmo" viewBox="0 0 120 70" aria-hidden>
+      <path d="M20 50 L110 50 M20 50 L20 6 M20 50 L58 30" />
+      <path d="M44 50 A24 24 0 0 0 40 38" />
+      <text x="96" y="64">x(t)</text>
+      <text x="24" y="10">z(t)</text>
+      <text x="60" y="28">y(t)</text>
+      <text x="46" y="44">θ</text>
+    </svg>
+  );
+}
+
+/** A feature "slab": square-marked title, lede, actions, then a large visual. */
+function Feature({
+  title,
+  lede,
+  callout,
+  meta,
+  icon,
+  actions,
+  media,
+  children,
+}: {
+  title: string;
+  lede?: React.ReactNode;
+  callout?: string;
+  meta?: string;
+  icon?: React.ReactNode;
+  actions?: React.ReactNode;
+  media?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className="xp-block xp-reveal" data-xp-block data-xp-callout={callout ?? title}>
+      <article className="xp-panel xp-feature">
+        <div className="xp-feature-head">
+          <span className="xp-square" aria-hidden />
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div className="xp-feature-title">
+              {icon}
+              <h3>{title}</h3>
+              {meta && <span className="xp-mono xp-meta">{meta}</span>}
+            </div>
+            {lede && <p className="xp-lede">{lede}</p>}
+            {actions && <div className="xp-actions">{actions}</div>}
+          </div>
+        </div>
+        {children}
+        {media && <div className="xp-feature-media">{media}</div>}
+        <Gizmo />
+      </article>
     </div>
   );
 }
 
-const LANGUAGES = [
-  {
-    name: "Java",
-    role: "My everyday language for services",
-    body: "I build REST APIs with Spring Boot and Spring AI, and shipped a team Android app in it. Java taught me clean structure, real testing, and writing code other people can pick up and run with.",
-  },
-  {
-    name: "C++",
-    role: "Where I go when performance matters",
-    body: "I wrote ArenaNet, a C++20 multiplayer backend with async TCP on Asio, matchmaking, and ELO rankings. C++ taught me to think about memory, concurrency, and every byte on the wire.",
-  },
-  {
-    name: "Go",
-    role: "The language of cloud-native infra",
-    body: "I contribute Go to CNCF projects — Volcano's Kubernetes scheduler and Meshery — including tracking down a Redis pipeline bug that was silently aborting GC batches.",
-  },
-] as const;
+/** A row of short notes, each hung from a dot on a hairline. */
+function Notes({ items, callout }: { items: { title?: string; text: React.ReactNode }[]; callout?: string }) {
+  return (
+    <div className="xp-block xp-reveal" data-xp-block data-xp-callout={callout}>
+      <ul className="xp-notes">
+        {items.map((n, i) => (
+          <li key={i} className="xp-note">
+            {n.title && <b>{n.title}</b>}
+            {n.text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const Pill = ({ href, children, external }: { href: string; children: React.ReactNode; external?: boolean }) =>
+  external ? (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="xp-pill xp-mono">
+      {children} <ArrowUpRight size={13} aria-hidden />
+    </a>
+  ) : (
+    <Link href={href} className="xp-pill xp-mono">
+      {children}
+    </Link>
+  );
 
 const FOCUS = [
   "Distributed Systems",
@@ -94,6 +144,8 @@ const FOCUS = [
   "Android",
   "Low-Level Systems",
 ];
+
+/* ───────────── page content ───────────── */
 
 export function XpContent({ articles }: { articles: XpArticle[] }) {
   return (
@@ -112,8 +164,8 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
         </div>
         <div className="xp-block" data-xp-block>
           <p className="xp-lede" style={{ marginTop: 0, color: "#fff" }}>
-            Backend and infrastructure engineer. I build the services, schedulers and data layers that keep
-            products standing — in Java, C++, Go and Python.
+            Backend and infrastructure engineer. I build the services, schedulers and data layers that keep products
+            standing — in Java, C++, Go and Python.
           </p>
           <ul className="xp-mono" style={{ display: "flex", flexWrap: "wrap", gap: 8, padding: 0, margin: "22px 0 0", listStyle: "none" }}>
             {FOCUS.map((f) => (
@@ -127,27 +179,23 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
         <div className="xp-block" data-xp-block data-xp-callout="Everything I build, one map">
           <div className="xp-hero-grid">
             <div style={{ display: "grid", gap: 14, alignContent: "start" }}>
-              <div className="xp-stat">
-                <p className="xp-mono" style={{ margin: 0, opacity: 0.7 }}>Open source</p>
-                <p style={{ margin: "6px 0 0", fontSize: 20, letterSpacing: "-.02em" }}>
-                  Contributor to Meshery and Volcano, two CNCF projects
-                </p>
-              </div>
-              <div className="xp-stat">
-                <p className="xp-mono" style={{ margin: 0, opacity: 0.7 }}>Award</p>
-                <p style={{ margin: "6px 0 0", fontSize: 20, letterSpacing: "-.02em" }}>
-                  Google Maps Platform Hackathon 2025 winner — GeoScope
-                </p>
-              </div>
-              <div className="xp-stat">
-                <p className="xp-mono" style={{ margin: 0, opacity: 0.7 }}>Production</p>
-                <p style={{ margin: "6px 0 0", fontSize: 20, letterSpacing: "-.02em" }}>
-                  Backend for UNTAPPED, used by 500+ people across Alberta
-                </p>
-              </div>
+              {[
+                ["Open source", "Contributor to Meshery and Volcano, two CNCF projects"],
+                ["Award", "Google Maps Platform Hackathon 2025 winner — GeoScope"],
+                ["Production", "Backend for UNTAPPED, used by 500+ people across Alberta"],
+              ].map(([k, v]) => (
+                <div key={k} className="xp-stat">
+                  <p className="xp-mono" style={{ margin: 0, opacity: 0.7 }}>
+                    {k}
+                  </p>
+                  <p style={{ margin: "6px 0 0", fontSize: 20, letterSpacing: "-.02em" }}>{v}</p>
+                </div>
+              ))}
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 6 }}>
-                <a href="#projects" className="xp-pill xp-mono">View projects</a>
-                <Link href="/blog" className="xp-pill xp-mono">Read articles</Link>
+                <a href="#projects" className="xp-pill xp-mono">
+                  View projects
+                </a>
+                <Pill href="/blog">Read articles</Pill>
               </div>
               <VisitorCounter />
             </div>
@@ -158,207 +206,211 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
 
       {/* ── About ── */}
       <Section id="about" title="About">
-        <div className="xp-block xp-reveal" data-xp-block data-xp-callout="I like the parts nobody sees">
-          <div className="xp-panel">
-            <PanelHead
-              title="Backend first"
-              lede={
-                <>
-                  I&apos;m Harman, a final-year Computer Science student at the University of Alberta. I&apos;m happiest
-                  on the backend: the services, queues and data layers that quietly keep a product standing once
-                  real traffic shows up. Open to Summer 2027 internships.
-                </>
-              }
-            />
-            <div className="xp-grid-3" style={{ marginTop: 30 }}>
-              {LANGUAGES.map((l) => (
-                <div key={l.name}>
-                  <p className="xp-mono" style={{ margin: 0 }}>{l.name}</p>
-                  <p style={{ margin: "6px 0 8px", fontSize: 18, fontWeight: 500 }}>{l.role}</p>
-                  <p className="xp-body">{l.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+        <Feature
+          title="Backend first"
+          callout="I like the parts nobody sees"
+          lede={
+            <>
+              I&apos;m Harman, a final-year Computer Science student at the University of Alberta. I&apos;m happiest on
+              the backend: the services, queues and data layers that quietly keep a product standing once real traffic
+              shows up.
+            </>
+          }
+          actions={
+            <>
+              <a href={`mailto:${profile.email}`} className="xp-pill xp-mono">
+                Say hello
+              </a>
+              <Pill href={profile.github} external>
+                GitHub
+              </Pill>
+            </>
+          }
+        />
+        <Notes
+          items={[
+            {
+              title: "Java — everyday services",
+              text: "REST APIs with Spring Boot and Spring AI, and a team Android app. Clean structure and real tests.",
+            },
+            {
+              title: "C++ — when performance matters",
+              text: "ArenaNet: async TCP on Asio, matchmaking and ELO. Memory, concurrency, every byte on the wire.",
+            },
+            {
+              title: "Go — cloud-native infra",
+              text: "Contributions to Meshery and Volcano, including a Redis pipeline bug silently aborting GC batches.",
+            },
+            {
+              title: "Open to Summer 2027",
+              text: "Looking for backend, infrastructure or platform internships. Based in Edmonton, Canada.",
+            },
+          ]}
+        />
       </Section>
 
       {/* ── Experience ── */}
       <Section id="experience" title="Experience">
-        {experiences.map((exp) => (
-          <div
-            key={`${exp.company}-${exp.role}`}
-            className="xp-block xp-reveal"
-            data-xp-block
-            data-xp-callout={exp.company.replace(" (CNCF)", "")}
-          >
-            <div className="xp-panel">
-              <div style={{ display: "flex", gap: 16, alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap" }}>
-                <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
-                  {exp.logo ? (
-                    <span style={{ width: 46, height: 46, background: "#fff", borderRadius: 10, padding: 6, display: "grid", placeItems: "center" }}>
+        {experiences.map((exp) => {
+          const [lead, ...rest] = exp.bullets;
+          return (
+            <div key={`${exp.company}-${exp.role}`}>
+              <Feature
+                title={exp.role}
+                callout={exp.company.replace(" (CNCF)", "")}
+                meta={`${exp.company} · ${exp.duration}`}
+                icon={
+                  exp.logo ? (
+                    <span className="xp-logo">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={exp.logo} alt={`${exp.company} logo`} width={34} height={34} style={{ objectFit: "contain" }} />
+                      <img src={exp.logo} alt={`${exp.company} logo`} width={30} height={30} />
                     </span>
                   ) : (
-                    <span className="xp-mono" style={{ width: 46, height: 46, border: "1px solid rgba(255,255,255,.35)", borderRadius: 10, display: "grid", placeItems: "center" }}>
+                    <span className="xp-logo xp-logo-ghost" aria-hidden>
                       ▣
                     </span>
-                  )}
-                  <div>
-                    <h3>{exp.role}</h3>
-                    <p className="xp-mono" style={{ margin: "4px 0 0", opacity: 0.75 }}>{exp.company}</p>
-                  </div>
-                </div>
-                <span className="xp-mono" style={{ opacity: 0.75 }}>{exp.duration}</span>
-              </div>
-              <ul style={{ listStyle: "none", padding: 0, margin: "22px 0 0", display: "grid", gap: 10, maxWidth: 760 }}>
-                {exp.bullets.map((b) => (
-                  <li key={b.slice(0, 40)} className="xp-bullet xp-body">
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              {exp.mergedPrs && <MergedPrTable source={exp.mergedPrs.source} label={exp.mergedPrs.label} />}
-              {exp.certLink && (
-                <a href={exp.certLink} target="_blank" rel="noopener noreferrer" className="xp-pill xp-mono" style={{ marginTop: 20 }}>
-                  {exp.certText ?? "View certificate"} <ArrowUpRight size={13} aria-hidden />
-                </a>
-              )}
+                  )
+                }
+                lede={lead}
+                actions={
+                  exp.certLink ? (
+                    <Pill href={exp.certLink} external>
+                      {exp.certText ?? "View certificate"}
+                    </Pill>
+                  ) : undefined
+                }
+                media={
+                  exp.mergedPrs ? (
+                    <div className="xp-card-light">
+                      <MergedPrTable source={exp.mergedPrs.source} label={exp.mergedPrs.label} />
+                    </div>
+                  ) : undefined
+                }
+              />
+              {rest.length > 0 && <Notes items={rest.map((b) => ({ text: b }))} />}
             </div>
-          </div>
-        ))}
+          );
+        })}
       </Section>
 
       {/* ── Skills ── */}
       <Section id="skills" title="Skills">
-        <div className="xp-block xp-reveal" data-xp-block data-xp-callout="From product to the metal">
-          <div className="xp-panel">
-            <PanelHead
-              title="Toolbox"
-              lede="Languages, systems and platforms I've shipped with — from Android clients and LLM features down to async TCP servers."
-            />
-            <div className="xp-grid-3" style={{ marginTop: 28, rowGap: 30 }}>
-              {skills.map((group) => (
-                <div key={group.title}>
-                  <p className="xp-mono" style={{ margin: "0 0 10px", opacity: 0.75 }}>{group.title}</p>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-                    {group.items.map((item) => (
-                      <span key={item} className="xp-chip xp-mono">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
+        <Feature
+          title="Toolbox"
+          callout="From product to the metal"
+          lede="Languages, systems and platforms I've shipped with — from Android clients and LLM features down to async TCP servers."
+        >
+          <div className="xp-skill-grid">
+            {skills.map((group) => (
+              <div key={group.title}>
+                <p className="xp-mono" style={{ margin: "0 0 10px", opacity: 0.75 }}>
+                  {group.title}
+                </p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {group.items.map((item) => (
+                    <span key={item} className="xp-chip xp-mono">
+                      {item}
+                    </span>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
-        </div>
+        </Feature>
       </Section>
 
       {/* ── Projects ── */}
       <Section id="projects" title="Projects">
         {projects.map((p) => (
-          <div key={p.name} className="xp-block xp-reveal" data-xp-block data-xp-callout={p.name}>
-            <div className="xp-panel">
-              <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1.05fr) minmax(0,1fr)", gap: 30, alignItems: "start" }} className="xp-proj">
-                <div>
-                  <PanelHead title={`${p.name} — ${p.kicker}`} />
-                  <p className="xp-body" style={{ marginTop: 14, fontSize: 16 }}>{p.description}</p>
-                  <div className="xp-mono" style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 16 }}>
-                    {p.stack.map((s) => (
-                      <span key={s} className="xp-chip">{s}</span>
-                    ))}
-                  </div>
-                  {p.award && (
-                    <div className="xp-mono" style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: 8 }}>
-                      {p.award.links.map((l) => (
-                        <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="xp-chip" style={{ textDecoration: "none", borderColor: "#ffd166", color: "#ffd166" }}>
-                          ★ {l.label}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 18, alignItems: "center" }}>
-                    <a href={p.href} target="_blank" rel="noopener noreferrer" className="xp-pill xp-mono">
-                      View repository <ArrowUpRight size={13} aria-hidden />
-                    </a>
-                  </div>
-                  {p.demo && (
-                    <div className="xp-demo" style={{ marginTop: 14 }}>
-                      <DemoRequest project={p.name} />
-                    </div>
-                  )}
-                </div>
-                {p.image && (
-                  <div className="xp-media" style={{ aspectRatio: "4 / 3" }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.image} alt={`${p.name} screenshot`} loading="lazy" />
-                  </div>
-                )}
-              </div>
+          <Feature
+            key={p.name}
+            title={`${p.name} — ${p.kicker}`}
+            callout={p.name}
+            lede={p.description}
+            actions={
+              <>
+                <Pill href={p.href} external>
+                  View repository
+                </Pill>
+                {p.award?.links.map((l) => (
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="xp-pill xp-mono xp-pill-gold">
+                    ★ {l.label}
+                  </a>
+                ))}
+              </>
+            }
+            media={
+              p.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.image} alt={`${p.name} interface`} loading="lazy" width={1200} height={800} />
+              ) : undefined
+            }
+          >
+            <div className="xp-mono xp-stack">
+              {p.stack.map((s) => (
+                <span key={s} className="xp-chip">
+                  {s}
+                </span>
+              ))}
             </div>
-          </div>
+            {p.demo && (
+              <div className="xp-demo" style={{ marginTop: 14, paddingLeft: 19 }}>
+                <DemoRequest project={p.name} />
+              </div>
+            )}
+          </Feature>
         ))}
-        <div className="xp-block xp-reveal" data-xp-block>
-          <a href={moreProjectsUrl} target="_blank" rel="noopener noreferrer" className="xp-pill xp-mono">
-            More on GitHub <ArrowUpRight size={13} aria-hidden />
-          </a>
-        </div>
+        <Notes
+          items={[
+            { title: "More on GitHub", text: <a href={moreProjectsUrl} target="_blank" rel="noopener noreferrer">Every repository, experiments included ↗</a> },
+            { title: "Stack I reach for", text: "Spring Boot, Go, C++20, Next.js, PostgreSQL, Redis, Kubernetes." },
+            { title: "Open source", text: "Go contributions to Meshery and Volcano, both CNCF projects." },
+          ]}
+        />
       </Section>
 
       {/* ── Writing ── */}
       <Section id="writing" title="Writing">
         {articles.map((a) => (
-          <div key={a.slug} className="xp-block xp-reveal" data-xp-block data-xp-callout={a.category}>
-            <div className="xp-panel">
-              <PanelHead title={a.title} lede={a.excerpt} />
-              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14, marginTop: 18, paddingLeft: 19 }}>
-                <Link href={`/blog/${a.slug}`} className="xp-pill xp-mono">
-                  Read article
-                </Link>
-                <span className="xp-mono" style={{ opacity: 0.7 }}>
-                  {a.publishedAt} · {a.readTime}
-                </span>
-              </div>
-            </div>
-          </div>
+          <Feature
+            key={a.slug}
+            title={a.title}
+            callout={a.category}
+            meta={`${a.publishedAt} · ${a.readTime}`}
+            lede={a.excerpt}
+            actions={<Pill href={`/blog/${a.slug}`}>Read article</Pill>}
+          />
         ))}
-        <div className="xp-block xp-reveal" data-xp-block>
-          <Link href="/blog" className="xp-pill xp-mono">
-            All articles <ArrowUpRight size={13} aria-hidden />
-          </Link>
-        </div>
+        <Notes items={[{ title: "All articles", text: <Link href="/blog">Cloud infrastructure, Kubernetes and AI serving ↗</Link> }]} />
       </Section>
 
       {/* ── Contact ── */}
       <Section id="contact" title="Contact">
-        <div className="xp-block xp-reveal" data-xp-block data-xp-callout="Say hello">
-          <div className="xp-panel">
-            <PanelHead
-              title="Let's build something that holds up"
-              lede="Internships, open-source collaboration, or just a good systems conversation — my inbox is open."
-            />
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 22, paddingLeft: 19 }}>
+        <Feature
+          title="Let's build something that holds up"
+          callout="Say hello"
+          lede="Internships, open-source collaboration, or just a good systems conversation — my inbox is open."
+          actions={
+            <>
               <a href={`mailto:${profile.email}`} className="xp-pill xp-mono">
                 {profile.email}
               </a>
-              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="xp-pill xp-mono">
-                GitHub <ArrowUpRight size={13} aria-hidden />
-              </a>
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="xp-pill xp-mono">
-                LinkedIn <ArrowUpRight size={13} aria-hidden />
-              </a>
-            </div>
-          </div>
-        </div>
+              <Pill href={profile.github} external>
+                GitHub
+              </Pill>
+              <Pill href={profile.linkedin} external>
+                LinkedIn
+              </Pill>
+            </>
+          }
+        />
         <footer className="xp-block" data-xp-block style={{ paddingTop: 40 }}>
-          <p style={{ margin: 0, fontSize: 18, fontStyle: "italic", opacity: 0.8, maxWidth: 760 }}>
-            &ldquo;{profile.hindiQuote}&rdquo;
-          </p>
+          <p style={{ margin: 0, fontSize: 18, fontStyle: "italic", opacity: 0.8, maxWidth: 760 }}>&ldquo;{profile.hindiQuote}&rdquo;</p>
           <div className="xp-mono" style={{ display: "flex", flexWrap: "wrap", gap: 18, marginTop: 18, alignItems: "center", opacity: 0.85 }}>
             <VisitorCounter />
-            <span>{profile.tag} · © {new Date().getFullYear()}</span>
+            <span>
+              {profile.tag} · © {new Date().getFullYear()}
+            </span>
           </div>
         </footer>
       </Section>

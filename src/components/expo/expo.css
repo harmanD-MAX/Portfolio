@@ -719,3 +719,263 @@ html[data-xp="expo"] .xp-strip {
 .xp-demo span {
   color: rgba(255, 255, 255, 0.85);
 }
+
+/* ── Feature slabs ── */
+.xp-feature {
+  padding: 30px 32px 34px;
+}
+.xp-feature-head {
+  display: flex;
+  gap: 12px;
+  max-width: 820px;
+}
+.xp-feature-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.xp-meta {
+  color: var(--xp-faint);
+}
+.xp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.xp-pill-gold {
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffd166 !important;
+}
+.xp-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+  padding-left: 19px;
+}
+.xp-feature-media {
+  margin: 28px -6px -8px;
+}
+.xp-feature-media > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.xp-logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #fff;
+}
+.xp-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.xp-logo-ghost {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.xp-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+  padding-left: 19px;
+}
+
+/* Light card for embedded UI (the merged-PR table) */
+.xp-card-light {
+  --background: 0 0% 100%;
+  --foreground: 225 25% 12%;
+  --card: 0 0% 100%;
+  --border: 220 14% 86%;
+  --primary: 231 94% 34%;
+  --muted-foreground: 220 9% 46%;
+  max-width: 720px;
+  padding: 8px;
+  border-radius: 18px;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+}
+.xp-card-light > div {
+  max-width: none !important;
+  margin-top: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+/* ── Notes row ── */
+.xp-notes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.xp-note {
+  position: relative;
+  padding-top: 16px;
+  color: var(--xp-dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.xp-note::before {
+  content: "";
+  position: absolute;
+  top: -3.5px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #fff;
+}
+.xp-note::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: -16px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.xp-note b {
+  display: block;
+  margin-bottom: 4px;
+  color: #fff;
+  font-weight: 500;
+}
+.xp-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ── Title cluster ── */
+.xp-title-block {
+  min-height: 1px;
+}
+.xp-cluster {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: min(440px, 42%);
+  transform: translateY(-58%);
+  overflow: visible;
+  pointer-events: none;
+}
+.xp-cl-edge {
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 0.8;
+}
+.xp-cl-edge.far {
+  stroke: rgba(255, 255, 255, 0.22);
+}
+.xp-cl-node {
+  fill: #fff;
+  animation: xp-twinkle 4.5s ease-in-out infinite;
+}
+.xp-cl-thumb rect:first-child {
+  fill: #fff;
+}
+.xp-cl-ink {
+  fill: rgba(0, 0, 0, 0.18);
+}
+.xp-cl-tag {
+  fill: #061a9c;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1;
+}
+.xp-cl-tag-text {
+  fill: #fff;
+  font-family: var(--xp-font-mono), monospace;
+  font-size: 14px;
+}
+
+/* ── Axis gizmo (expo only) ── */
+.xp-gizmo {
+  display: none;
+}
+html[data-xp="expo"] .xp-gizmo {
+  display: block;
+  position: absolute;
+  right: -34px;
+  bottom: -54px;
+  width: 120px;
+  overflow: visible;
+  stroke: rgba(255, 255, 255, 0.7);
+  fill: none;
+}
+.xp-gizmo text {
+  fill: rgba(255, 255, 255, 0.7);
+  stroke: none;
+  font-family: var(--xp-font-mono), monospace;
+  font-size: 10px;
+}
+
+/* ── Roadside objects & signs (expo only) ── */
+.xp-prop {
+  position: absolute;
+}
+.xp-prop-l {
+  right: calc(100% + 40px);
+}
+.xp-prop-r {
+  left: calc(100% + 40px);
+}
+.xp-prop .xp-wire {
+  position: static;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: rgba(255, 255, 255, 0.82);
+}
+.xp-wire-dim {
+  stroke: rgba(255, 255, 255, 0.55) !important;
+}
+.xp-wire-label {
+  fill: rgba(255, 255, 255, 0.85);
+  stroke: none;
+  font-family: var(--xp-font-mono), monospace;
+  font-size: 14px;
+}
+.xp-roadsign {
+  position: absolute;
+  top: -46px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.xp-roadsign.xp-tick-l {
+  right: calc(100% + 30px);
+}
+.xp-roadsign.xp-tick-r {
+  left: calc(100% + 30px);
+}
+
+@media (max-width: 1100px) {
+  .xp-notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .xp-notes,
+  .xp-skill-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xp-cluster {
+    display: none;
+  }
+  .xp-feature {
+    padding: 22px 18px 24px;
+  }
+}
