@@ -14,7 +14,7 @@ import { ChevronDown, Github } from "lucide-react";
 
 import { profile } from "@/lib/site-data";
 
-import { XP_FORMULAS, XP_SECTIONS, XP_STORAGE_KEY, type XpMode } from "./expo-data";
+import { XP_SECTIONS, XP_STORAGE_KEY, type XpMode } from "./expo-data";
 import { XP_PROPS, XpProp } from "./expo-wireframes";
 
 /* ───────────── mode store (html[data-xp] is the source of truth) ───────────── */
@@ -114,12 +114,15 @@ type Item = {
   idx: number;
   stand?: boolean;
   ox?: number; // transform-origin x (the ribbon centre, relative to the element)
+  left?: number; // x within the ribbon
+  w?: number;
+  r?: { top: number; left: number; right: number }; // projected box, updated each frame
 };
-type Strip = { top: number; h: number; color: string; tick?: number; label?: string };
+type Strip = { top: number; h: number; color: string; label?: string };
 /** A wireframe object standing beside the road. */
 type Spot = { top: number; side: "l" | "r"; kind: number };
-const PROP_SIZE = 300;
-const PROP_EVERY = 640;
+const PROP_SIZE = 280;
+const PROP_EVERY = 1500;
 
 function leftWithin(el: HTMLElement, root: HTMLElement) {
   let x = 0;
@@ -132,7 +135,7 @@ function leftWithin(el: HTMLElement, root: HTMLElement) {
 }
 
 /** Height of each horizontal slice a card is cut into so it can bend. */
-const SLICE_H = 48;
+const SLICE_H = 72;
 
 function offsetWithin(el: HTMLElement, root: HTMLElement) {
   let y = 0;
@@ -144,9 +147,8 @@ function offsetWithin(el: HTMLElement, root: HTMLElement) {
   return y;
 }
 
-const STRIP_H = 36;
-const TICK_EVERY = 500;
-const CALLOUTS = 4;
+const STRIP_H = 64;
+const CALLOUTS = 3;
 
 /* ───────────── shell ───────────── */
 
@@ -165,7 +167,6 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
   const overlayRef = useRef<SVGSVGElement>(null);
   const calloutRefs = useRef<(HTMLDivElement | null)[]>([]);
   const indexRef = useRef<HTMLDivElement>(null);
-  const formulaRefs = useRef<(HTMLElement | null)[]>([]);
   const activeRef = useRef(active);
   const curveRef = useRef<Curve | null>(null);
   const sectionTops = useRef<{ id: string; top: number; h: number }[]>([]);
@@ -233,11 +234,17 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
       if (!ribbon) return;
       const line = window.scrollY + readingLine();
       let current: string = XP_SECTIONS[0].id;
-      for (const s of XP_SECTIONS) {
-        const el = document.getElementById(s.id);
-        if (!el) continue;
-        const top = readMode() === "expo" ? offsetWithin(el, ribbon) : el.getBoundingClientRect().top + window.scrollY;
-        if (top <= line) current = s.id;
+      const cached = readMode() === "expo" ? sectionTops.current : [];
+      if (cached.length) {
+        // Expo: positions are cached by the engine, so no layout reads per scroll.
+        for (const s of cached) if (s.top <= line) current = s.id;
+      } else {
+        for (const s of XP_SECTIONS) {
+          const el = document.getElementById(s.id);
+          if (!el) continue;
+          const top = readMode() === "expo" ? offsetWithin(el, ribbon) : el.getBoundingClientRect().top + window.scrollY;
+          if (top <= line) current = s.id;
+        }
       }
       if (current !== activeRef.current) {
         activeRef.current = current;
@@ -328,6 +335,8 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
       dirty = true;
     };
     let dirty = true;
+    let ribbonW = 0;
+    const labelHeights = new Map<string, number>();
     let raf = 0;
     let lastStripsKey = "";
 
@@ -343,7 +352,10 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         callout: el.dataset.xpCallout,
         idx,
         stand: el.dataset.xpStand !== undefined,
+        left: leftWithin(el, ribbon),
+        w: el.offsetWidth,
       }));
+      ribbonW = ribbon.offsetWidth;
       const secs = [...ribbon.querySelectorAll<HTMLElement>("[data-xp-section]")].map((el) => ({
         id: el.id,
         top: offsetWithin(el, ribbon),
@@ -356,22 +368,19 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
       for (const s of secs) {
         for (let y = s.top; y < s.top + s.h; y += STRIP_H) {
           const h = Math.min(STRIP_H, s.top + s.h - y) + 1;
-          const k = Math.ceil(y / TICK_EVERY) * TICK_EVERY;
           next.push({
             top: y,
             h,
             color: s.color,
-            tick: k < y + h && k > 0 ? k : undefined,
             label: y === s.top && s.label !== "Index" ? s.label : undefined,
           });
         }
       }
       const total = secs.length ? secs[secs.length - 1].top + secs[secs.length - 1].h : 0;
       const nextSpots: Spot[] = [];
-      for (let y = 640, i = 0; y < total; y += PROP_EVERY, i++) {
-        // Both shoulders of the road, staggered so they don't mirror each other.
-        nextSpots.push({ top: y, side: "r", kind: i % XP_PROPS.length });
-        nextSpots.push({ top: y + PROP_EVERY / 2, side: "l", kind: (i + 2) % XP_PROPS.length });
+      for (let y = 900, i = 0; y < total; y += PROP_EVERY / 2, i++) {
+        // One object at a time, alternating shoulders of the road.
+        nextSpots.push({ top: y, side: i % 2 ? "l" : "r", kind: i % XP_PROPS.length });
       }
       const key = next.length + ":" + (next[next.length - 1]?.top ?? 0);
       if (key !== lastStripsKey) {
@@ -426,21 +435,27 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
         it.el.style.visibility = "";
         it.hidden = false;
       }
+      if (it.callout && it.left !== undefined && it.w !== undefined) {
+        const zTop = p.z - it.h * Math.sin(a);
+        const k = c.persp / (c.persp - zTop);
+        const x0 = window.innerWidth / 2;
+        it.r = { top: yTop, left: x0 + (it.left - ribbonW / 2) * k, right: x0 + (it.left + it.w - ribbonW / 2) * k };
+      }
       it.el.style.transformOrigin = `${it.ox === undefined ? "50%" : `${it.ox}px`} ${c.camera - it.T}px`;
       it.el.style.transform = `perspective(${c.persp}px) translate3d(0, ${(p.y - c.camera).toFixed(2)}px, ${p.z.toFixed(
         2,
       )}px) rotateX(${a.toFixed(4)}rad) translateY(${(c.camera - it.T - it.h).toFixed(2)}px)`;
     };
 
-    const drawOverlay = (sy: number) => {
+    const drawOverlay = () => {
       const svg = overlayRef.current;
       if (!svg) return;
       const vh = window.innerHeight;
       const vw = window.innerWidth;
       const candidates = items
         .filter((it) => it.callout && !it.hidden)
-        .map((it) => ({ it, r: it.el.getBoundingClientRect() }))
-        .filter(({ r }) => r.top > 90 && r.top < vh * 0.78 && r.height > 20)
+        .map((it) => ({ it, r: it.r! }))
+        .filter(({ r }) => r && r.top > 90 && r.top < vh * 0.78)
         .sort((x, y) => Math.abs(x.r.top - vh * 0.4) - Math.abs(y.r.top - vh * 0.4))
         .slice(0, CALLOUTS)
         .sort((x, y) => x.r.top - y.r.top);
@@ -462,7 +477,13 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
           return;
         }
         label.style.width = `${w}px`;
-        const lh = label.offsetHeight;
+        // Measure each label once per text/width instead of every frame.
+        const key = `${c.it.callout}|${Math.round(w / 20)}`;
+        let lh = labelHeights.get(key);
+        if (lh === undefined) {
+          lh = label.offsetHeight;
+          labelHeights.set(key, lh);
+        }
         const anchorX = side === "l" ? c.r.left : c.r.right;
         const anchorY = c.r.top + 8;
         const lx = side === "l" ? c.r.left - 44 - w : c.r.right + 44;
@@ -479,10 +500,6 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
       const path = svg.firstElementChild as SVGPathElement | null;
       if (path) path.setAttribute("d", d);
 
-      // Backdrop motion: formula phases follow the scroll.
-      formulaRefs.current.forEach((f, i) => {
-        if (f) f.textContent = `φ ${(((sy / 900 + i * 1.3) % 6.28) + 0.01).toFixed(2)}`;
-      });
     };
 
     const frame = () => {
@@ -495,7 +512,7 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
       for (const it of stripItems) place(it, c, sy);
       for (const it of items) place(it, c, sy);
       for (const it of sliceItems) place(it, c, sy);
-      drawOverlay(sy);
+      drawOverlay();
     };
 
     const onScroll = () => {
@@ -617,26 +634,8 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
   return (
     <XpContext.Provider value={{ scrollToSection }}>
       <div ref={rootRef} className="xp" style={{ ["--xp-top-bg" as string]: activeColor }}>
-        {/* Expo backdrop: drafting grid, arcs, wireframes, formulas */}
-        <div className="xp-backdrop" aria-hidden>
-          <svg className="xp-arc" viewBox="0 0 100 100" preserveAspectRatio="none">
-            <circle cx="12" cy="8" r="40" vectorEffect="non-scaling-stroke" />
-            <circle cx="12" cy="8" r="58" vectorEffect="non-scaling-stroke" />
-            <circle cx="92" cy="96" r="34" vectorEffect="non-scaling-stroke" />
-          </svg>
-          {XP_FORMULAS.map((f, i) => (
-            <div key={f.text} className="xp-formula" style={{ left: f.x, top: f.y }}>
-              {f.text}
-              <small
-                ref={(el) => {
-                  formulaRefs.current[i] = el;
-                }}
-              >
-                φ 0.00
-              </small>
-            </div>
-          ))}
-        </div>
+        {/* Expo backdrop: a faint drafting grid */}
+        <div className="xp-backdrop" aria-hidden />
 
         {/* Top bar */}
         <header className="xp-top">
@@ -696,22 +695,12 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
                   className="xp-strip"
                   data-top={s.top}
                   data-h={s.h}
-                  style={{ top: s.top, height: s.h, backgroundColor: s.color, backgroundPosition: `13px ${29 - s.top}px, 61px ${7 - s.top}px` }}
+                  style={{ top: s.top, height: s.h, backgroundColor: s.color }}
                 >
                   {s.label && (
                     <>
                       <span className="xp-roadsign xp-tick-l">{s.label}</span>
                       <span className="xp-roadsign xp-tick-r">{s.label}</span>
-                    </>
-                  )}
-                  {s.tick !== undefined && (
-                    <>
-                      <span className="xp-tick xp-tick-l" style={{ top: s.tick - s.top - 8 }}>
-                        {s.tick}
-                      </span>
-                      <span className="xp-tick xp-tick-r" style={{ top: s.tick - s.top - 8 }}>
-                        {s.tick}
-                      </span>
                     </>
                   )}
                 </div>

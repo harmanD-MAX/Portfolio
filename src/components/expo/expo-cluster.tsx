@@ -13,19 +13,19 @@ function rng(seed: number) {
 export function XpCluster({ label, seed }: { label: string; seed: number }) {
   const r = rng(seed);
   const hub = { x: 210, y: 150 };
-  const nodes = Array.from({ length: 22 }, (_, i) => {
-    const a = (i / 22) * Math.PI * 2 + r() * 0.5;
+  const nodes = Array.from({ length: 14 }, (_, i) => {
+    const a = (i / 14) * Math.PI * 2 + r() * 0.5;
     const d = 40 + r() * 120;
     return { x: hub.x + Math.cos(a) * d * 1.25, y: hub.y + Math.sin(a) * d * 0.8, far: r() > 0.55 };
   });
-  const thumbs = nodes.filter((_, i) => i % 6 === 2).slice(0, 4);
+  const thumbs = nodes.filter((_, i) => i % 5 === 2).slice(0, 3);
 
   return (
     <svg className="xp-cluster" viewBox="0 0 420 300" aria-hidden>
       {nodes.map((n, i) => (
         <line key={`l${i}`} x1={hub.x} y1={hub.y} x2={n.x} y2={n.y} className={n.far ? "xp-cl-edge far" : "xp-cl-edge"} />
       ))}
-      {nodes.slice(0, 8).map((n, i) => {
+      {nodes.slice(0, 5).map((n, i) => {
         const m = nodes[(i * 5 + 3) % nodes.length];
         return <line key={`x${i}`} x1={n.x} y1={n.y} x2={m.x} y2={m.y} className="xp-cl-edge far" />;
       })}

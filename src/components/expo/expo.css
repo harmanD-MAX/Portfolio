@@ -392,16 +392,6 @@ html[data-xp="flat"] .xp-top {
 }
 
 /* Flat-mode star dust over the colour sections */
-.xp-dust {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1.2px),
-    radial-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1.2px);
-  background-size: 173px 167px, 97px 113px;
-  background-position: 13px 29px, 61px 7px;
-  opacity: 0.35;
-}
 
 /* Reveal on enter (flat) */
 .xp-reveal {
@@ -467,9 +457,6 @@ html[data-xp="expo"] .xp-section-inner {
   width: auto;
   margin: 0 48px;
 }
-html[data-xp="expo"] .xp-dust {
-  display: none;
-}
 html[data-xp="expo"] .xp-hero {
   padding-top: 40px;
 }
@@ -479,9 +466,7 @@ html[data-xp="expo"] .xp-hero-name {
 html[data-xp="expo"] .xp-title {
   font-size: clamp(64px, 7.5vw, 130px);
 }
-html[data-xp="expo"] [data-xp-block],
 html[data-xp="expo"] .xp-strip {
-  will-change: transform;
   backface-visibility: hidden;
 }
 .xp-strip {
@@ -557,36 +542,12 @@ html[data-xp="expo"] .xp-overlay {
   transition: opacity 250ms ease;
   white-space: normal;
 }
-.xp-formula {
-  position: absolute;
-  color: rgba(255, 255, 255, 0.6);
-  font-family: var(--xp-font-mono), monospace;
-  font-size: 14px;
-  font-style: italic;
-}
-.xp-formula small {
-  display: block;
-  margin-top: 4px;
-  padding-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
-  color: rgba(255, 255, 255, 0.4);
-  font-style: normal;
-  font-size: 12px;
-}
 .xp-wire {
   position: absolute;
   stroke: rgba(255, 255, 255, 0.55);
   stroke-width: 1;
   fill: none;
   stroke-linejoin: round;
-}
-.xp-arc {
-  position: absolute;
-  inset: -40%;
-  width: 180%;
-  height: 180%;
-  stroke: rgba(255, 255, 255, 0.07);
-  fill: none;
 }
 
 /* ── Responsive ── */
@@ -648,16 +609,12 @@ html[data-xp="expo"] .xp-overlay {
 /* ── Expo: standing titles, slab panels, floor texture ── */
 html[data-xp="expo"] .xp-title,
 html[data-xp="expo"] .xp-hero-name {
-  /* extruded lettering, lit from above */
+  /* soft extruded lettering */
   text-shadow:
-    0 1px 0 #e6e6e6,
-    0 2px 0 #d4d4d4,
-    0 3px 0 #c2c2c2,
-    0 4px 0 #b0b0b0,
-    0 5px 0 #9e9e9e,
-    0 6px 0 #8c8c8c,
-    0 7px 0 #7a7a7a,
-    0 18px 22px rgba(0, 0, 0, 0.35);
+    0 1px 0 rgba(255, 255, 255, 0.55),
+    0 3px 0 rgba(0, 0, 0, 0.18),
+    0 5px 0 rgba(0, 0, 0, 0.16),
+    0 16px 24px rgba(0, 0, 0, 0.3);
 }
 html[data-xp="expo"] .xp-title-block {
   padding-bottom: 26px;
@@ -681,26 +638,6 @@ html[data-xp="expo"] .xp-panel {
     0 10px 0 -1px rgba(255, 255, 255, 0.1),
     0 10px 0 0 rgba(255, 255, 255, 0.28);
   margin-bottom: 34px;
-}
-html[data-xp="expo"] .xp-panel::after {
-  /* dimension line under the slab */
-  content: "Δx";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% + 22px);
-  border-top: 1px solid rgba(255, 255, 255, 0.4);
-  color: rgba(255, 255, 255, 0.6);
-  font-family: var(--xp-font-mono), monospace;
-  font-size: 12px;
-  text-align: center;
-  line-height: 1;
-  padding-top: 4px;
-}
-html[data-xp="expo"] .xp-strip {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1.3px),
-    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1.3px);
-  background-size: 173px 167px, 97px 113px;
 }
 
 /* Lyra "Book a demo" widget, restyled to the expo palette */
@@ -880,7 +817,6 @@ html[data-xp="expo"] .xp-strip {
 }
 .xp-cl-node {
   fill: #fff;
-  animation: xp-twinkle 4.5s ease-in-out infinite;
 }
 .xp-cl-thumb rect:first-child {
   fill: #fff;
@@ -899,26 +835,6 @@ html[data-xp="expo"] .xp-strip {
   font-size: 14px;
 }
 
-/* ── Axis gizmo (expo only) ── */
-.xp-gizmo {
-  display: none;
-}
-html[data-xp="expo"] .xp-gizmo {
-  display: block;
-  position: absolute;
-  right: -34px;
-  bottom: -54px;
-  width: 120px;
-  overflow: visible;
-  stroke: rgba(255, 255, 255, 0.7);
-  fill: none;
-}
-.xp-gizmo text {
-  fill: rgba(255, 255, 255, 0.7);
-  stroke: none;
-  font-family: var(--xp-font-mono), monospace;
-  font-size: 10px;
-}
 
 /* ── Roadside objects & signs (expo only) ── */
 .xp-prop {
@@ -997,10 +913,53 @@ html[data-xp="expo"] .xp-slices {
   position: absolute;
   overflow: hidden;
   pointer-events: auto;
-  will-change: transform;
   backface-visibility: hidden;
+  /* each slice is self-contained: no relayout of the rest of the page */
+  contain: strict;
+}
+.xp-slice *,
+.xp-slice *::before,
+.xp-slice *::after {
+  animation: none !important;
+  transition: none !important;
 }
 html[data-xp="expo"] .xp-sliced {
   opacity: 0;
   pointer-events: none;
+}
+
+/* ── Calmer surfaces ── */
+.xp-section {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--xp-color) 100%, #fff 4%), var(--xp-color) 30%);
+}
+.xp-panel {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+}
+html[data-xp="expo"] .xp-panel {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Split feature: text left, smaller visual right (projects) ── */
+.xp-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 28px;
+  align-items: center;
+}
+.xp-split .xp-feature-media {
+  margin: 0;
+}
+.xp-split .xp-lede {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.xp-split .xp-feature-title h3 {
+  font-size: 22px;
+}
+@media (max-width: 860px) {
+  .xp-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
