@@ -352,7 +352,6 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
                   Read articles
                 </a>
               </div>
-              <VisitorCounter />
             </div>
             <XpBuilding />
           </div>
