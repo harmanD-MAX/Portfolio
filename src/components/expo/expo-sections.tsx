@@ -338,6 +338,7 @@ export function XpContent({ articles }: { articles: XpArticle[] }) {
                 </div>
               ))}
               <div
+                className="xp-flat-only"
                 style={{
                   display: "flex",
                   flexWrap: "wrap",

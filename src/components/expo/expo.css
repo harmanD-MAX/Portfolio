@@ -819,7 +819,7 @@ html[data-xp="expo"] .xp-panel {
 /* ── Mode-specific blocks ── */
 html[data-xp="expo"] .xp-flat-only,
 html:not([data-xp="expo"]) .xp-expo-only {
-  display: none;
+  display: none !important;
 }
 
 /* ── Section titles: chapter kicker + marker ── */
