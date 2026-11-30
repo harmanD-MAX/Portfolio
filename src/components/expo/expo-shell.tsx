@@ -32,6 +32,8 @@ function readMode(): XpMode {
 }
 function writeMode(mode: XpMode) {
   document.documentElement.dataset.xp = mode;
+  // Once someone has tried expo mode, stop showing the "Try Expo mode" hint.
+  if (mode === "expo") document.documentElement.dataset.xpTried = "1";
   try {
     window.localStorage.setItem(XP_STORAGE_KEY, mode);
   } catch {
@@ -767,6 +769,17 @@ export function ExpoShell({ children }: { children: React.ReactNode }) {
               }}
             />
           ))}
+        </div>
+
+        {/* "Try Expo mode" hint (flat mode, until expo has been tried) */}
+        <div className="xp-hint" aria-hidden>
+          <span className="xp-hint-label">
+            Try <b>Expo mode</b> — a 3D drive through my work
+          </span>
+          <svg className="xp-hint-arrow" viewBox="0 0 60 70" fill="none">
+            <path d="M44 4 C 46 30, 30 46, 12 58" />
+            <path d="M10 46 L 12 58 L 24 56" />
+          </svg>
         </div>
 
         {/* Mode toggle */}

@@ -11,7 +11,7 @@ export const revalidate = 600;
    or small screens. */
 const MODE_SCRIPT = `(function(){try{var m=localStorage.getItem(${JSON.stringify(
   XP_STORAGE_KEY,
-)});var small=window.matchMedia('(max-width: 1023px)').matches;document.documentElement.dataset.xp=(!small&&m==='expo')?'expo':'flat'}catch(e){document.documentElement.dataset.xp='flat'}})();`;
+)});var small=window.matchMedia('(max-width: 1023px)').matches;document.documentElement.dataset.xp=(!small&&m==='expo')?'expo':'flat';if(m)document.documentElement.dataset.xpTried='1'}catch(e){document.documentElement.dataset.xp='flat'}})();`;
 
 async function latestArticles(): Promise<XpArticle[]> {
   try {

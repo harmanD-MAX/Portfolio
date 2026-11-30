@@ -1151,3 +1151,102 @@ html[data-xp="expo"] .xp-title-block {
   user-select: none;
   -webkit-user-select: none;
 }
+
+/* ── "Try Expo mode" hint ── */
+.xp-hint {
+  display: none;
+}
+html[data-xp="flat"]:not([data-xp-tried]) .xp-hint {
+  display: flex;
+  position: fixed;
+  left: 30px;
+  bottom: 74px;
+  z-index: 61;
+  flex-direction: column;
+  align-items: flex-start;
+  pointer-events: none;
+  animation: xp-hint-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 1.2s both;
+}
+.xp-hint-label {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(7, 8, 12, 0.72);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.xp-hint-label b {
+  color: #fff;
+  font-weight: 600;
+}
+.xp-hint-arrow {
+  width: 44px;
+  height: 52px;
+  margin: 2px 0 0 6px;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+  animation:
+    xp-hint-draw 900ms ease 1.6s forwards,
+    xp-hint-bob 1.6s ease-in-out 2.5s infinite;
+}
+/* pulsing ring around the button while the hint is showing */
+html[data-xp="flat"]:not([data-xp-tried]) .xp-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  animation: xp-hint-pulse 2s ease-out 2s infinite;
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes xp-hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes xp-hint-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes xp-hint-bob {
+  50% {
+    transform: translate(-3px, 5px);
+  }
+}
+@keyframes xp-hint-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+/* Expo needs a large screen: no toggle or hint on small ones */
+@media (max-width: 1023px) {
+  .xp-toggle,
+  html[data-xp="flat"]:not([data-xp-tried]) .xp-hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xp-hint,
+  .xp-hint-arrow,
+  .xp-toggle::after {
+    animation: none !important;
+  }
+  .xp-hint-arrow {
+    stroke-dashoffset: 0;
+  }
+}
