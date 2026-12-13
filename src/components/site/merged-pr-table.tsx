@@ -1,12 +1,28 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDownUp, ExternalLink, GitMerge, Search } from "lucide-react";
+import { ArrowDownUp, GitMerge } from "lucide-react";
+import { Badge } from "@astryxdesign/core/Badge";
+import { Banner } from "@astryxdesign/core/Banner";
+import { Button } from "@astryxdesign/core/Button";
+import { Card } from "@astryxdesign/core/Card";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Icon } from "@astryxdesign/core/Icon";
+import { HStack, VStack } from "@astryxdesign/core/Layout";
+import { Link } from "@astryxdesign/core/Link";
+import { List, ListItem } from "@astryxdesign/core/List";
+import { ScrollableArea } from "@astryxdesign/core/ScrollableArea";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
+import { StackItem } from "@astryxdesign/core/Stack";
+import { Text } from "@astryxdesign/core/Text";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { Token } from "@astryxdesign/core/Token";
 import type { MergedPr } from "@/server/github-prs";
 
 type Payload = { prs: MergedPr[] | null; allPrsUrl?: string };
 
-const COLLAPSED_ROWS = 5;
+const VISIBLE_ROWS = 3;
+const SCROLL_VIEWPORT_HEIGHT = 232;
 
 function formatDate(iso: string) {
   if (!iso) return "—";
@@ -17,12 +33,17 @@ function formatDate(iso: string) {
   });
 }
 
-export function MergedPrTable({ source, label }: { source: string; label: string }) {
+export function MergedPrTable({
+  source,
+  label,
+}: {
+  source: string;
+  label: string;
+}) {
   const [data, setData] = useState<Payload | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
   const [newestFirst, setNewestFirst] = useState(true);
-  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -55,139 +76,129 @@ export function MergedPrTable({ source, label }: { source: string; label: string
   }, [data, query, newestFirst]);
 
   const total = data?.prs?.length ?? 0;
-  const visible = expanded ? rows : rows.slice(0, COLLAPSED_ROWS);
 
   return (
-    <div className="mt-6 max-w-lg overflow-hidden rounded-xl border border-[hsl(var(--border)/.6)] bg-[hsl(var(--card)/.55)] backdrop-blur-md">
-      <div className="flex items-center justify-between gap-3 border-b border-[hsl(var(--border)/.45)] px-4 py-3">
-        <span className="mono inline-flex items-center gap-2 whitespace-nowrap text-[0.68rem] uppercase tracking-wider text-[hsl(var(--primary))]">
-          <GitMerge size={13} aria-hidden />
-          Merged PRs<span className="hidden sm:inline"> · {label}</span>
-          {data?.prs && (
-            <span className="rounded-full bg-[hsl(var(--primary)/.15)] px-1.5 py-px text-[0.6rem]">
-              {total}
-            </span>
+    <Card padding={4} elevation="none">
+      <VStack gap={3}>
+        <HStack gap={3} hAlign="between" vAlign="center" wrap="wrap">
+          <HStack gap={2} vAlign="center">
+            <Icon icon={GitMerge} size="sm" color="secondary" />
+            <Text type="label">Merged PRs · {label}</Text>
+            {data?.prs && <Badge variant="neutral" label={String(total)} />}
+          </HStack>
+          {data?.allPrsUrl && (
+            <Link href={data.allPrsUrl} isExternalLink type="supporting">
+              All on GitHub
+            </Link>
           )}
-        </span>
-        {data?.allPrsUrl && (
-          <a
-            href={data.allPrsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mono inline-flex items-center gap-1 whitespace-nowrap text-[0.62rem] text-[hsl(var(--foreground)/.55)] hover:text-[hsl(var(--primary))]"
-          >
-            <span className="hidden sm:inline">All on</span> GitHub <ExternalLink size={11} aria-hidden />
-          </a>
+        </HStack>
+
+        {total > 0 && (
+          <HStack gap={2} vAlign="center">
+            <StackItem size="fill">
+              <TextInput
+                type="search"
+                size="sm"
+                label="Filter merged pull requests"
+                isLabelHidden
+                startIcon="search"
+                placeholder="Filter by title, label, or number"
+                hasClear
+                value={query}
+                onChange={setQuery}
+                width="100%"
+              />
+            </StackItem>
+            <Button
+              label={newestFirst ? "Newest" : "Oldest"}
+              variant="ghost"
+              size="sm"
+              icon={<Icon icon={ArrowDownUp} />}
+              onClick={() => setNewestFirst((v) => !v)}
+            />
+          </HStack>
         )}
-      </div>
 
-      {total > 0 && (
-        <div className="flex items-center gap-2 border-b border-[hsl(var(--border)/.35)] px-4 py-2">
-          <Search size={13} className="shrink-0 text-[hsl(var(--foreground)/.45)]" aria-hidden />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter by title, label or #"
-            aria-label="Filter merged pull requests"
-            className="mono min-w-0 flex-1 bg-transparent text-[0.7rem] text-[hsl(var(--foreground)/.85)] placeholder:text-[hsl(var(--foreground)/.35)] focus:outline-none"
+        {!data && !failed && (
+          <VStack gap={2} aria-busy="true" aria-label="Loading pull requests">
+            <Skeleton height={18} index={0} />
+            <Skeleton height={18} index={1} />
+            <Skeleton height={18} index={2} />
+          </VStack>
+        )}
+
+        {failed && (
+          <Banner
+            status="warning"
+            title="GitHub pull requests unavailable"
+            description="See the full list directly on GitHub"
           />
-          <button
-            type="button"
-            onClick={() => setNewestFirst((v) => !v)}
-            className="mono inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[0.62rem] text-[hsl(var(--foreground)/.6)] hover:bg-[hsl(var(--foreground)/.06)] hover:text-[hsl(var(--foreground))]"
-            aria-label={`Sort ${newestFirst ? "oldest" : "newest"} first`}
+        )}
+
+        {data?.prs && total === 0 && (
+          <EmptyState
+            title="No merged pull requests yet"
+            description="Open contributions will appear here once merged"
+            isCompact
+          />
+        )}
+
+        {total > 0 && rows.length === 0 && (
+          <EmptyState
+            title={`No pull requests match "${query}"`}
+            isCompact
+          />
+        )}
+
+        {rows.length > 0 && (
+          <ScrollableArea
+            axis="block"
+            label={`Merged pull requests for ${label}`}
+            height={rows.length > VISIBLE_ROWS ? SCROLL_VIEWPORT_HEIGHT : undefined}
+            overscroll="contain"
           >
-            <ArrowDownUp size={11} aria-hidden />
-            {newestFirst ? "Newest" : "Oldest"}
-          </button>
-        </div>
-      )}
-
-      {!data && !failed && (
-        <div className="space-y-2 px-4 py-4" aria-busy="true" aria-label="Loading pull requests">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="h-4 animate-pulse rounded bg-[hsl(var(--foreground)/.07)]" />
-          ))}
-        </div>
-      )}
-
-      {failed && (
-        <p className="px-4 py-4 text-xs text-[hsl(var(--foreground)/.55)]">
-          Couldn&apos;t reach GitHub right now — see the full list on GitHub.
-        </p>
-      )}
-
-      {data?.prs && total === 0 && (
-        <p className="px-4 py-4 text-xs leading-6 text-[hsl(var(--foreground)/.6)]">
-          First contributions are in review — merged PRs will appear here automatically.
-        </p>
-      )}
-
-      {total > 0 && (
-        <>
-          <table className="w-full text-left text-xs">
-            <thead className="sr-only">
-              <tr>
-                <th>Pull request</th>
-                <th>Merged</th>
-              </tr>
-            </thead>
-            <tbody>
-              {visible.map((pr) => (
-                <tr
+            <List hasDividers density="compact" edge="flush">
+              {rows.map((pr) => (
+                <ListItem
                   key={pr.url}
-                  className="group border-b border-[hsl(var(--border)/.3)] last:border-0 hover:bg-[hsl(var(--foreground)/.04)]"
-                >
-                  <td className="px-4 py-2.5 align-top">
-                    <a
+                  itemKey={pr.url}
+                  align="start"
+                  label={
+                    <Link
                       href={pr.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="leading-5 text-[hsl(var(--foreground)/.85)] group-hover:text-[hsl(var(--primary))]"
+                      isExternalLink
+                      color="primary"
+                      weight="medium"
                     >
                       {pr.title}
-                    </a>
-                    <div className="mono mt-1 flex flex-wrap items-center gap-1.5 text-[0.6rem] text-[hsl(var(--foreground)/.45)]">
-                      <span>
+                    </Link>
+                  }
+                  description={
+                    <HStack gap={1.5} wrap="wrap" vAlign="center">
+                      <Text type="code" color="secondary" hasTabularNumbers>
                         {pr.repo.split("/")[1]}#{pr.number}
-                      </span>
+                      </Text>
                       {pr.labels.slice(0, 3).map((l) => (
-                        <span
-                          key={l.name}
-                          className="rounded-full border px-1.5 py-px"
-                          style={{ borderColor: `#${l.color}66`, color: `#${l.color}` }}
-                        >
-                          {l.name}
-                        </span>
+                        <Token key={l.name} label={l.name} size="sm" />
                       ))}
-                    </div>
-                  </td>
-                  <td className="mono whitespace-nowrap px-4 py-2.5 text-right align-top text-[0.62rem] text-[hsl(var(--foreground)/.5)]">
-                    {formatDate(pr.mergedAt)}
-                  </td>
-                </tr>
+                    </HStack>
+                  }
+                  endContent={
+                    <Text
+                      type="code"
+                      color="secondary"
+                      hasTabularNumbers
+                      textWrap="nowrap"
+                    >
+                      {formatDate(pr.mergedAt)}
+                    </Text>
+                  }
+                />
               ))}
-              {rows.length === 0 && (
-                <tr>
-                  <td colSpan={2} className="px-4 py-4 text-xs text-[hsl(var(--foreground)/.5)]">
-                    No PRs match “{query}”.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-          {rows.length > COLLAPSED_ROWS && (
-            <button
-              type="button"
-              onClick={() => setExpanded((v) => !v)}
-              className="mono w-full border-t border-[hsl(var(--border)/.35)] py-2 text-[0.62rem] text-[hsl(var(--primary))] hover:bg-[hsl(var(--foreground)/.04)]"
-            >
-              {expanded ? "Show less" : `Show all ${rows.length}`}
-            </button>
-          )}
-        </>
-      )}
-    </div>
+            </List>
+          </ScrollableArea>
+        )}
+      </VStack>
+    </Card>
   );
 }

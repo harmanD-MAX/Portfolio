@@ -1,34 +1,44 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Bold,
-  Italic,
+  ChevronLeft,
   Code,
+  Columns,
+  Edit3,
+  Eye,
   Heading1,
   Heading2,
   Heading3,
+  Italic,
+  Link2,
   List,
   ListOrdered,
-  Quote,
   Minus,
-  Link2,
-  Eye,
-  Edit3,
-  Columns,
+  Quote,
+  Redo,
   Save,
   Send,
   Undo,
-  Redo,
-  Info,
-  ChevronLeft,
-  Lock,
-  Check,
 } from "lucide-react";
-import { BlogEntity } from "@/server/repositories/blog-repository";
-import { BlogContentRenderer } from "./blog-renderer";
-import { AuthorAuthModal } from "./author-auth-modal";
+import { Banner } from "@astryxdesign/core/Banner";
+import { Button } from "@astryxdesign/core/Button";
+import { Card } from "@astryxdesign/core/Card";
+import { Divider } from "@astryxdesign/core/Divider";
+import { Grid } from "@astryxdesign/core/Grid";
+import { Icon } from "@astryxdesign/core/Icon";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { HStack, VStack } from "@astryxdesign/core/Layout";
+import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
+import { Selector } from "@astryxdesign/core/Selector";
+import { Heading, Text } from "@astryxdesign/core/Text";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { AuthorAuthModal } from "@/components/blog/author-auth-modal";
+import { BlogContentRenderer } from "@/components/blog/blog-renderer";
+import type { BlogEntity } from "@/server/repositories/blog-repository";
 
 interface BlogEditorProps {
   initialBlog?: BlogEntity;
@@ -44,65 +54,70 @@ const CATEGORIES = [
   "Generative AI",
 ];
 
-export function BlogEditor({ initialBlog, isEditing = false }: BlogEditorProps) {
-  const router = useRouter();
+const STARTER_CONTENT = `## Introduction
 
-  // Author Auth state
-  const [authorToken, setAuthorToken] = useState<string | null>(null);
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [pendingPublishStatus, setPendingPublishStatus] = useState<boolean | null>(null);
+Write technical notes, architecture breakdowns, or code walkthroughs here.
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const stored =
-        localStorage.getItem("harman_author_key") ||
-        sessionStorage.getItem("harman_author_key");
-      if (stored) {
-        setAuthorToken(stored);
-      }
-    }
-  }, []);
+### 1. Problem and constraints
 
-  // Blog Fields
-  const [title, setTitle] = useState(initialBlog?.title || "");
-  const [slug, setSlug] = useState(initialBlog?.slug || "");
-  const [excerpt, setExcerpt] = useState(initialBlog?.excerpt || "");
-  const [category, setCategory] = useState(initialBlog?.category || "Algorithms");
-  const [tagsInput, setTagsInput] = useState(initialBlog?.tags.join(", ") || "LeetCode, Algorithms, System Design");
-  const [content, setContent] = useState(
-    initialBlog?.content ||
-      `## Introduction
-
-Write your technical thoughts, code walkthroughs, or system design insights here.
-
-### 1. Key Concept & Theory
-
-Explain the core idea with examples and clear constraints.
+Describe the workload, failure modes, and invariants.
 
 \`\`\`cpp
-// Sample Code Snippet
 #include <iostream>
 
 void solve() {
-    std::cout << "Hello from Harman's Engineering Journal!" << std::endl;
+    std::cout << "Hello from harman_" << std::endl;
 }
 \`\`\`
 
-> [!NOTE]
-> Add architectural notes, trade-offs, and latency considerations here.
+### 2. Takeaways
 
-### 2. Summary & Takeaways
-- Point 1: Systematic pattern recognition
-- Point 2: Cache locality & state space compression`
+- Systematic pattern recognition
+- Cache locality and predictable latency`;
+
+export function BlogEditor({ initialBlog, isEditing = false }: BlogEditorProps) {
+  const router = useRouter();
+
+  const [authorToken, setAuthorToken] = useState<string | null>(null);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [pendingPublishStatus, setPendingPublishStatus] = useState<
+    boolean | null
+  >(null);
+
+  const getStoredToken = () => {
+    if (authorToken) return authorToken;
+    if (typeof window === "undefined") return null;
+    return (
+      localStorage.getItem("harman_author_key") ||
+      sessionStorage.getItem("harman_author_key")
+    );
+  };
+
+  const [title, setTitle] = useState(initialBlog?.title || "");
+  const [slug, setSlug] = useState(initialBlog?.slug || "");
+  const [excerpt, setExcerpt] = useState(initialBlog?.excerpt || "");
+  const [category, setCategory] = useState(
+    initialBlog?.category || "Algorithms",
+  );
+  const [tagsInput, setTagsInput] = useState(
+    initialBlog?.tags.join(", ") || "Algorithms, System Design",
+  );
+  const [content, setContent] = useState(
+    initialBlog?.content || STARTER_CONTENT,
   );
 
-  const [viewMode, setViewMode] = useState<"edit" | "preview" | "split">("split");
+  const [viewMode, setViewMode] = useState<"edit" | "preview" | "split">(
+    "split",
+  );
   const [isSaving, setIsSaving] = useState(false);
-  const [saveStep, setSaveStep] = useState<"idle" | "saving" | "indexing" | "complete">("idle");
-  const [statusMessage, setStatusMessage] = useState("");
+  const [statusMessage, setStatusMessage] = useState<{
+    type: "error" | "info" | "success";
+    text: string;
+  } | null>(null);
 
-  // History for Undo/Redo
-  const [history, setHistory] = useState<string[]>([content]);
+  const [history, setHistory] = useState<string[]>([
+    initialBlog?.content || STARTER_CONTENT,
+  ]);
   const [historyIndex, setHistoryIndex] = useState(0);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -129,20 +144,24 @@ void solve() {
     }
   };
 
-  // Helper to insert markdown tags around selection or at cursor
-  const insertFormatting = (prefix: string, suffix = "", defaultText = "") => {
+  const insertFormatting = (
+    prefix: string,
+    suffix = "",
+    defaultText = "",
+  ) => {
     const textarea = textareaRef.current;
     if (!textarea) return;
 
     const start = textarea.selectionStart;
     const end = textarea.selectionEnd;
     const currentText = textarea.value;
-
     const selectedText = currentText.substring(start, end) || defaultText;
     const replacement = `${prefix}${selectedText}${suffix}`;
 
     const newContent =
-      currentText.substring(0, start) + replacement + currentText.substring(end);
+      currentText.substring(0, start) +
+      replacement +
+      currentText.substring(end);
 
     pushHistory(newContent);
 
@@ -150,33 +169,33 @@ void solve() {
       textarea.focus();
       textarea.setSelectionRange(
         start + prefix.length,
-        start + prefix.length + selectedText.length
+        start + prefix.length + selectedText.length,
       );
     }, 50);
   };
 
   const triggerSaveWithAuthCheck = (publishDraft: boolean) => {
-    if (!authorToken) {
+    const token = getStoredToken();
+    if (!token) {
       setPendingPublishStatus(publishDraft);
       setIsAuthModalOpen(true);
       return;
     }
-    executeSave(publishDraft, authorToken);
+    executeSave(publishDraft, token);
   };
 
   const executeSave = async (publishDraft: boolean, token: string) => {
     if (!title.trim()) {
-      setStatusMessage("Please enter a title.");
+      setStatusMessage({ type: "error", text: "Title is required" });
       return;
     }
     if (!content.trim()) {
-      setStatusMessage("Please write some content.");
+      setStatusMessage({ type: "error", text: "Article content is required" });
       return;
     }
 
     setIsSaving(true);
-    setSaveStep("saving");
-    setStatusMessage("Saving article...");
+    setStatusMessage({ type: "info", text: "Saving article" });
 
     const tags = tagsInput
       .split(",")
@@ -196,21 +215,24 @@ void solve() {
     const payload = {
       title,
       slug: generatedSlug,
-      excerpt: excerpt || content.slice(0, 160).replace(/[#*`_]/g, "") + "...",
+      excerpt: excerpt || content.slice(0, 160).replace(/[#*`_]/g, ""),
       content,
       category,
       tags,
       readTime,
       isDraft: publishDraft,
       author: {
-        name: "Harman",
+        name: "Harmanpreet Singh",
         signature: "Harman",
         role: "Backend & Distributed Systems Engineer",
       },
     };
 
     try {
-      const url = isEditing && initialBlog?.slug ? `/api/blogs/${initialBlog.slug}` : "/api/blogs";
+      const url =
+        isEditing && initialBlog?.slug
+          ? `/api/blogs/${initialBlog.slug}`
+          : "/api/blogs";
       const method = isEditing ? "PUT" : "POST";
 
       const res = await fetch(url, {
@@ -225,30 +247,27 @@ void solve() {
       const data = await res.json();
 
       if (data.success) {
-        setSaveStep("indexing");
-        setTimeout(() => {
-          setSaveStep("complete");
-        }, 500);
-
         const targetSlug = data.blog?.slug || generatedSlug;
+        setStatusMessage({ type: "success", text: "Article saved" });
         router.refresh();
-        setTimeout(() => {
-          window.location.href = `/blog/${targetSlug}`;
-        }, 1200);
+        window.location.href = `/blog/${targetSlug}`;
       } else {
         setIsSaving(false);
-        setSaveStep("idle");
         if (res.status === 401) {
           setIsAuthModalOpen(true);
           setPendingPublishStatus(publishDraft);
         }
-        setStatusMessage(`Error: ${data.error || "Failed to save"}`);
+        setStatusMessage({
+          type: "error",
+          text: data.error || "Failed to save article",
+        });
       }
-    } catch (err) {
-      console.error(err);
+    } catch {
       setIsSaving(false);
-      setSaveStep("idle");
-      setStatusMessage("Error communicating with server.");
+      setStatusMessage({
+        type: "error",
+        text: "Unable to communicate with server",
+      });
     }
   };
 
@@ -262,460 +281,261 @@ void solve() {
 
   return (
     <>
-      {/* Animated Publishing & Saving Overlay with soft blur */}
-      {isSaving && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-background/50 backdrop-blur-2xl animate-in fade-in duration-300">
-          <div className="relative flex flex-col items-center gap-5 p-8 rounded-3xl border border-primary/30 bg-card/85 backdrop-blur-2xl shadow-2xl max-w-sm text-center">
-            {/* Glowing Ring Animation */}
-            <div className="relative flex items-center justify-center size-20 rounded-2xl bg-primary/15 border border-primary/40 text-primary">
-              {saveStep === "complete" ? (
-                <div className="flex items-center justify-center size-12 rounded-full bg-emerald-500 text-white animate-in zoom-in-75 duration-300">
-                  <Check size={28} />
-                </div>
-              ) : (
-                <>
-                  <Send size={28} className="animate-pulse text-primary" />
-                  <div className="absolute inset-0 rounded-2xl border-2 border-primary/40 animate-ping opacity-75" />
-                </>
-              )}
-            </div>
+      <VStack gap={6} paddingBlockStart={2}>
+        <HStack gap={3} hAlign="between" vAlign="center" wrap="wrap">
+          <HStack gap={3} vAlign="center">
+            <Button
+              label="Articles"
+              href="/blog"
+              variant="ghost"
+              size="sm"
+              icon={<Icon icon={ChevronLeft} />}
+            />
+            <Heading level={1} type="display-3">
+              {isEditing ? "Edit article" : "Write article"}
+            </Heading>
+          </HStack>
 
-            <div>
-              <h3 className="serif text-2xl font-normal text-foreground">
-                {saveStep === "complete"
-                  ? "Article Published!"
-                  : saveStep === "indexing"
-                  ? "Synchronizing Route..."
-                  : "Publishing to Database..."}
-              </h3>
-              <p className="mono text-xs text-muted-foreground mt-1.5">
-                {saveStep === "complete"
-                  ? "Redirecting to your live article..."
-                  : "Saving content, formatting, and tags..."}
-              </p>
-            </div>
-
-            {/* Progress Bar */}
-            <div className="w-48 h-1.5 rounded-full bg-secondary overflow-hidden">
-              <div
-                className={`h-full bg-primary rounded-full transition-all duration-500 ${
-                  saveStep === "saving"
-                    ? "w-1/2 animate-pulse"
-                    : saveStep === "indexing"
-                    ? "w-5/6"
-                    : "w-full bg-emerald-500"
-                }`}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-      <div className="mx-auto max-w-6xl py-8 md:py-12">
-        {/* Top Header / Actions Bar */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border/50 pb-5">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => router.push("/blog")}
-              className="inline-flex items-center gap-1.5 mono text-xs text-muted-foreground hover:text-foreground cursor-pointer"
+          <HStack gap={2} vAlign="center" wrap="wrap">
+            <SegmentedControl
+              label="Editor view mode"
+              value={viewMode}
+              onChange={(v) => setViewMode(v as "edit" | "preview" | "split")}
+              size="sm"
             >
-              <ChevronLeft size={14} />
-              <span>Back to Journal</span>
-            </button>
-            <span className="mono text-xs text-muted-foreground">/</span>
-            <span className="mono text-xs text-primary font-semibold">
-              {isEditing ? "Edit Article" : "Write New Article"}
-            </span>
-          </div>
+              <SegmentedControlItem
+                value="edit"
+                label="Edit"
+                icon={<Icon icon={Edit3} size="sm" />}
+              />
+              <SegmentedControlItem
+                value="split"
+                label="Split"
+                icon={<Icon icon={Columns} size="sm" />}
+              />
+              <SegmentedControlItem
+                value="preview"
+                label="Preview"
+                icon={<Icon icon={Eye} size="sm" />}
+              />
+            </SegmentedControl>
 
-          <div className="flex items-center gap-3">
-            {statusMessage && (
-              <span className="mono text-xs text-primary font-medium">
-                {statusMessage}
-              </span>
-            )}
-
-            {!authorToken && (
-              <button
-                type="button"
-                onClick={() => setIsAuthModalOpen(true)}
-                className="mono text-xs px-3 py-1.5 rounded-full border border-primary/40 bg-primary/10 text-primary hover:bg-primary/20 transition-all cursor-pointer inline-flex items-center gap-1.5"
-              >
-                <Lock size={12} />
-                <span>Author Passkey</span>
-              </button>
-            )}
-
-            <button
-              type="button"
+            <Button
+              label="Save draft"
+              variant="secondary"
+              size="sm"
+              icon={<Icon icon={Save} />}
+              isLoading={isSaving}
               onClick={() => triggerSaveWithAuthCheck(true)}
-              disabled={isSaving}
-              className="mono text-xs px-4 py-2 rounded-full border border-border/80 bg-card/60 text-foreground hover:border-primary hover:text-primary transition-all cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50"
-            >
-              <Save size={13} />
-              <span>Save Draft</span>
-            </button>
-
-            <button
-              type="button"
+            />
+            <Button
+              label={isEditing ? "Update" : "Publish"}
+              variant="primary"
+              size="sm"
+              icon={<Icon icon={Send} />}
+              isLoading={isSaving}
               onClick={() => triggerSaveWithAuthCheck(false)}
-              disabled={isSaving}
-              className="mono text-xs px-5 py-2 rounded-full bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-all shadow-lg hover:shadow-primary/25 cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50"
-            >
-              <Send size={13} />
-              <span>{isEditing ? "Update & Publish" : "Publish Article"}</span>
-            </button>
-          </div>
-        </div>
+            />
+          </HStack>
+        </HStack>
 
-        {/* Article Settings & Metadata Card */}
-        <div className="mb-6 rounded-2xl border border-border/60 bg-[hsl(var(--card)/.75)] p-6 backdrop-blur-xl shadow-lg">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-            {/* Title */}
-            <div className="md:col-span-8 flex flex-col gap-1.5">
-              <label className="mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">
-                Article Title *
-              </label>
-              <input
-                type="text"
+        {statusMessage && (
+          <Banner status={statusMessage.type} title={statusMessage.text} />
+        )}
+
+        <Card padding={5} elevation="none">
+          <VStack gap={4}>
+            <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
+              <TextInput
+                label="Title"
+                placeholder="Article title"
+                isRequired
                 value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="e.g. Pattern Recognition in LeetCode: Dynamic Programming"
-                className="w-full rounded-xl border border-border/80 bg-background/60 px-4 py-2.5 font-serif text-xl md:text-2xl text-foreground focus:border-primary focus:outline-none"
+                onChange={setTitle}
+                width="100%"
               />
-            </div>
-
-            {/* Category */}
-            <div className="md:col-span-4 flex flex-col gap-1.5">
-              <label className="mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">
-                Category
-              </label>
-              <select
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full rounded-xl border border-border/80 bg-background/60 px-4 py-3 font-sans text-sm text-foreground focus:border-primary focus:outline-none cursor-pointer"
-              >
-                {CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat} className="bg-card text-foreground">
-                    {cat}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            {/* Custom Slug */}
-            <div className="md:col-span-6 flex flex-col gap-1.5">
-              <label className="mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">
-                URL Slug (Optional)
-              </label>
-              <input
-                type="text"
+              <TextInput
+                label="Slug"
+                placeholder="url-slug"
+                isOptional
                 value={slug}
-                onChange={(e) => setSlug(e.target.value)}
-                placeholder="e.g. pattern-recognition-leetcode-dp"
-                className="w-full rounded-xl border border-border/80 bg-background/60 px-3.5 py-2 font-mono text-xs text-foreground focus:border-primary focus:outline-none"
+                onChange={setSlug}
+                width="100%"
               />
-            </div>
+            </Grid>
 
-            {/* Tags */}
-            <div className="md:col-span-6 flex flex-col gap-1.5">
-              <label className="mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">
-                Tags (Comma separated)
-              </label>
-              <input
-                type="text"
+            <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
+              <Selector
+                label="Category"
+                options={CATEGORIES}
+                value={category}
+                onChange={(val) => {
+                  if (val) setCategory(val);
+                }}
+                width="100%"
+              />
+              <TextInput
+                label="Tags"
+                placeholder="Go, Kubernetes, Distributed Systems"
+                isOptional
                 value={tagsInput}
-                onChange={(e) => setTagsInput(e.target.value)}
-                placeholder="LeetCode, C++, Distributed Systems"
-                className="w-full rounded-xl border border-border/80 bg-background/60 px-3.5 py-2 font-mono text-xs text-foreground focus:border-primary focus:outline-none"
+                onChange={setTagsInput}
+                width="100%"
               />
-            </div>
+            </Grid>
 
-            {/* Excerpt */}
-            <div className="md:col-span-12 flex flex-col gap-1.5">
-              <label className="mono text-[0.62rem] uppercase tracking-wider text-muted-foreground">
-                Short Excerpt / Summary
-              </label>
-              <textarea
-                rows={2}
-                value={excerpt}
-                onChange={(e) => setExcerpt(e.target.value)}
-                placeholder="A concise synopsis of the engineering problem and takeaway..."
-                className="w-full rounded-xl border border-border/80 bg-background/60 px-3.5 py-2 font-sans text-xs md:text-sm text-foreground focus:border-primary focus:outline-none"
-              />
-            </div>
-          </div>
-        </div>
+            <TextInput
+              label="Summary"
+              placeholder="Short summary for cards and social previews"
+              isOptional
+              value={excerpt}
+              onChange={setExcerpt}
+              width="100%"
+            />
+          </VStack>
+        </Card>
 
-        {/* Google Docs-Style Formatting Toolbar */}
-        <div className="sticky top-20 z-30 mb-4 rounded-xl border border-border/80 bg-[hsl(var(--card)/.95)] p-2 backdrop-blur-xl shadow-xl">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            {/* Text & Style Formatting Tools */}
-            <div className="flex flex-wrap items-center gap-1">
-              {/* History */}
-              <button
-                type="button"
+        <Card padding={4} elevation="none">
+          <VStack gap={4}>
+            <HStack gap={1} vAlign="center" wrap="wrap">
+              <IconButton
+                label="Undo"
+                icon={<Icon icon={Undo} />}
+                variant="ghost"
+                size="sm"
+                isDisabled={historyIndex <= 0}
                 onClick={handleUndo}
-                disabled={historyIndex === 0}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors disabled:opacity-30 cursor-pointer"
-                title="Undo (Ctrl+Z)"
-              >
-                <Undo size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={handleRedo}
-                disabled={historyIndex === history.length - 1}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors disabled:opacity-30 cursor-pointer"
-                title="Redo (Ctrl+Y)"
-              >
-                <Redo size={14} />
-              </button>
-
-              <div className="h-4 w-px bg-border/60 mx-1" />
-
-              {/* Headings */}
-              <button
-                type="button"
-                onClick={() => insertFormatting("# ", "", "Large Heading")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Heading 1"
-              >
-                <Heading1 size={15} />
-              </button>
-              <button
-                type="button"
-                onClick={() => insertFormatting("## ", "", "Section Heading")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Heading 2"
-              >
-                <Heading2 size={15} />
-              </button>
-              <button
-                type="button"
-                onClick={() => insertFormatting("### ", "", "Subheading")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Heading 3"
-              >
-                <Heading3 size={15} />
-              </button>
-
-              <div className="h-4 w-px bg-border/60 mx-1" />
-
-              {/* Inlines */}
-              <button
-                type="button"
-                onClick={() => insertFormatting("**", "**", "bold text")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Bold"
-              >
-                <Bold size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={() => insertFormatting("*", "*", "italic text")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Italic"
-              >
-                <Italic size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={() => insertFormatting("`", "`", "inline_code()")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Inline Code"
-              >
-                <Code size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={() => insertFormatting("[", "](https://example.com)", "Link Title")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Insert Link"
-              >
-                <Link2 size={14} />
-              </button>
-
-              <div className="h-4 w-px bg-border/60 mx-1" />
-
-              {/* Blocks */}
-              <button
-                type="button"
-                onClick={() => insertFormatting("```cpp\n", "\n```", "// Write code here")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Code Block"
-              >
-                <Code size={14} className="text-primary" />
-              </button>
-              <button
-                type="button"
-                onClick={() => insertFormatting("> ", "", "Notable quote or key takeaway")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Blockquote"
-              >
-                <Quote size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={() => insertFormatting("> [!NOTE]\n> ", "", "Important architectural tip")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Alert Callout Box"
-              >
-                <Info size={14} className="text-primary" />
-              </button>
-              <button
-                type="button"
-                onClick={() => insertFormatting("- ", "", "Bullet item")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Bullet List"
-              >
-                <List size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={() => insertFormatting("1. ", "", "First step")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Numbered List"
-              >
-                <ListOrdered size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={() => insertFormatting("\n---\n")}
-                className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-colors cursor-pointer"
-                title="Divider Line"
-              >
-                <Minus size={14} />
-              </button>
-            </div>
-
-            {/* View Mode Switcher (Edit / Split / Preview) */}
-            <div className="flex items-center gap-1 rounded-lg border border-border/60 bg-secondary/30 p-1">
-              <button
-                type="button"
-                onClick={() => setViewMode("edit")}
-                className={`px-2.5 py-1 rounded-md text-[0.65rem] mono transition-all cursor-pointer ${
-                  viewMode === "edit"
-                    ? "bg-primary text-primary-foreground font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Edit3 size={11} className="inline mr-1" />
-                Edit
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("split")}
-                className={`hidden md:inline-flex px-2.5 py-1 rounded-md text-[0.65rem] mono transition-all cursor-pointer ${
-                  viewMode === "split"
-                    ? "bg-primary text-primary-foreground font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Columns size={11} className="inline mr-1" />
-                Split
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode("preview")}
-                className={`px-2.5 py-1 rounded-md text-[0.65rem] mono transition-all cursor-pointer ${
-                  viewMode === "preview"
-                    ? "bg-primary text-primary-foreground font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Eye size={11} className="inline mr-1" />
-                Preview
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Editor & Live Preview Workspace */}
-        <div
-          className={`grid gap-6 ${
-            viewMode === "split"
-              ? "grid-cols-1 lg:grid-cols-2"
-              : "grid-cols-1"
-          }`}
-        >
-          {/* Editor Area */}
-          {(viewMode === "edit" || viewMode === "split") && (
-            <div className="flex flex-col rounded-2xl border border-border/60 bg-[#0c1216] p-4 md:p-6 shadow-xl">
-              <div className="flex items-center justify-between border-b border-border/40 pb-2 mb-3">
-                <span className="mono text-[0.62rem] text-muted-foreground uppercase tracking-wider">
-                  Markdown & Rich Editor
-                </span>
-                <span className="mono text-[0.62rem] text-muted-foreground">
-                  {content.split(/\s+/).filter(Boolean).length} words
-                </span>
-              </div>
-              <textarea
-                ref={textareaRef}
-                value={content}
-                onChange={(e) => pushHistory(e.target.value)}
-                placeholder="Write your article in markdown or use the Google Docs toolbar above..."
-                rows={24}
-                className="w-full flex-1 resize-y bg-transparent font-mono text-sm leading-relaxed text-[#e6edf3] focus:outline-none min-h-[500px]"
               />
-            </div>
-          )}
+              <IconButton
+                label="Redo"
+                icon={<Icon icon={Redo} />}
+                variant="ghost"
+                size="sm"
+                isDisabled={historyIndex >= history.length - 1}
+                onClick={handleRedo}
+              />
+              <Divider orientation="vertical" />
+              <IconButton
+                label="Heading 1"
+                icon={<Icon icon={Heading1} />}
+                variant="ghost"
+                size="sm"
+                onClick={() => insertFormatting("# ", "", "Heading")}
+              />
+              <IconButton
+                label="Heading 2"
+                icon={<Icon icon={Heading2} />}
+                variant="ghost"
+                size="sm"
+                onClick={() => insertFormatting("## ", "", "Section")}
+              />
+              <IconButton
+                label="Heading 3"
+                icon={<Icon icon={Heading3} />}
+                variant="ghost"
+                size="sm"
+                onClick={() => insertFormatting("### ", "", "Subsection")}
+              />
+              <IconButton
+                label="Bold"
+                icon={<Icon icon={Bold} />}
+                variant="ghost"
+                size="sm"
+                onClick={() => insertFormatting("**", "**", "bold")}
+              />
+              <IconButton
+                label="Italic"
+                icon={<Icon icon={Italic} />}
+                variant="ghost"
+                size="sm"
+                onClick={() => insertFormatting("*", "*", "italic")}
+              />
+              <IconButton
+                label="Code block"
+                icon={<Icon icon={Code} />}
+                variant="ghost"
+                size="sm"
+                onClick={() => insertFormatting("\n```ts\n", "\n```\n", "code")}
+              />
+              <IconButton
+                label="Bullet list"
+                icon={<Icon icon={List} />}
+                variant="ghost"
+                size="sm"
+                onClick={() => insertFormatting("- ", "", "Item")}
+              />
+              <IconButton
+                label="Numbered list"
+                icon={<Icon icon={ListOrdered} />}
+                variant="ghost"
+                size="sm"
+                onClick={() => insertFormatting("1. ", "", "Item")}
+              />
+              <IconButton
+                label="Blockquote"
+                icon={<Icon icon={Quote} />}
+                variant="ghost"
+                size="sm"
+                onClick={() => insertFormatting("> ", "", "Quote")}
+              />
+              <IconButton
+                label="Link"
+                icon={<Icon icon={Link2} />}
+                variant="ghost"
+                size="sm"
+                onClick={() => insertFormatting("[", "](https://)", "label")}
+              />
+              <IconButton
+                label="Divider"
+                icon={<Icon icon={Minus} />}
+                variant="ghost"
+                size="sm"
+                onClick={() => insertFormatting("\n---\n")}
+              />
+            </HStack>
 
-          {/* Live Preview Area */}
-          {(viewMode === "preview" || viewMode === "split") && (
-            <div className="rounded-2xl border border-border/60 bg-[hsl(var(--card)/.7)] p-6 md:p-8 backdrop-blur-xl shadow-xl overflow-y-auto max-h-[750px]">
-              <div className="flex items-center justify-between border-b border-border/40 pb-3 mb-6">
-                <span className="mono text-[0.62rem] text-primary font-semibold uppercase tracking-wider">
-                  Live Document Preview
-                </span>
-                <span className="mono text-[0.62rem] text-muted-foreground">
-                  Reader View
-                </span>
-              </div>
+            <Divider />
 
-              {/* Preview Render */}
-              <div>
-                <span className="mono text-[0.65rem] text-primary uppercase tracking-widest font-semibold block mb-1">
-                  {category}
-                </span>
-                <h1 className="serif text-3xl md:text-4xl font-normal text-foreground leading-tight">
-                  {title || "Untitled Article"}
-                </h1>
-                {excerpt && (
-                  <p className="text-sm text-foreground/75 font-sans mt-2 mb-6 italic">
-                    {excerpt}
-                  </p>
-                )}
+            <Grid
+              columns={viewMode === "split" ? { minWidth: 320, max: 2 } : 1}
+              gap={5}
+              align="start"
+            >
+              {(viewMode === "edit" || viewMode === "split") && (
+                <TextArea
+                  ref={textareaRef}
+                  label="Markdown content"
+                  isLabelHidden
+                  rows={24}
+                  value={content}
+                  onChange={pushHistory}
+                  width="100%"
+                />
+              )}
 
-                <hr className="my-6 border-border/40" />
-
-                <BlogContentRenderer content={content} />
-
-                {/* Cursive Signature Preview */}
-                <div className="mt-12 border-t border-border/40 pt-6 flex items-center justify-between">
-                  <div>
-                    <span className="mono text-[0.6rem] text-muted-foreground block">
-                      Author
-                    </span>
-                    <span className="font-sans text-sm font-semibold text-foreground">
-                      Harman
-                    </span>
-                  </div>
-                  <div className="font-cursive text-4xl text-primary font-bold">
-                    Harmanpreet Singh
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+              {(viewMode === "preview" || viewMode === "split") && (
+                <Card padding={5} elevation="none">
+                  <VStack gap={4}>
+                    <Text type="supporting" color="secondary">
+                      Live preview
+                    </Text>
+                    <Divider />
+                    <BlogContentRenderer content={content} />
+                  </VStack>
+                </Card>
+              )}
+            </Grid>
+          </VStack>
+        </Card>
+      </VStack>
 
       <AuthorAuthModal
         isOpen={isAuthModalOpen}
         onClose={() => setIsAuthModalOpen(false)}
         onSuccess={handleAuthSuccess}
-        actionTitle="Harman Author Passkey Required"
+        actionTitle={
+          isEditing ? "Update article access" : "Publish article access"
+        }
       />
     </>
   );

@@ -1,11 +1,23 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, PenTool, Search } from "lucide-react";
-import { BlogEntity } from "@/server/repositories/blog-repository";
+import { ArrowUpRight, PenLine } from "lucide-react";
+import { Badge } from "@astryxdesign/core/Badge";
+import { Button } from "@astryxdesign/core/Button";
+import { ClickableCard } from "@astryxdesign/core/ClickableCard";
+import { Divider } from "@astryxdesign/core/Divider";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { Grid } from "@astryxdesign/core/Grid";
+import { Icon } from "@astryxdesign/core/Icon";
+import { HStack, VStack } from "@astryxdesign/core/Layout";
+import { StackItem } from "@astryxdesign/core/Stack";
+import { Tab, TabList } from "@astryxdesign/core/TabList";
+import { Heading, Text } from "@astryxdesign/core/Text";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { Token } from "@astryxdesign/core/Token";
 import { AuthorAuthModal } from "@/components/blog/author-auth-modal";
+import type { BlogEntity } from "@/server/repositories/blog-repository";
 
 const CATEGORIES = [
   "All",
@@ -17,7 +29,11 @@ const CATEGORIES = [
   "Generative AI",
 ];
 
-export function BlogListingClient({ initialBlogs = [] }: { initialBlogs: BlogEntity[] }) {
+export function BlogListingClient({
+  initialBlogs = [],
+}: {
+  initialBlogs: BlogEntity[];
+}) {
   const router = useRouter();
   const [blogs, setBlogs] = useState<BlogEntity[]>(initialBlogs);
   const [activeCategory, setActiveCategory] = useState("All");
@@ -28,11 +44,11 @@ export function BlogListingClient({ initialBlogs = [] }: { initialBlogs: BlogEnt
     setBlogs(initialBlogs);
   }, [initialBlogs]);
 
-  const handleWriteClick = (e: React.MouseEvent) => {
-    e.preventDefault();
+  const handleWriteClick = () => {
     const key =
       typeof window !== "undefined"
-        ? localStorage.getItem("harman_author_key") || sessionStorage.getItem("harman_author_key")
+        ? localStorage.getItem("harman_author_key") ||
+          sessionStorage.getItem("harman_author_key")
         : null;
     if (key) {
       router.push("/blog/write");
@@ -57,152 +73,132 @@ export function BlogListingClient({ initialBlogs = [] }: { initialBlogs: BlogEnt
 
   return (
     <>
-      <div className="page-wrap py-16 md:py-24" suppressHydrationWarning>
-        {/* Header Section */}
-        <div className="mb-12 flex flex-col justify-between gap-6 border-b border-border/40 pb-12 md:flex-row md:items-end">
-          <div>
-            <div className="mono section-label flex items-center gap-3">
-              <span className="section-number">Journal</span>
-              <span className="section-dash" />
-              <span>Engineering & Systems</span>
-            </div>
-            <h1 className="serif mt-6 text-5xl sm:text-6xl md:text-7xl font-normal tracking-[-0.04em] leading-[0.92] text-foreground">
-              Technical <span className="italic text-primary">writings.</span>
-            </h1>
-            <p className="mt-4 max-w-xl text-sm md:text-base leading-relaxed text-foreground/75 font-sans">
-              Deep dives on cloud infrastructure, Kubernetes scheduling, service meshes and serving AI at scale.
-            </p>
-          </div>
+      <VStack gap={6} paddingBlockStart={4}>
+        <HStack gap={4} hAlign="between" vAlign="end" wrap="wrap">
+          <VStack gap={2} maxWidth={680}>
+            <Text type="supporting" color="secondary">
+              Journal · Engineering & Systems
+            </Text>
+            <Heading level={1} type="display-1">
+              Technical writing
+            </Heading>
+            <Text type="large" color="secondary">
+              Notes on cloud infrastructure, Kubernetes scheduling, service
+              meshes, and serving AI workloads at scale.
+            </Text>
+          </VStack>
 
-          {/* Write Article Action (Author Protected) */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handleWriteClick}
-              className="mono text-xs uppercase tracking-wider px-6 py-3 rounded-full bg-primary text-primary-foreground font-semibold hover:opacity-90 transition-all shadow-lg hover:shadow-primary/25 inline-flex items-center gap-2 cursor-pointer"
+          <Button
+            label="Write article"
+            variant="primary"
+            icon={<Icon icon={PenLine} />}
+            onClick={handleWriteClick}
+          />
+        </HStack>
+
+        <Divider />
+
+        <HStack gap={4} hAlign="between" vAlign="center" wrap="wrap">
+          <StackItem size="fill">
+            <TabList
+              value={activeCategory}
+              onChange={setActiveCategory}
+              size="sm"
+              edge="bleed"
             >
-              <PenTool size={13} />
-              <span>Write Article</span>
-            </button>
-          </div>
-        </div>
+              {CATEGORIES.map((cat) => (
+                <Tab key={cat} value={cat} label={cat} />
+              ))}
+            </TabList>
+          </StackItem>
 
-        {/* Search & Category Filter Controls */}
-        <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          {/* Category Pills */}
-          <div className="flex flex-wrap gap-2" role="tablist">
-            {CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setActiveCategory(cat)}
-                  className={`mono text-xs px-3.5 py-1.5 rounded-full transition-all cursor-pointer ${
-                    isActive
-                      ? "bg-primary text-primary-foreground font-semibold shadow-sm"
-                      : "border border-border/60 bg-secondary/30 text-muted-foreground hover:text-foreground hover:border-border"
-                  }`}
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
+          <TextInput
+            type="search"
+            size="sm"
+            label="Search articles"
+            isLabelHidden
+            startIcon="search"
+            placeholder="Search articles"
+            hasClear
+            value={searchQuery}
+            onChange={setSearchQuery}
+            width={280}
+          />
+        </HStack>
 
-          {/* Search Input */}
-          <div className="relative w-full md:w-72">
-            <Search
-              size={14}
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
-            />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search articles & tags..."
-              className="w-full rounded-full border border-border/60 bg-card/60 pl-9 pr-4 py-2 text-xs font-sans text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none backdrop-blur-md"
-            />
-          </div>
-        </div>
-
-        {/* Article Cards Grid */}
         {filteredBlogs.length === 0 ? (
-          <div className="rounded-2xl border border-border/40 bg-card/40 p-12 text-center backdrop-blur-md">
-            <p className="font-serif text-2xl text-foreground">No articles found.</p>
-            <p className="mono text-xs text-muted-foreground mt-2">
-              Try adjusting your search query or category filter.
-            </p>
-          </div>
+          <EmptyState
+            title="No articles match your filter"
+            description="Adjust the search query or pick another category"
+            actions={
+              <Button
+                label="Reset filters"
+                variant="secondary"
+                onClick={() => {
+                  setActiveCategory("All");
+                  setSearchQuery("");
+                }}
+              />
+            }
+          />
         ) : (
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <Grid columns={{ minWidth: 320, max: 2 }} gap={4}>
             {filteredBlogs.map((blog) => (
-              <article
+              <ClickableCard
                 key={blog.id}
-                className="group flex flex-col justify-between rounded-2xl border border-border/60 bg-[hsl(var(--card)/.75)] p-7 backdrop-blur-xl shadow-xl transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:translate-y-[-3px]"
+                label={blog.title}
+                href={`/blog/${blog.slug}`}
+                padding={5}
+                elevation="none"
               >
-                <div>
-                  {/* Top Card Meta */}
-                  <div className="flex items-center justify-between border-b border-border/40 pb-3 mb-4">
-                    <span className="mono text-[0.65rem] px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/25 text-primary font-semibold">
-                      {blog.category}
-                    </span>
-                    <span className="mono text-[0.62rem] text-muted-foreground">
-                      {blog.readTime} · {blog.publishedAt}
-                    </span>
-                  </div>
+                <VStack gap={4} height="100%" vAlign="between">
+                  <VStack gap={3} hAlign="start">
+                    <HStack gap={2} hAlign="between" vAlign="center" width="100%">
+                      <Badge variant="neutral" label={blog.category} />
+                      <Text type="code" color="secondary" hasTabularNumbers>
+                        {blog.readTime} · {blog.publishedAt}
+                      </Text>
+                    </HStack>
 
-                  {/* Article Title */}
-                  <Link href={`/blog/${blog.slug}`}>
-                    <h2 className="serif text-2xl sm:text-3xl font-normal text-foreground group-hover:text-primary transition-colors leading-snug">
-                      {blog.title}
-                    </h2>
-                  </Link>
+                    <Heading level={2}>{blog.title}</Heading>
 
-                  {/* Excerpt */}
-                  {blog.excerpt && (
-                    <p className="mt-3 text-sm leading-relaxed text-foreground/75 font-sans line-clamp-3">
-                      {blog.excerpt}
-                    </p>
-                  )}
+                    {blog.excerpt && (
+                      <Text type="body" color="secondary" maxLines={3}>
+                        {blog.excerpt}
+                      </Text>
+                    )}
 
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 mt-5">
-                    {blog.tags?.map((tag) => (
-                      <span
-                        key={tag}
-                        className="mono text-[0.6rem] px-2 py-0.5 rounded-md border border-border/50 bg-secondary/30 text-muted-foreground"
-                      >
-                        #{tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                    {blog.tags && blog.tags.length > 0 && (
+                      <HStack gap={1.5} wrap="wrap">
+                        {blog.tags.map((tag) => (
+                          <Token key={tag} label={tag} size="sm" />
+                        ))}
+                      </HStack>
+                    )}
+                  </VStack>
 
-                {/* Card Footer */}
-                <div className="flex items-center justify-between border-t border-border/40 pt-4 mt-6">
-                  <div className="flex items-center gap-1.5">
-                    <span className="serif text-base font-normal italic text-foreground">
-                      h<span className="text-primary not-italic font-mono">_</span>
-                    </span>
-                    <span className="mono text-[0.6rem] text-muted-foreground">
-                      Harman
-                    </span>
-                  </div>
-
-                  <Link
-                    href={`/blog/${blog.slug}`}
-                    className="mono inline-flex items-center gap-1.5 text-xs text-primary font-medium group-hover:underline cursor-pointer"
+                  <HStack
+                    gap={2}
+                    hAlign="between"
+                    vAlign="center"
+                    width="100%"
                   >
-                    <span>Read Article</span>
-                    <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-                </div>
-              </article>
+                    <Text type="code" color="secondary">
+                      harman
+                    </Text>
+                    <HStack gap={1} vAlign="center">
+                      <Text type="supporting" weight="medium">
+                        Read article
+                      </Text>
+                      <Icon icon={ArrowUpRight} size="sm" />
+                    </HStack>
+                  </HStack>
+                </VStack>
+              </ClickableCard>
             ))}
-          </div>
+          </Grid>
         )}
-      </div>
+      </VStack>
 
       <AuthorAuthModal
         isOpen={isAuthModalOpen}
@@ -210,7 +206,7 @@ export function BlogListingClient({ initialBlogs = [] }: { initialBlogs: BlogEnt
         onSuccess={() => {
           router.push("/blog/write");
         }}
-        actionTitle="Harman Author Verification"
+        actionTitle="Write article access"
       />
     </>
   );

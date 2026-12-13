@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
-import { BlogRepository } from "@/server/repositories/blog-repository";
+import { Center } from "@astryxdesign/core/Center";
+import { VStack } from "@astryxdesign/core/Layout";
 import { BlogArticleView } from "@/components/blog/blog-renderer";
+import { BlogRepository } from "@/server/repositories/blog-repository";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -20,40 +20,10 @@ export default async function BlogPostPage({ params }: PageProps) {
   }
 
   return (
-    <>
-
-      <main className="relative z-10 flex min-h-[calc(100dvh-64px)] flex-col">
-        <div className="page-wrap py-10 md:py-16">
-          {/* Top Breadcrumb Nav */}
-          <div className="mx-auto max-w-3xl flex items-center justify-between border-b border-border/40 pb-4 mb-4">
-            <Link
-              href="/blog"
-              className="mono inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-            >
-              <ChevronLeft size={14} />
-              <span>Back to all articles</span>
-            </Link>
-          </div>
-
-          {/* Full Article Reader with Cursive Signature & h_ Monogram */}
-          <BlogArticleView blog={blog} />
-        </div>
-
-        {/* Footer */}
-        <footer className="page-wrap site-footer flex flex-col justify-between gap-4 border-t border-border/40 py-8 md:flex-row md:items-center mt-auto">
-          <div className="flex items-center">
-            <span className="serif text-2xl font-normal italic tracking-tight text-foreground">
-              h<span className="text-primary not-italic font-mono">_</span>
-            </span>
-          </div>
-          <p className="serif italic text-sm text-foreground/75 text-center">
-            &ldquo;From first principles to distributed scale.&rdquo;
-          </p>
-          <span className="mono text-[0.68rem] text-muted-foreground/80 md:text-right">
-            harman_ · © {new Date().getFullYear()}
-          </span>
-        </footer>
-      </main>
-    </>
+    <Center>
+      <VStack maxWidth={780} width="100%">
+        <BlogArticleView blog={blog} />
+      </VStack>
+    </Center>
   );
 }

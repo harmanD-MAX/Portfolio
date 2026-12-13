@@ -4,22 +4,15 @@ export const SECTION_IDS = {
   skills: "skills",
   experience: "experience",
   projects: "projects",
+  writing: "writing",
   contact: "contact",
 } as const;
 
-export const navLinks = [
-  { href: `#${SECTION_IDS.about}`, label: "About" },
-  { href: `#${SECTION_IDS.skills}`, label: "Skills" },
-  { href: `#${SECTION_IDS.experience}`, label: "Experience" },
-  { href: `#${SECTION_IDS.projects}`, label: "Projects" },
-  { href: `#${SECTION_IDS.contact}`, label: "Contact" },
-] as const;
-
 export const profile = {
   name: "Harmanpreet Singh",
-  tag: "harman_",
+  tag: "harman",
   title: "Backend Engineer · Java · C++ · Go · Python",
-  tagline: "Engineer by Nature ... Student by Time",
+  tagline: "Backend & Distributed Systems",
   university: "University of Alberta",
   degree: "BSc Computer Science",
   location: "Edmonton, Canada",
@@ -83,7 +76,7 @@ export const skills = [
       "Code reviews",
       "Unit and E2E testing",
       "Debugging",
-      "Agile/Scrum",
+      "Agile / Scrum",
     ],
   },
 ] as const;
@@ -94,56 +87,78 @@ export type ExperienceEntry = {
   duration: string;
   /** Path to the organization's logo in /public. */
   logo?: string;
-  /** Generic icon shown when there is no organization logo. */
-  logoIcon?: "internship";
   /** Show a live table of merged PRs from this allowlisted GitHub source. */
-  mergedPrs?: { source: "meshery"; label: string };
+  mergedPrs?: { source: "meshery" | "volcano"; label: string };
   bullets: string[];
+  /** Inline links rendered wherever their `text` appears inside a bullet. */
+  links?: { text: string; href: string }[];
   certLink?: string;
   certText?: string;
 };
 
 export const experiences: ExperienceEntry[] = [
   {
-    role: "Open-Source Contributor",
+    role: "Open-source contributor",
     company: "Meshery (CNCF)",
-    duration: "Oct 2026 — Present",
+    duration: "Oct 2026 – Present",
     logo: "/assets/logos/meshery.svg",
     mergedPrs: { source: "meshery", label: "Meshery" },
     bullets: [
-      "Contributing to Meshery, the CNCF cloud-native manager for designing, deploying and operating Kubernetes infrastructure — with pull requests merged across its Go server and UI within weeks of starting.",
-      "Hardened Kubernetes cluster discovery with timeout bounds and context propagation, so slow or unreachable clusters don't hang discovery (#23812).",
-      "Deduplicated connection transfer lists and fixed active-environment state in the Meshery UI (#23820).",
-      "Ship through Meshery's review process with CNCF maintainers: scoped changes, clear descriptions and fixes that land.",
+      "Contributing across the Go server and React UI for Meshery, the CNCF cloud-native infrastructure manager.",
+      "Added timeout bounds and context propagation to Kubernetes cluster discovery so unreachable clusters fail cleanly instead of hanging (#23812).",
+      "Deduplicated connection transfer lists and fixed active-environment state tracking in the Meshery UI (#23820).",
+    ],
+    links: [
+      {
+        text: "#23812",
+        href: "https://github.com/meshery/meshery/pull/23812",
+      },
+      {
+        text: "#23820",
+        href: "https://github.com/meshery/meshery/pull/23820",
+      },
     ],
   },
   {
-    role: "Open-Source Contributor",
+    role: "Open-source contributor",
     company: "Volcano-sh (CNCF)",
-    duration: "Jan 2026 — Present",
+    duration: "Jan 2026 – Present",
     logo: "/assets/logos/volcano.svg",
+    mergedPrs: { source: "volcano", label: "Volcano" },
     bullets: [
-      "Contributing since early 2026 to learn how cloud-native infrastructure works at scale; multiple Go PRs merged.",
-      "Contributing to Volcano-sh, a CNCF project for cloud-native batch scheduling and high-performance computing.",
-      "Tracked down a Redis pipeline failure under LRU memory pressure that was silently aborting GC batches — root-caused to premature redis.Nil returns and shipped a regression test using miniredis (PR #281).",
+      "Contributing Go fixes and tests to Volcano-sh, a CNCF batch scheduling engine for high-performance computing.",
+      "Root-caused a Redis pipeline failure under LRU memory pressure that silently aborted GC batches to premature redis.Nil returns, and added a miniredis regression test (PR #281).",
       "Fixed container startup failures in non-default workspaces (PR #274).",
-      "Refactored the E2E test structure to separate fixtures from examples across scheduling workflows (PR #795).",
+      "Separated test fixtures from workflow examples across the E2E scheduling test suite (PR #795).",
+    ],
+    links: [
+      {
+        text: "PR #281",
+        href: "https://github.com/volcano-sh/agentcube/pull/281",
+      },
+      {
+        text: "PR #274",
+        href: "https://github.com/volcano-sh/agentcube/pull/274",
+      },
+      {
+        text: "PR #795",
+        href: "https://github.com/volcano-sh/kthena/pull/795",
+      },
     ],
   },
   {
-    role: "Software Engineering Intern",
+    role: "Software engineering intern",
     company: "La Connexional",
-    duration: "Jan 2026 — Apr 2026",
-    logoIcon: "internship",
+    duration: "Jan 2026 – Apr 2026",
     bullets: [
-      "Worked on the backend of UNTAPPED, a production platform used by 500+ people across Alberta.",
-      "Worked across the full backend of a production web app — built and maintained API endpoints for authentication, password reset, profile management, payment tracking, and invoice workflows.",
-      "Added backend event hooks, scheduled reminders, OAuth auth, and idempotent payment processing with tests covering key flows.",
-      "Shipped end-to-end using Docker, Git, and CI/CD pipelines, supporting the final production release.",
+      "Built and maintained backend APIs for UNTAPPED, a production platform serving 500+ users across Alberta.",
+      "Implemented endpoints for authentication, OAuth login, password resets, profile management, payment tracking, and invoicing.",
+      "Added event hooks, scheduled reminders, and idempotent payment processing backed by integration tests.",
+      "Shipped releases end to end with Docker, Git, and CI/CD pipelines.",
     ],
     certLink:
       "https://certificates.laconnexional.com/en/verify/28092057714046?ref=email",
-    certText: "View verified certificate",
+    certText: "Verified certificate",
   },
 ];
 
@@ -154,7 +169,7 @@ export type ProjectEntry = {
   href: string;
   stack: string[];
   image?: string;
-  /** Show a "Book a demo" button that collects the visitor's email. */
+  /** Show a demo request control that opens an email draft. */
   demo?: boolean;
   award?: {
     label: string;
@@ -165,9 +180,9 @@ export type ProjectEntry = {
 export const projects: ProjectEntry[] = [
   {
     name: "GeoScope",
-    kicker: "Location Intelligence Platform",
+    kicker: "Location intelligence platform",
     description:
-      "Analyzes commercial locations using Google Maps Platform APIs and mathematical scoring algorithms, calculating a comprehensive GeoScore evaluating foot traffic, safety, competition, and transit accessibility. 3D map visualizations and real-time hourly traffic trends.",
+      "Evaluates commercial sites using Google Maps Platform APIs and scoring models for foot traffic, safety, competition, and transit access. Includes 3D map visualizations and hourly traffic trends.",
     href: "https://github.com/harmanD-MAX/GeoScope",
     image: "/assets/projects/geoscope.webp",
     award: {
@@ -193,9 +208,9 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Lyra",
-    kicker: "AI Vocal Studio",
+    kicker: "AI vocal studio",
     description:
-      "Sing a take over any song and Lyra corrects pitch and timing, then renders it in your own trained voice using diffusion-based voice conversion. Every render exports studio stems and a MIDI file. Includes a Voice Lab for recording and training your voice, a Google sign-in \"My Songs\" library, and a Lite mode that auto-adjusts for low-RAM/low-disk machines.",
+      "Corrects pitch and timing on vocal takes and renders them in a trained voice via diffusion-based voice conversion. Exports studio stems and MIDI, with a Voice Lab, Google sign-in library, and low-resource Lite mode.",
     href: "https://github.com/harmanD-MAX/Lyra",
     demo: true,
     image: "/assets/projects/lyra.webp",
@@ -211,24 +226,18 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "ArenaNet",
-    kicker: "Multiplayer Game Backend",
+    kicker: "Multiplayer game backend",
     description:
-      "A C++20 backend built to plug straight into Unity or Godot — handles login, friends, parties, custom lobbies, and full matchmaking. Networking runs on Asio for async TCP with a lightweight custom protocol. PostgreSQL handles accounts, match history, and ELO rankings via window functions; Redis for online tokens.",
+      "C++20 game backend for Unity and Godot covering login, friends, parties, lobbies, and matchmaking. Built on Asio async TCP with a custom binary protocol, PostgreSQL window-function ELO rankings, and Redis online tokens.",
     href: "https://github.com/harmanD-MAX/ArenaNet",
     image: "/assets/projects/arenanet.webp",
-    stack: [
-      "C++20",
-      "Asio",
-      "TCP/IP",
-      "PostgreSQL",
-      "Redis",
-    ],
+    stack: ["C++20", "Asio", "TCP/IP", "PostgreSQL", "Redis"],
   },
   {
     name: "TripWise",
-    kicker: "AI Travel Planner",
+    kicker: "AI travel planner",
     description:
-      "Give it a budget, destination, and travel style — it builds a full day-by-day itinerary. Route optimization uses a TSP algorithm over the OSRM API to minimize daily travel distance. AI budget predictions with local currency detection, an intelligence report that flags issues, and an in-app AI chat assistant.",
+      "Builds day-by-day itineraries from a destination, budget, and travel style. Uses a TSP solver over OSRM for route optimization, local-currency budget forecasts, issue flagging, and an in-app assistant.",
     href: "https://github.com/harmanD-MAX/TripWise",
     image: "/assets/projects/tripwise.webp",
     stack: [
@@ -243,9 +252,9 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Echo",
-    kicker: "Music Streaming App",
+    kicker: "Music streaming app",
     description:
-      "A Spotify-inspired web music player that streams from YouTube's catalog — search any track, build custom playlists, like songs, and share collections with friends via generated share codes. Real-time canvas audio visualizer, Google sign-in, and Firestore-synced listening history across sessions.",
+      "Web music player backed by the YouTube catalog with search, playlists, likes, and share codes. Features a real-time canvas audio visualizer, Google sign-in, and Firestore-synced playback history.",
     href: "https://github.com/harmanD-MAX/Echo",
     image: "/assets/projects/echo.webp",
     stack: [
@@ -259,9 +268,9 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Blueprint",
-    kicker: "AI Repository Analyzer",
+    kicker: "Repository architecture analyzer",
     description:
-      "Paste any GitHub repo URL and get back a full architectural breakdown — dependency graphs, technical debt audits, REST endpoint discovery across ASP.NET Core, Spring Boot, Express, Flask, and FastAPI. Clones with LibGit2Sharp, runs structure through Gemini, renders as an interactive Cytoscape.js graph.",
+      "Analyzes any GitHub repository to generate dependency graphs, technical debt audits, and REST endpoint maps across ASP.NET Core, Spring Boot, Express, Flask, and FastAPI using LibGit2Sharp, Gemini, and Cytoscape.js.",
     href: "https://github.com/harmanD-MAX/Blueprint",
     image: "/assets/projects/blueprint.webp",
     stack: [
@@ -275,12 +284,18 @@ export const projects: ProjectEntry[] = [
   },
   {
     name: "Mood Tracker",
-    kicker: "Android Social App (University Team Project)",
+    kicker: "Android social app",
     description:
-      "An Android application designed to track and manage emotional well-being, featuring mood logging with locations, a time machine view, interactive maps, and a social feed—powered by Firebase for real-time sync.",
+      "University team-built Android application for logging mood entries with locations, timeline views, interactive maps, and a social feed synced in real time through Firebase.",
     href: "https://github.com/cmput301-w25/project-team_16",
     image: "/assets/projects/mood.webp",
-    stack: ["Java", "Android Studio", "Firebase", "Google Maps API", "Spotify API"],
+    stack: [
+      "Java",
+      "Android Studio",
+      "Firebase",
+      "Google Maps API",
+      "Spotify API",
+    ],
   },
 ];
 

@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { Eye } from "lucide-react";
+import { Icon } from "@astryxdesign/core/Icon";
+import { HStack } from "@astryxdesign/core/Layout";
+import { Text } from "@astryxdesign/core/Text";
 
 const STORAGE_KEY = "h_vid";
 
@@ -23,7 +26,6 @@ function storeId(id: string) {
 
 type VisitorResponse = { count?: number | null; visitorId?: string } | null;
 
-// One registration per page load, shared by every mount (StrictMode, remounts).
 let registration: Promise<VisitorResponse> | null = null;
 
 function registerVisit(): Promise<VisitorResponse> {
@@ -49,7 +51,9 @@ export function VisitorCounter() {
   useEffect(() => {
     let cancelled = false;
     registerVisit().then((data) => {
-      if (!cancelled && data && typeof data.count === "number") setCount(data.count);
+      if (!cancelled && data && typeof data.count === "number") {
+        setCount(data.count);
+      }
     });
     return () => {
       cancelled = true;
@@ -57,12 +61,13 @@ export function VisitorCounter() {
   }, []);
 
   return (
-    <span
-      className="mono inline-flex items-center gap-1.5 text-[0.68rem] text-muted-foreground/80"
-      aria-live="polite"
-    >
-      <Eye size={12} aria-hidden />
-      {count === null ? "— visitors" : `${count.toLocaleString()} visitor${count === 1 ? "" : "s"}`}
-    </span>
+    <HStack gap={1.5} vAlign="center" aria-live="polite">
+      <Icon icon={Eye} size="sm" color="secondary" />
+      <Text type="code" color="secondary" hasTabularNumbers>
+        {count === null
+          ? "— visitors"
+          : `${count.toLocaleString()} visitor${count === 1 ? "" : "s"}`}
+      </Text>
+    </HStack>
   );
 }

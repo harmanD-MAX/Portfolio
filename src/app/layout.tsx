@@ -1,19 +1,16 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-
-import { NoImageSave } from "@/components/site/no-image-save";
+import type { Metadata, Viewport } from "next";
 
 import "./globals.css";
 
-const sans = Geist({ variable: "--xp-font-sans", subsets: ["latin"], display: "swap" });
-const mono = Geist_Mono({ variable: "--xp-font-mono", subsets: ["latin"], display: "swap" });
+import { AstryxProvider } from "@/components/providers/astryx-provider";
+import { NoImageSave } from "@/components/site/no-image-save";
 
 const SITE_TITLE = "Harmanpreet Singh | Backend & Distributed Systems";
 const SITE_DESCRIPTION =
-  "Harmanpreet Singh: CS student at the University of Alberta. Backend engineering, distributed systems, Kubernetes, cloud infrastructure and applied generative AI.";
+  "Computer Science student at the University of Alberta focused on backend engineering, distributed systems, Kubernetes, cloud infrastructure, and applied AI.";
 
 export const metadata: Metadata = {
-  title: "Harman's Portfolio",
+  title: "Harmanpreet Singh",
   description: SITE_DESCRIPTION,
   openGraph: {
     title: SITE_TITLE,
@@ -32,6 +29,12 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -40,16 +43,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-accent="luxe"
+      data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable} dark h-full scroll-smooth antialiased`}
     >
-      <body
-        suppressHydrationWarning
-        className="min-h-dvh flex flex-col font-sans bg-background text-foreground"
-      >
-        <NoImageSave />
-        {children}
+      <body suppressHydrationWarning>
+        <AstryxProvider>
+          <NoImageSave />
+          {children}
+        </AstryxProvider>
       </body>
     </html>
   );

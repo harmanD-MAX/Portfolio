@@ -12,6 +12,7 @@ export type MergedPr = {
 /** Allowlisted sources the public API route may query. */
 export const PR_SOURCES = {
   meshery: { org: "meshery", author: "harmanD-MAX" },
+  volcano: { org: "volcano-sh", author: "hrmn3s" },
 } as const;
 
 export type PrSource = keyof typeof PR_SOURCES;

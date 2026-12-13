@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
+import { EmptyState } from "@astryxdesign/core/EmptyState";
+import { VStack } from "@astryxdesign/core/Layout";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 import { BlogEditor } from "@/components/blog/blog-editor";
-import { BlogEntity } from "@/server/repositories/blog-repository";
+import type { BlogEntity } from "@/server/repositories/blog-repository";
 
 export default function EditBlogPage() {
   const params = useParams();
@@ -33,24 +36,24 @@ export default function EditBlogPage() {
     fetchBlog();
   }, [slug, router]);
 
-  return (
-    <>
+  if (isLoading) {
+    return (
+      <VStack gap={3} paddingBlock={8} aria-busy="true" aria-label="Loading article">
+        <Skeleton height={32} width="60%" index={0} />
+        <Skeleton height={20} width="40%" index={1} />
+        <Skeleton height={320} index={2} />
+      </VStack>
+    );
+  }
 
-      <main className="relative z-10 flex min-h-[calc(100dvh-64px)] flex-col">
-        <div className="page-wrap py-10 md:py-16">
-          {isLoading ? (
-            <div className="py-24 text-center mono text-xs text-muted-foreground">
-              Loading article from database in editor...
-            </div>
-          ) : blog ? (
-            <BlogEditor initialBlog={blog} isEditing={true} />
-          ) : (
-            <div className="py-24 text-center mono text-xs text-muted-foreground">
-              Article not found in database.
-            </div>
-          )}
-        </div>
-      </main>
-    </>
-  );
+  if (!blog) {
+    return (
+      <EmptyState
+        title="Article not found"
+        description="The requested article could not be loaded"
+      />
+    );
+  }
+
+  return <BlogEditor initialBlog={blog} isEditing={true} />;
 }
