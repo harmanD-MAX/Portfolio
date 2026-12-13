@@ -1,9 +1,34 @@
 import type { Metadata, Viewport } from "next";
+import {
+  Fredericka_the_Great,
+  JetBrains_Mono,
+  Patrick_Hand,
+} from "next/font/google";
 
 import "./globals.css";
 
 import { AstryxProvider } from "@/components/providers/astryx-provider";
 import { NoImageSave } from "@/components/site/no-image-save";
+
+const chalkDisplay = Fredericka_the_Great({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-chalk-display",
+  display: "swap",
+});
+
+const chalkBody = Patrick_Hand({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-chalk-body",
+  display: "swap",
+});
+
+const chalkCode = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-chalk-code",
+  display: "swap",
+});
 
 const SITE_TITLE = "Harmanpreet Singh | Backend & Distributed Systems";
 const SITE_DESCRIPTION =
@@ -45,6 +70,7 @@ export default function RootLayout({
       lang="en"
       data-theme="dark"
       data-scroll-behavior="smooth"
+      className={`${chalkDisplay.variable} ${chalkBody.variable} ${chalkCode.variable}`}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>

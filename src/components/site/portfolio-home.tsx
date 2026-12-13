@@ -6,7 +6,6 @@ import { Avatar } from "@astryxdesign/core/Avatar";
 import { Badge } from "@astryxdesign/core/Badge";
 import { Button } from "@astryxdesign/core/Button";
 import { Card } from "@astryxdesign/core/Card";
-import { ClickableCard } from "@astryxdesign/core/ClickableCard";
 import { Divider } from "@astryxdesign/core/Divider";
 import { Grid } from "@astryxdesign/core/Grid";
 import { Icon } from "@astryxdesign/core/Icon";
@@ -29,15 +28,6 @@ import {
   projects,
   skills,
 } from "@/lib/site-data";
-
-export type PortfolioArticle = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: string;
-  readTime: string;
-  publishedAt: string;
-};
 
 const HIGHLIGHTS = [
   {
@@ -98,7 +88,7 @@ function renderBulletWithLinks(
   );
 }
 
-export function PortfolioHome({ articles }: { articles: PortfolioArticle[] }) {
+export function PortfolioHome() {
   const featuredProject = projects[0];
   const totalTools = skills.reduce((sum, group) => sum + group.items.length, 0);
 
@@ -140,10 +130,13 @@ export function PortfolioHome({ articles }: { articles: PortfolioArticle[] }) {
                   href={`#${SECTION_IDS.projects}`}
                 />
                 <Button
-                  label="Read articles"
+                  label="GitHub"
                   variant="secondary"
                   size="lg"
-                  href="/blog"
+                  icon={<Icon icon={Github} />}
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 />
               </HStack>
             </VStack>
@@ -472,58 +465,6 @@ export function PortfolioHome({ articles }: { articles: PortfolioArticle[] }) {
               </Card>
             ))}
           </VStack>
-        </VStack>
-
-        <Divider />
-
-        {/* Writing */}
-        <VStack
-          as="section"
-          id={SECTION_IDS.writing}
-          gap={5}
-          className="scroll-mt-24"
-        >
-          <HStack gap={4} hAlign="between" vAlign="end" wrap="wrap">
-            <VStack gap={1}>
-              <Heading level={2} type="display-2">
-                Writing
-              </Heading>
-              <Text type="supporting" color="secondary" hasTabularNumbers>
-                {articles.length} recent articles · Cloud infrastructure & AI
-              </Text>
-            </VStack>
-            <Button
-              label="All articles"
-              variant="secondary"
-              size="sm"
-              href="/blog"
-            />
-          </HStack>
-
-          <Grid columns={{ minWidth: 260, max: 3 }} gap={4}>
-            {articles.map((article) => (
-              <ClickableCard
-                key={article.slug}
-                label={article.title}
-                href={`/blog/${article.slug}`}
-                padding={5}
-                elevation="none"
-              >
-                <VStack gap={3} height="100%" vAlign="between">
-                  <VStack gap={2} hAlign="start">
-                    <Badge variant="neutral" label={article.category} />
-                    <Heading level={3}>{article.title}</Heading>
-                    <Text type="supporting" color="secondary" maxLines={3}>
-                      {article.excerpt}
-                    </Text>
-                  </VStack>
-                  <Text type="code" color="secondary" hasTabularNumbers>
-                    {article.publishedAt} · {article.readTime}
-                  </Text>
-                </VStack>
-              </ClickableCard>
-            ))}
-          </Grid>
         </VStack>
       </VStack>
     </PortfolioShell>

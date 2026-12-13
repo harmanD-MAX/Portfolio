@@ -4,8 +4,6 @@ export const SECTION_IDS = {
   skills: "skills",
   experience: "experience",
   projects: "projects",
-  writing: "writing",
-  contact: "contact",
 } as const;
 
 export const profile = {

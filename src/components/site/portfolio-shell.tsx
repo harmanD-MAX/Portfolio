@@ -12,11 +12,7 @@ import { Divider } from "@astryxdesign/core/Divider";
 import { TopNav, TopNavHeading, TopNavItem } from "@astryxdesign/core/TopNav";
 import { profile } from "@/lib/site-data";
 
-export type PortfolioNavKey =
-  | "home"
-  | "experience"
-  | "projects"
-  | "writing";
+export type PortfolioNavKey = "home" | "experience" | "projects";
 
 export function PortfolioShell({
   children,
@@ -57,11 +53,6 @@ export function PortfolioShell({
                 label="Projects"
                 href="/#projects"
                 isSelected={activeNav === "projects"}
-              />
-              <TopNavItem
-                label="Writing"
-                href="/blog"
-                isSelected={activeNav === "writing"}
               />
             </>
           }
