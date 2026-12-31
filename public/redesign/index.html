@@ -14,91 +14,420 @@
   <body id="home">
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a href="#home" aria-label="Harman home"
-        ><img src="/assets/favicon.svg" width="42" height="42" alt=""
+      <a href="#home" aria-label="Home"
+        ><img width="43" height="43" src="/assets/favicon.svg" alt=""
       /></a>
       <nav>
-        <a href="#experience">Open source</a><a href="#projects">Projects</a
+        <a href="#projects">Projects</a><a href="#experience">Open source</a
         ><a href="#about">About</a>
       </nav>
     </header>
     <main id="main">
       <section class="hero">
-        <h1>Harman<span>.</span></h1>
-        <strong>Software engineer · University of Alberta</strong>
-        <p>
-          I work on Kubernetes discovery in Go and build Java backends. I also
-          built Blueprint, a tool that turns GitHub repositories into
-          architecture maps and documentation with Gemini.
-        </p>
-        <nav>
+        <div>
+          <h1>Harman<span>.</span></h1>
+          <strong>Software engineer</strong>
+        </div>
+        <div>
+          <p>
+            I build Java backends and developer tools. I’ve contributed
+            <a href="#experience">eight merged pull requests</a> to Meshery and
+            Volcano, from Kubernetes discovery to Redis cleanup.
+          </p>
+          <nav>
+            <a
+              href="https://github.com/harmanD-MAX"
+              target="_blank"
+              rel="noopener"
+              >GitHub
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg></a
+            ><a
+              href="https://www.linkedin.com/in/harmanp01"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg></a
+            ><a
+              href="mailto:harmanbofficial@gmail.com"
+              target="_blank"
+              rel="noopener"
+              >Email
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+          </nav>
+        </div>
+      </section>
+      <section id="projects">
+        <div class="controls">
+          <h2>Projects</h2>
           <a
-            href="https://github.com/harmanD-MAX"
+            href="https://github.com/harmanD-MAX?tab=repositories"
             target="_blank"
             rel="noopener"
-            >GitHub
-            <svg class="arrow" viewBox="0 0 16 16">
-              <path d="M3 13L13 3M4 3H13V12" /></svg></a
-          ><a
-            href="https://www.linkedin.com/in/harmanp01"
-            target="_blank"
-            rel="noopener"
-            >LinkedIn
-            <svg class="arrow" viewBox="0 0 16 16">
-              <path d="M3 13L13 3M4 3H13V12" /></svg></a
-          ><a
-            href="mailto:harmanbofficial@gmail.com"
-            target="_blank"
-            rel="noopener"
-            >Email
+            >All repositories
             <svg class="arrow" viewBox="0 0 16 16">
               <path d="M3 13L13 3M4 3H13V12" /></svg
           ></a>
-        </nav>
-      </section>
-      <section class="features" aria-label="Selected work">
-        <a href="#experience"
-          ><img src="/redesign/infra.svg" alt="" /><small
-            >Cloud infrastructure</small
-          >
-          <h2>
-            Kubernetes & Go
-            <span
-              ><svg class="arrow" viewBox="0 0 16 16">
+        </div>
+        <div class="gallery">
+          <article id="geoscope" style="--tone: #76baff">
+            <div
+              class="cover"
+              style="--x: 0%; --y: 0%"
+              aria-hidden="true"
+            ></div>
+
+            <div class="controls">
+              <h3>GeoScope</h3>
+              <strong>TypeScript</strong>
+            </div>
+            <p>
+              I scored commercial sites using foot traffic, transit access, and
+              competition. First place at the 2025 Google Maps Platform
+              Hackathon.
+            </p>
+            <details>
+              <summary>How it works</summary>
+              <p>
+                Evaluates commercial sites using Google Maps Platform APIs and
+                scoring models for foot traffic, safety, competition, and
+                transit access. Includes 3D map visualizations and hourly
+                traffic trends.
+              </p>
+              <small
+                >Next.js 14 · TypeScript · Google Maps API · Three.js · Tailwind
+                CSS</small
+              >
+            </details>
+            <a
+              href="https://github.com/harmanD-MAX/GeoScope"
+              target="_blank"
+              rel="noopener"
+              >Repository
+              <svg class="arrow" viewBox="0 0 16 16">
                 <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></span>
-          </h2>
-          <p>8 merged pull requests across Meshery and Volcano.</p></a
-        >
-        <a href="#blueprint"
-          ><img src="/redesign/docs.svg" alt="" /><small>Developer tools</small>
-          <h2>
-            Blueprint
-            <span
-              ><svg class="arrow" viewBox="0 0 16 16">
+            ></a>
+            <a
+              href="https://developers.google.com/profile/badges/events/gmp/hackathon/2025?u=110687617829643686175"
+              target="_blank"
+              rel="noopener"
+              >Winner badge
+              <svg class="arrow" viewBox="0 0 16 16">
                 <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></span>
-          </h2>
-          <p>
-            Generate documentation and dependency maps from code with Gemini.
-          </p></a
-        >
-        <a href="#geoscope"
-          ><img src="/redesign/maps.svg" alt="" /><small
-            >Google Maps Hackathon · 1st place</small
-          >
-          <h2>
-            GeoScope
-            <span
-              ><svg class="arrow" viewBox="0 0 16 16">
+            ></a>
+            <a
+              href="https://mapsplatform.google.com/awards/nominees/geoscope/"
+              target="_blank"
+              rel="noopener"
+              >Awards nominee
+              <svg class="arrow" viewBox="0 0 16 16">
                 <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></span>
-          </h2>
-          <p>
-            Compare sites using transit access, foot traffic, and nearby
-            competitors.
-          </p></a
-        >
+            ></a>
+            <button
+              class="preview"
+              data-src="/redesign/geoscope.webp"
+              aria-label="View GeoScope screenshot"
+            >
+              Screenshot
+            </button>
+          </article>
+          <article id="blueprint" style="--tone: #c79fff">
+            <div
+              class="cover"
+              style="--x: 100%; --y: 0%"
+              aria-hidden="true"
+            ></div>
+
+            <div class="controls">
+              <h3>Blueprint</h3>
+              <strong>C#</strong>
+            </div>
+            <p>
+              Turn a GitHub repository into interactive dependency maps, API
+              references, and documentation with Gemini.
+            </p>
+            <details>
+              <summary>How it works</summary>
+              <p>
+                Analyzes any GitHub repository to generate dependency graphs,
+                technical debt audits, and REST endpoint maps across ASP.NET
+                Core, Spring Boot, Express, Flask, and FastAPI using
+                LibGit2Sharp, Gemini, and Cytoscape.js.
+              </p>
+              <small
+                >.NET 10 · React 19 · Gemini AI · Astra DB · SignalR ·
+                Hangfire</small
+              >
+            </details>
+            <a
+              href="https://github.com/harmanD-MAX/Blueprint"
+              target="_blank"
+              rel="noopener"
+              >Repository
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+            <button
+              class="preview"
+              data-src="/redesign/blueprint.webp"
+              aria-label="View Blueprint screenshot"
+            >
+              Screenshot
+            </button>
+          </article>
+          <article id="tripwise" style="--tone: #ffae73">
+            <div
+              class="cover"
+              style="--x: 0%; --y: 33.33333%"
+              aria-hidden="true"
+            ></div>
+
+            <div class="controls">
+              <h3>TripWise</h3>
+              <strong>Java</strong>
+            </div>
+            <p>
+              Plan a trip day by day with Gemini, then optimize the route and
+              estimate costs in local currency.
+            </p>
+            <details>
+              <summary>How it works</summary>
+              <p>
+                Builds day-by-day itineraries from a destination, budget, and
+                travel style. Uses a TSP solver over OSRM for route
+                optimization, local-currency budget forecasts, issue flagging,
+                and an in-app assistant.
+              </p>
+              <small
+                >Spring Boot 3 · Next.js 16 · Spring AI · PostgreSQL · AWS ·
+                OSRM · Clerk</small
+              >
+            </details>
+            <a
+              href="https://github.com/harmanD-MAX/TripWise"
+              target="_blank"
+              rel="noopener"
+              >Repository
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+            <button
+              class="preview"
+              data-src="/redesign/tripwise.webp"
+              aria-label="View TripWise screenshot"
+            >
+              Screenshot
+            </button>
+          </article>
+          <article id="arenanet" style="--tone: #ff86b1">
+            <div
+              class="cover"
+              style="--x: 100%; --y: 33.33333%"
+              aria-hidden="true"
+            ></div>
+
+            <div class="controls">
+              <h3>ArenaNet</h3>
+              <strong>C++</strong>
+            </div>
+            <p>
+              A game server for Unity and Godot with matchmaking, party lobbies,
+              and live rankings.
+            </p>
+            <details>
+              <summary>How it works</summary>
+              <p>
+                C++20 game backend for Unity and Godot covering login, friends,
+                parties, lobbies, and matchmaking. Built on Asio async TCP with
+                a custom binary protocol, PostgreSQL window-function ELO
+                rankings, and Redis online tokens.
+              </p>
+              <small>C++20 · Asio · TCP/IP · PostgreSQL · Redis</small>
+            </details>
+            <a
+              href="https://github.com/harmanD-MAX/ArenaNet"
+              target="_blank"
+              rel="noopener"
+              >Repository
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+            <button
+              class="preview"
+              data-src="/redesign/arenanet.webp"
+              aria-label="View ArenaNet screenshot"
+            >
+              Screenshot
+            </button>
+          </article>
+          <article id="echo" style="--tone: #f5da62">
+            <div
+              class="cover"
+              style="--x: 0%; --y: 66.66667%"
+              aria-hidden="true"
+            ></div>
+
+            <div class="controls">
+              <h3>Echo</h3>
+              <strong>JavaScript</strong>
+            </div>
+            <p>
+              Build and share playlists from YouTube’s catalog, with a
+              visualizer that responds to the music.
+            </p>
+            <details>
+              <summary>How it works</summary>
+              <p>
+                Web music player backed by the YouTube catalog with search,
+                playlists, likes, and share codes. Features a real-time canvas
+                audio visualizer, Google sign-in, and Firestore-synced playback
+                history.
+              </p>
+              <small
+                >React 18 · Tailwind CSS · Firebase · Framer Motion · YouTube
+                Data API · ReactPlayer</small
+              >
+            </details>
+            <a
+              href="https://github.com/harmanD-MAX/Echo"
+              target="_blank"
+              rel="noopener"
+              >Repository
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+            <button
+              class="preview"
+              data-src="/redesign/echo.webp"
+              aria-label="View Echo screenshot"
+            >
+              Screenshot
+            </button>
+          </article>
+          <article id="mood" style="--tone: #ffae73">
+            <div
+              class="cover"
+              style="--x: 100%; --y: 66.66667%"
+              aria-hidden="true"
+            ></div>
+
+            <div class="controls">
+              <h3>Mood Tracker</h3>
+              <strong>Java</strong>
+            </div>
+            <p>
+              An Android app for logging moods, mapping entries, and sharing
+              updates with friends.
+            </p>
+            <details>
+              <summary>How it works</summary>
+              <p>
+                University team-built Android application for logging mood
+                entries with locations, timeline views, interactive maps, and a
+                social feed synced in real time through Firebase.
+              </p>
+              <small
+                >Java · Android Studio · Firebase · Google Maps API · Spotify
+                API</small
+              >
+            </details>
+            <a
+              href="https://github.com/cmput301-w25/project-team_16"
+              target="_blank"
+              rel="noopener"
+              >Repository
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+            <button
+              class="preview"
+              data-src="/redesign/mood.webp"
+              aria-label="View Mood Tracker screenshot"
+            >
+              Screenshot
+            </button>
+          </article>
+          <article id="lyra" style="--tone: #78bafa">
+            <div
+              class="cover"
+              style="--x: 0%; --y: 100%"
+              aria-hidden="true"
+            ></div>
+
+            <div class="controls">
+              <h3>Lyra</h3>
+              <strong>Python</strong>
+            </div>
+            <p>
+              Correct the timing and pitch of a vocal take, then export stems
+              and MIDI.
+            </p>
+            <details>
+              <summary>How it works</summary>
+              <p>
+                Corrects pitch and timing on vocal takes and renders them in a
+                trained voice via diffusion-based voice conversion. Exports
+                studio stems and MIDI, with a Voice Lab, Google sign-in library,
+                and low-resource Lite mode.
+              </p>
+              <small
+                >Python · Seed-VC (Diffusion) · RVC v2 · Whisper · Firebase Auth
+                · Cloudflare D1 · Cloudflare R2</small
+              >
+            </details>
+            <a
+              href="https://github.com/harmanD-MAX/Lyra"
+              target="_blank"
+              rel="noopener"
+              >Repository
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+            <a
+              href="mailto:harmanbofficial@gmail.com?subject=Lyra%20demo&body=Hi%20Harman%2C%20I%27d%20like%20to%20book%20a%20Lyra%20demo."
+              target="_blank"
+              rel="noopener"
+              >Book a demo
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+            <button
+              class="preview"
+              data-src="/redesign/lyra.webp"
+              aria-label="View Lyra screenshot"
+            >
+              Screenshot
+            </button>
+          </article>
+          <article id="spot">
+            <div
+              class="cover"
+              style="--x: 100%; --y: 100%"
+              aria-hidden="true"
+            ></div>
+
+            <h3>SpotMile</h3>
+            <p>In development.</p>
+            <a
+              href="https://github.com/harmanD-MAX/SpotMile"
+              target="_blank"
+              rel="noopener"
+              >Repository
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg></a
+            ><a
+              href="mailto:harmanbofficial@gmail.com?subject=SpotMile"
+              target="_blank"
+              rel="noopener"
+              >Ask about SpotMile
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+          </article>
+        </div>
       </section>
       <section id="experience">
         <h2>Open source</h2>
@@ -433,309 +762,6 @@
           ></a>
         </div>
       </section>
-      <section id="projects">
-        <div class="controls">
-          <h2>Projects</h2>
-          <a
-            href="https://github.com/harmanD-MAX?tab=repositories"
-            target="_blank"
-            rel="noopener"
-            >All repositories
-            <svg class="arrow" viewBox="0 0 16 16">
-              <path d="M3 13L13 3M4 3H13V12" /></svg
-          ></a>
-        </div>
-        <div class="gallery">
-          <article id="geoscope" style="--tone: #76baff">
-            <button class="preview" aria-label="Enlarge GeoScope screenshot">
-              <img
-                loading="lazy"
-                src="/redesign/geoscope.webp"
-                alt="GeoScope interface"
-              />
-            </button>
-            <div class="controls">
-              <h3>GeoScope</h3>
-              <strong>TypeScript</strong>
-            </div>
-            <p>Location intelligence platform</p>
-            <details>
-              <summary>How it works</summary>
-              <p>
-                Evaluates commercial sites using Google Maps Platform APIs and
-                scoring models for foot traffic, safety, competition, and
-                transit access. Includes 3D map visualizations and hourly
-                traffic trends.
-              </p>
-              <small
-                >Next.js 14 · TypeScript · Google Maps API · Three.js · Tailwind
-                CSS</small
-              >
-            </details>
-            <a
-              href="https://github.com/harmanD-MAX/GeoScope"
-              target="_blank"
-              rel="noopener"
-              >Repository
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-            <a
-              href="https://developers.google.com/profile/badges/events/gmp/hackathon/2025?u=110687617829643686175"
-              target="_blank"
-              rel="noopener"
-              >Winner
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-            <a
-              href="https://mapsplatform.google.com/awards/nominees/geoscope/"
-              target="_blank"
-              rel="noopener"
-              >Awards nominee
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-          </article>
-          <article id="blueprint" style="--tone: #c79fff">
-            <button class="preview" aria-label="Enlarge Blueprint screenshot">
-              <img
-                loading="lazy"
-                src="/redesign/blueprint.webp"
-                alt="Blueprint interface"
-              />
-            </button>
-            <div class="controls">
-              <h3>Blueprint</h3>
-              <strong>C#</strong>
-            </div>
-            <p>Repository architecture analyzer</p>
-            <details>
-              <summary>How it works</summary>
-              <p>
-                Analyzes any GitHub repository to generate dependency graphs,
-                technical debt audits, and REST endpoint maps across ASP.NET
-                Core, Spring Boot, Express, Flask, and FastAPI using
-                LibGit2Sharp, Gemini, and Cytoscape.js.
-              </p>
-              <small
-                >.NET 10 · React 19 · Gemini AI · Astra DB · SignalR ·
-                Hangfire</small
-              >
-            </details>
-            <a
-              href="https://github.com/harmanD-MAX/Blueprint"
-              target="_blank"
-              rel="noopener"
-              >Repository
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-          </article>
-          <article id="tripwise" style="--tone: #ffae73">
-            <button class="preview" aria-label="Enlarge TripWise screenshot">
-              <img
-                loading="lazy"
-                src="/redesign/tripwise.webp"
-                alt="TripWise interface"
-              />
-            </button>
-            <div class="controls">
-              <h3>TripWise</h3>
-              <strong>Java</strong>
-            </div>
-            <p>AI travel planner</p>
-            <details>
-              <summary>How it works</summary>
-              <p>
-                Builds day-by-day itineraries from a destination, budget, and
-                travel style. Uses a TSP solver over OSRM for route
-                optimization, local-currency budget forecasts, issue flagging,
-                and an in-app assistant.
-              </p>
-              <small
-                >Spring Boot 3 · Next.js 16 · Spring AI · PostgreSQL · AWS ·
-                OSRM · Clerk</small
-              >
-            </details>
-            <a
-              href="https://github.com/harmanD-MAX/TripWise"
-              target="_blank"
-              rel="noopener"
-              >Repository
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-          </article>
-          <article id="arenanet" style="--tone: #ff86b1">
-            <button class="preview" aria-label="Enlarge ArenaNet screenshot">
-              <img
-                loading="lazy"
-                src="/redesign/arenanet.webp"
-                alt="ArenaNet interface"
-              />
-            </button>
-            <div class="controls">
-              <h3>ArenaNet</h3>
-              <strong>C++</strong>
-            </div>
-            <p>Multiplayer game backend</p>
-            <details>
-              <summary>How it works</summary>
-              <p>
-                C++20 game backend for Unity and Godot covering login, friends,
-                parties, lobbies, and matchmaking. Built on Asio async TCP with
-                a custom binary protocol, PostgreSQL window-function ELO
-                rankings, and Redis online tokens.
-              </p>
-              <small>C++20 · Asio · TCP/IP · PostgreSQL · Redis</small>
-            </details>
-            <a
-              href="https://github.com/harmanD-MAX/ArenaNet"
-              target="_blank"
-              rel="noopener"
-              >Repository
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-          </article>
-          <article id="echo" style="--tone: #f5da62">
-            <button class="preview" aria-label="Enlarge Echo screenshot">
-              <img
-                loading="lazy"
-                src="/redesign/echo.webp"
-                alt="Echo interface"
-              />
-            </button>
-            <div class="controls">
-              <h3>Echo</h3>
-              <strong>JavaScript</strong>
-            </div>
-            <p>Music streaming app</p>
-            <details>
-              <summary>How it works</summary>
-              <p>
-                Web music player backed by the YouTube catalog with search,
-                playlists, likes, and share codes. Features a real-time canvas
-                audio visualizer, Google sign-in, and Firestore-synced playback
-                history.
-              </p>
-              <small
-                >React 18 · Tailwind CSS · Firebase · Framer Motion · YouTube
-                Data API · ReactPlayer</small
-              >
-            </details>
-            <a
-              href="https://github.com/harmanD-MAX/Echo"
-              target="_blank"
-              rel="noopener"
-              >Repository
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-          </article>
-          <article id="mood" style="--tone: #ffae73">
-            <button
-              class="preview"
-              aria-label="Enlarge Mood Tracker screenshot"
-            >
-              <img
-                loading="lazy"
-                src="/redesign/mood.webp"
-                alt="Mood Tracker interface"
-              />
-            </button>
-            <div class="controls">
-              <h3>Mood Tracker</h3>
-              <strong>Java</strong>
-            </div>
-            <p>Android social app</p>
-            <details>
-              <summary>How it works</summary>
-              <p>
-                University team-built Android application for logging mood
-                entries with locations, timeline views, interactive maps, and a
-                social feed synced in real time through Firebase.
-              </p>
-              <small
-                >Java · Android Studio · Firebase · Google Maps API · Spotify
-                API</small
-              >
-            </details>
-            <a
-              href="https://github.com/cmput301-w25/project-team_16"
-              target="_blank"
-              rel="noopener"
-              >Repository
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-          </article>
-          <article id="lyra" style="--tone: #78bafa">
-            <button class="preview" aria-label="Enlarge Lyra screenshot">
-              <img
-                loading="lazy"
-                src="/redesign/lyra.webp"
-                alt="Lyra interface"
-              />
-            </button>
-            <div class="controls">
-              <h3>Lyra</h3>
-              <strong>Python</strong>
-            </div>
-            <p>AI vocal studio</p>
-            <details>
-              <summary>How it works</summary>
-              <p>
-                Corrects pitch and timing on vocal takes and renders them in a
-                trained voice via diffusion-based voice conversion. Exports
-                studio stems and MIDI, with a Voice Lab, Google sign-in library,
-                and low-resource Lite mode.
-              </p>
-              <small
-                >Python · Seed-VC (Diffusion) · RVC v2 · Whisper · Firebase Auth
-                · Cloudflare D1 · Cloudflare R2</small
-              >
-            </details>
-            <a
-              href="https://github.com/harmanD-MAX/Lyra"
-              target="_blank"
-              rel="noopener"
-              >Repository
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-            <a
-              href="mailto:harmanbofficial@gmail.com?subject=Lyra%20demo&body=Hi%20Harman%2C%20I%27d%20like%20to%20book%20a%20Lyra%20demo."
-              target="_blank"
-              rel="noopener"
-              >Book a demo
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-          </article>
-          <article id="spot">
-            <div class="track">SpotMile</div>
-            <h3>SpotMile</h3>
-            <p>In development</p>
-            <a
-              href="https://github.com/harmanD-MAX/SpotMile"
-              target="_blank"
-              rel="noopener"
-              >Repository
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg></a
-            ><a
-              href="mailto:harmanbofficial@gmail.com?subject=SpotMile"
-              target="_blank"
-              rel="noopener"
-              >Ask about SpotMile
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-          </article>
-        </div>
-      </section>
       <section id="about">
         <h2>About me</h2>
         <div class="story">
@@ -746,14 +772,6 @@
               I’m looking for a summer internship in backend engineering,
               distributed systems, or cloud infrastructure.
             </p>
-            <a
-              href="mailto:harmanbofficial@gmail.com"
-              target="_blank"
-              rel="noopener"
-              >Email me
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
           </div>
           <div>
             <small>La Connexional · Jan – Apr 2026</small>
@@ -834,27 +852,7 @@
         हारने का डर और जीतने की उम्मीद... इन दोनों के बीच जो एक टेंशन वाला वक़्त होता है
         ना... कमाल का होता है।
       </p>
-      <nav>
-        <a
-          href="mailto:harmanbofficial@gmail.com"
-          target="_blank"
-          rel="noopener"
-          >Email
-          <svg class="arrow" viewBox="0 0 16 16">
-            <path d="M3 13L13 3M4 3H13V12" /></svg></a
-        ><a href="https://github.com/harmanD-MAX" target="_blank" rel="noopener"
-          >GitHub
-          <svg class="arrow" viewBox="0 0 16 16">
-            <path d="M3 13L13 3M4 3H13V12" /></svg></a
-        ><a
-          href="https://www.linkedin.com/in/harmanp01"
-          target="_blank"
-          rel="noopener"
-          >LinkedIn
-          <svg class="arrow" viewBox="0 0 16 16">
-            <path d="M3 13L13 3M4 3H13V12" /></svg></a
-        ><a href="#home">Top ↑</a>
-      </nav>
+      <a href="#home">Back to top ↑</a>
       <small id="count"></small>
     </footer>
     <dialog aria-label="Project screenshot">

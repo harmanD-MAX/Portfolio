@@ -28,10 +28,10 @@ for (const panel of document.querySelectorAll(".panel")) {
 const dialog = document.querySelector("dialog");
 for (const preview of document.querySelectorAll(".preview"))
   preview.onclick = () => {
-    const source = preview.querySelector("img"),
+    const source = preview.dataset.src,
       image = dialog.querySelector("img");
-    image.src = source.src;
-    image.alt = source.alt;
+    image.src = source;
+    image.alt = preview.getAttribute("aria-label");
     dialog.showModal();
   };
 dialog.onclick = () => dialog.close();
