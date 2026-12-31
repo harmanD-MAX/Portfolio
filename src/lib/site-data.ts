@@ -7,7 +7,7 @@ export const SECTION_IDS = {
 } as const;
 
 export const profile = {
-  name: "Harmanpreet Singh",
+  name: "Harman",
   tag: "harman",
   title: "Backend Engineer · Java · C++ · Go · Python",
   tagline: "Backend & Distributed Systems",

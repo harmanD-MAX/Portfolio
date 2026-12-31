@@ -30,12 +30,12 @@ const chalkCode = JetBrains_Mono({
   display: "swap",
 });
 
-const SITE_TITLE = "Harmanpreet Singh | Backend & Distributed Systems";
+const SITE_TITLE = "Harman | Backend & Distributed Systems";
 const SITE_DESCRIPTION =
   "Computer Science student at the University of Alberta focused on backend engineering, distributed systems, Kubernetes, cloud infrastructure, and applied AI.";
 
 export const metadata: Metadata = {
-  title: "Harmanpreet Singh",
+  title: "Harman",
   description: SITE_DESCRIPTION,
   openGraph: {
     title: SITE_TITLE,

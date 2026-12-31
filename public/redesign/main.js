@@ -1,21 +1,40 @@
-for (const panel of document.querySelectorAll("#experience details")) {
-  const field = panel.querySelector("input");
-  const sort = panel.querySelector("button");
-  const list = sort.nextElementSibling;
-  field.oninput = () => {
-    for (const row of list.children)
+const tabs = document.querySelectorAll("[data-org]");
+for (const tab of tabs) {
+  tab.onclick = () => {
+    for (const item of tabs) {
+      item.setAttribute("aria-pressed", String(item === tab));
+      document.getElementById(item.dataset.org).hidden = item !== tab;
+    }
+  };
+}
+for (const panel of document.querySelectorAll(".panel")) {
+  const input = panel.querySelector("input"),
+    sort = panel.querySelector(".sort"),
+    feed = panel.querySelector(".feed");
+  input.oninput = () => {
+    for (const row of feed.children)
       row.hidden = !row.textContent
         .toLowerCase()
-        .includes(field.value.trim().toLowerCase());
-    list.nextElementSibling.hidden = !!list.querySelector(".pr:not([hidden])");
+        .includes(input.value.trim().toLowerCase());
+    feed.nextElementSibling.hidden = !!feed.querySelector(".pr:not([hidden])");
   };
   sort.onclick = () => {
-    list.append(...Array.from(list.children).reverse());
+    feed.append(...Array.from(feed.children).reverse());
     sort.textContent = sort.textContent.startsWith("Newest")
       ? "Oldest ↑"
       : "Newest ↓";
   };
 }
+const dialog = document.querySelector("dialog");
+for (const preview of document.querySelectorAll(".preview"))
+  preview.onclick = () => {
+    const source = preview.querySelector("img"),
+      image = dialog.querySelector("img");
+    image.src = source.src;
+    image.alt = source.alt;
+    dialog.showModal();
+  };
+dialog.onclick = () => dialog.close();
 async function visitors() {
   if (!location.protocol.startsWith("http")) return;
   const res = await fetch("/api/visitors", {
