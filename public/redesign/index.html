@@ -8,18 +8,19 @@
       name="description"
       content="Harman’s work on Kubernetes, distributed systems, developer tools and Google Maps Platform."
     />
-    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/assets/flight.svg" />
     <link rel="stylesheet" href="/redesign/style.css" />
+    <link rel="apple-touch-icon" href="/assets/flight-180.png" />
   </head>
   <body id="home">
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a href="#home" aria-label="Home"
-        ><img width="43" height="43" src="/assets/favicon.svg" alt=""
+        ><img width="43" height="43" src="/assets/flight.svg" alt=""
       /></a>
       <nav>
-        <a href="#projects">Projects</a><a href="#experience">Open source</a
-        ><a href="#about">About</a>
+        <a href="#about">About</a><a href="#skills">Skills</a
+        ><a href="#projects">Projects</a><a href="#experience">Open source</a>
       </nav>
     </header>
     <main id="main">
@@ -30,9 +31,11 @@
         </div>
         <div>
           <p>
-            I build Java backends and developer tools. I’ve contributed
-            <a href="#experience">eight merged pull requests</a> to Meshery and
-            Volcano, from Kubernetes discovery to Redis cleanup.
+            I build backend services and developer tools. As a contributor to
+            <a href="#experience">Meshery</a>, I work on Kubernetes cluster
+            discovery and the React UI. I’m also building
+            <a href="https://spotmile.com/">SpotMile</a>, a SaaS app for group
+            travel.
           </p>
           <nav>
             <a
@@ -60,6 +63,439 @@
           </nav>
         </div>
       </section>
+      <section id="about">
+        <h2>About me</h2>
+        <div class="bio">
+          <div>
+            <h3>
+              <img
+                src="/redesign/icons/GraduationCap.svg"
+                alt=""
+                width="28"
+                height="28"
+              />University of Alberta
+            </h3>
+            <p>
+              I’m a final-year computer science student looking for a summer
+              2027 internship in distributed systems or cloud infrastructure.
+            </p>
+            <details>
+              <summary>Backend systems</summary>
+              <p>
+                I focus on the parts of software that run behind the interface:
+                API boundaries, job queues, cluster tooling, and storage layers
+                that remain predictable under real load.
+              </p>
+              <strong>Java</strong>
+              <p>
+                REST APIs built with Spring Boot and Spring AI, plus a
+                team-built Android application with unit and UI test coverage.
+              </p>
+              <strong>C++20</strong>
+              <p>
+                ArenaNet async TCP server on Asio with matchmaking, binary
+                framing, and PostgreSQL ELO rankings.
+              </p>
+              <strong>Go</strong>
+              <p>
+                Cluster discovery timeouts in Meshery and Redis pipeline fixes
+                in Volcano.
+              </p>
+            </details>
+          </div>
+          <div>
+            <h3>
+              <img
+                src="/redesign/icons/BriefcaseBusiness.svg"
+                alt=""
+                width="28"
+                height="28"
+              />La Connexional
+            </h3>
+            <p>
+              As an engineering intern, I built sign-in, payments, and invoicing
+              for 500+ UNTAPPED users.
+            </p>
+            <a
+              href="https://certificates.laconnexional.com/en/verify/28092057714046?ref=email"
+              target="_blank"
+              rel="noopener"
+              >Verified certificate
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+            <details>
+              <summary>La Connexional · Jan – Apr 2026</summary>
+              <p>
+                Implemented endpoints for authentication, OAuth login, password
+                resets, profile management, payment tracking, and invoicing.
+                Added event hooks, scheduled reminders, and idempotent payment
+                processing backed by integration tests. Shipped releases end to
+                end with Docker, Git, and CI/CD pipelines.
+              </p>
+            </details>
+          </div>
+          <div id="spot">
+            <h3>
+              <img
+                src="/redesign/icons/Rocket.svg"
+                alt=""
+                width="28"
+                height="28"
+              />SpotMile
+            </h3>
+            <p>
+              I’m developing a travel SaaS where groups can vote on plans,
+              organize bookings, and track expenses together.
+            </p>
+            <a href="https://spotmile.com/" target="_blank" rel="noopener"
+              >Visit spotmile.com
+              <svg class="arrow" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section id="skills">
+        <div class="controls"><h2>Skills &amp; tools</h2></div>
+        <h3>Languages I use most</h3>
+        <div class="primary">
+          <div>
+            <img
+              src="/redesign/icons/c.svg"
+              alt=""
+              width="28"
+              height="28"
+            /><strong>C</strong>
+          </div>
+          <div>
+            <img
+              src="/redesign/icons/java.svg"
+              alt=""
+              width="28"
+              height="28"
+            /><strong>Java</strong>
+          </div>
+          <div>
+            <img
+              src="/redesign/icons/javascript.svg"
+              alt=""
+              width="28"
+              height="28"
+            /><img
+              src="/redesign/icons/typescript.svg"
+              alt=""
+              width="28"
+              height="28"
+            /><strong>JavaScript / TypeScript</strong>
+          </div>
+        </div>
+        <div class="tools">
+          <strong>Other languages</strong>
+          <ul>
+            <li>
+              <img
+                src="/redesign/icons/cplusplus.svg"
+                alt=""
+                width="28"
+                height="28"
+              />C++
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/go.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Go
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/python.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Python
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/Database.svg"
+                alt=""
+                width="28"
+                height="28"
+              />SQL
+            </li>
+          </ul>
+        </div>
+        <div class="tools">
+          <strong>Systems & data</strong>
+          <ul>
+            <li>
+              <img
+                src="/redesign/icons/Network.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Distributed systems
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/Braces.svg"
+                alt=""
+                width="28"
+                height="28"
+              />REST APIs
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/postgresql.svg"
+                alt=""
+                width="28"
+                height="28"
+              />PostgreSQL
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/mysql.svg"
+                alt=""
+                width="28"
+                height="28"
+              />MySQL
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/redis.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Redis
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/mongodb.svg"
+                alt=""
+                width="28"
+                height="28"
+              />MongoDB
+            </li>
+          </ul>
+        </div>
+        <div class="tools">
+          <strong>Cloud & DevOps</strong>
+          <ul>
+            <li>
+              <img
+                src="/redesign/icons/kubernetes.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Kubernetes
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/docker.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Docker
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/amazonwebservices.svg"
+                alt=""
+                width="28"
+                height="28"
+              />AWS
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/azure.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Azure
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/firebase.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Firebase
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/cloudflare.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Cloudflare
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/Workflow.svg"
+                alt=""
+                width="28"
+                height="28"
+              />CI/CD
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/githubactions.svg"
+                alt=""
+                width="28"
+                height="28"
+              />GitHub Actions
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/linux.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Linux
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/git.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Git
+            </li>
+          </ul>
+        </div>
+        <div class="tools">
+          <strong>Frameworks & AI</strong>
+          <ul>
+            <li>
+              <img
+                src="/redesign/icons/spring.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Spring Boot
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/dotnetcore.svg"
+                alt=""
+                width="28"
+                height="28"
+              />.NET / ASP.NET Core
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/nodejs.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Node.js
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/express.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Express
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/react.svg"
+                alt=""
+                width="28"
+                height="28"
+              />React
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/nextjs.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Next.js
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/android.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Android
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/Sparkles.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Gemini
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/Sparkles.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Spring AI
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/Brain.svg"
+                alt=""
+                width="28"
+                height="28"
+              />LLMs
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/Wand.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Diffusion models
+            </li>
+          </ul>
+        </div>
+        <div class="tools">
+          <strong>Engineering practice</strong>
+          <ul>
+            <li>
+              <img
+                src="/redesign/icons/CodeXml.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Code reviews
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/ListChecks.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Unit and E2E testing
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/Bug.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Debugging
+            </li>
+            <li>
+              <img
+                src="/redesign/icons/Users.svg"
+                alt=""
+                width="28"
+                height="28"
+              />Agile / Scrum
+            </li>
+          </ul>
+        </div>
+      </section>
       <section id="projects">
         <div class="controls">
           <h2>Projects</h2>
@@ -84,10 +520,25 @@
               <h3>GeoScope</h3>
               <strong>TypeScript</strong>
             </div>
+            <a
+              class="prize"
+              href="https://mapsplatform.google.com/resources/blog/announcing-the-winners-of-the-first-annual-google-maps-platform-awards/"
+              target="_blank"
+              rel="noopener"
+              ><img
+                src="/redesign/icons/Trophy.svg"
+                alt=""
+                width="28"
+                height="28"
+              /><span
+                >Google Maps Platform Awards<strong
+                  >1st place &amp; Top Fan Vote · Best of Finance</strong
+                ></span
+              ></a
+            >
             <p>
-              I scored commercial sites using foot traffic, transit access, and
-              competition. First place at the 2025 Google Maps Platform
-              Hackathon.
+              GeoScope scores business locations using foot traffic, transit
+              access, and nearby competition.
             </p>
             <details>
               <summary>How it works</summary>
@@ -114,18 +565,11 @@
               href="https://developers.google.com/profile/badges/events/gmp/hackathon/2025?u=110687617829643686175"
               target="_blank"
               rel="noopener"
-              >Winner badge
+              >2025 Hackathon winner
               <svg class="arrow" viewBox="0 0 16 16">
                 <path d="M3 13L13 3M4 3H13V12" /></svg
             ></a>
-            <a
-              href="https://mapsplatform.google.com/awards/nominees/geoscope/"
-              target="_blank"
-              rel="noopener"
-              >Awards nominee
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
+
             <button
               class="preview"
               data-src="/redesign/geoscope.webp"
@@ -386,14 +830,7 @@
               <svg class="arrow" viewBox="0 0 16 16">
                 <path d="M3 13L13 3M4 3H13V12" /></svg
             ></a>
-            <a
-              href="mailto:harmanbofficial@gmail.com?subject=Lyra%20demo&body=Hi%20Harman%2C%20I%27d%20like%20to%20book%20a%20Lyra%20demo."
-              target="_blank"
-              rel="noopener"
-              >Book a demo
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
+
             <button
               class="preview"
               data-src="/redesign/lyra.webp"
@@ -401,31 +838,6 @@
             >
               Screenshot
             </button>
-          </article>
-          <article id="spot">
-            <div
-              class="cover"
-              style="--x: 100%; --y: 100%"
-              aria-hidden="true"
-            ></div>
-
-            <h3>SpotMile</h3>
-            <p>In development.</p>
-            <a
-              href="https://github.com/harmanD-MAX/SpotMile"
-              target="_blank"
-              rel="noopener"
-              >Repository
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg></a
-            ><a
-              href="mailto:harmanbofficial@gmail.com?subject=SpotMile"
-              target="_blank"
-              rel="noopener"
-              >Ask about SpotMile
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
           </article>
         </div>
       </section>
@@ -761,90 +1173,6 @@
               <path d="M3 13L13 3M4 3H13V12" /></svg
           ></a>
         </div>
-      </section>
-      <section id="about">
-        <h2>About me</h2>
-        <div class="story">
-          <div>
-            <small>University of Alberta · BSc Computer Science</small>
-            <h3>Final year · Summer 2027</h3>
-            <p>
-              I’m looking for a summer internship in backend engineering,
-              distributed systems, or cloud infrastructure.
-            </p>
-          </div>
-          <div>
-            <small>La Connexional · Jan – Apr 2026</small>
-            <h3>Backend for 500+ users</h3>
-            <p>
-              As a software engineering intern, I built authentication,
-              invoicing, and payment APIs for UNTAPPED across Alberta.
-            </p>
-            <a
-              href="https://certificates.laconnexional.com/en/verify/28092057714046?ref=email"
-              target="_blank"
-              rel="noopener"
-              >Verified certificate
-              <svg class="arrow" viewBox="0 0 16 16">
-                <path d="M3 13L13 3M4 3H13V12" /></svg
-            ></a>
-          </div>
-        </div>
-        <details>
-          <summary>Inside UNTAPPED</summary>
-          <p>
-            Implemented endpoints for authentication, OAuth login, password
-            resets, profile management, payment tracking, and invoicing. Added
-            event hooks, scheduled reminders, and idempotent payment processing
-            backed by integration tests. Shipped releases end to end with
-            Docker, Git, and CI/CD pipelines.
-          </p>
-        </details>
-        <details>
-          <summary>Backend systems</summary>
-          <p>
-            I focus on the parts of software that run behind the interface: API
-            boundaries, job queues, cluster tooling, and storage layers that
-            remain predictable under real load.
-          </p>
-          <strong>Java</strong>
-          <p>
-            REST APIs built with Spring Boot and Spring AI, plus a team-built
-            Android application with unit and UI test coverage.
-          </p>
-          <strong>C++20</strong>
-          <p>
-            ArenaNet async TCP server on Asio with matchmaking, binary framing,
-            and PostgreSQL ELO rankings.
-          </p>
-          <strong>Go</strong>
-          <p>
-            Cluster discovery timeouts in Meshery and Redis pipeline fixes in
-            Volcano.
-          </p>
-        </details>
-        <details id="skills">
-          <summary>Skills & tools</summary>
-          <strong>Languages</strong>
-          <p>Java · C++ · Go · Python · TypeScript · JavaScript · SQL</p>
-          <strong>Systems & data</strong>
-          <p>
-            Distributed systems · REST APIs · PostgreSQL · MySQL · Redis ·
-            MongoDB
-          </p>
-          <strong>Cloud & DevOps</strong>
-          <p>
-            Kubernetes · Docker · AWS · Azure · Firebase · Cloudflare · CI/CD ·
-            GitHub Actions · Linux · Git
-          </p>
-          <strong>Frameworks & AI</strong>
-          <p>
-            Spring Boot · .NET / ASP.NET Core · Node.js · Express · React ·
-            Next.js · Android · Gemini · Spring AI · LLMs · Diffusion models
-          </p>
-          <strong>Engineering practice</strong>
-          <p>Code reviews · Unit and E2E testing · Debugging · Agile / Scrum</p>
-        </details>
       </section>
     </main>
     <footer>

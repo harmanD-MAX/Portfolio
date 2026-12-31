@@ -578,3 +578,189 @@ footer small {
     font-size: 16px;
   }
 }
+#about,
+#skills {
+  padding: 32px 0 38px;
+}
+.bio,
+.primary {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.1fr;
+  gap: 30px;
+  margin-top: 26px;
+  align-items: start;
+}
+.bio h3,
+.primary > div,
+.tools li,
+.prize {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bio h3,
+#skills h3 {
+  font-size: 22px;
+  letter-spacing: -0.025em;
+}
+.bio p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.bio a {
+  color: var(--gold);
+}
+.bio details {
+  margin-top: 15px;
+  padding: 10px 0 0;
+}
+.bio details p {
+  font-size: 16px;
+}
+#skills h3 {
+  margin: 24px 0 14px;
+}
+.primary {
+  margin: 0 0 24px;
+  align-items: stretch;
+}
+.primary > div {
+  gap: 14px;
+  font-size: clamp(18px, 1.65vw, 25px);
+  letter-spacing: -0.035em;
+}
+.primary img,
+.tools img {
+  background: #fff8e9;
+  padding: 6px;
+  border-radius: 9px;
+  width: 54px;
+  height: 54px;
+}
+.primary img + img {
+  margin-left: -7px;
+}
+.tools {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  align-items: baseline;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding: 17px 0;
+}
+.tools > strong {
+  font-size: 16px;
+  color: #ffdaab;
+}
+.tools ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding: 0;
+  margin: 0;
+}
+.tools li {
+  font-size: 16px;
+  gap: 8px;
+}
+.tools img {
+  width: 27px;
+  height: 27px;
+  padding: 3px;
+  border-radius: 5px;
+}
+.tools img {
+  object-fit: contain;
+}
+.tools img[src*="/icons/Network"],
+.tools img[src*="/icons/Braces"],
+.tools img[src*="/icons/Database"],
+.tools img[src*="/icons/Workflow"],
+.tools img[src*="/icons/Sparkles"],
+.tools img[src*="/icons/Brain"],
+.tools img[src*="/icons/Wand"],
+.tools img[src*="/icons/CodeXml"],
+.tools img[src*="/icons/ListChecks"],
+.tools img[src*="/icons/Bug"],
+.tools img[src*="/icons/Users"] {
+  background: none;
+  padding: 1px;
+}
+.gallery .prize {
+  display: inline-flex;
+  margin: 15px 0 6px;
+  padding: 9px 14px;
+  border: 1px solid #f1b65f;
+  border-radius: 8px;
+  background: #46331f;
+  color: #ffe4a3;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.prize img {
+  width: 32px;
+  height: 32px;
+}
+.gallery .prize strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 650;
+}
+.gallery .prize strong:before {
+  display: none;
+}
+@media (max-width: 950px) {
+  .bio,
+  .primary {
+    gap: 18px;
+  }
+  .primary {
+    grid-template-columns: 1fr 1fr 1.65fr;
+  }
+  .primary img {
+    width: 42px;
+    height: 42px;
+  }
+  .tools {
+    grid-template-columns: 155px 1fr;
+  }
+  .bio h3 {
+    font-size: 19px;
+  }
+}
+@media (max-width: 760px) {
+  .bio,
+  .primary,
+  .tools {
+    grid-template-columns: 1fr;
+  }
+  .bio {
+    gap: 24px;
+  }
+  .bio p {
+    margin-bottom: 8px;
+  }
+  .primary > div {
+    font-size: 20px;
+  }
+  .tools {
+    gap: 12px;
+  }
+  header nav {
+    gap: 3vw;
+  }
+  header nav a {
+    font-size: clamp(12px, 3.5vw, 16px);
+  }
+  .primary img {
+    width: 38px;
+    height: 38px;
+  }
+  .primary {
+    gap: 12px;
+  }
+  .tools ul {
+    gap: 12px 16px;
+  }
+}

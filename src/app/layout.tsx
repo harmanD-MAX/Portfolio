@@ -50,7 +50,8 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
   },
   icons: {
-    icon: "/assets/favicon.svg",
+    icon: "/assets/flight.svg",
+    apple: "/assets/flight-180.png",
   },
 };
 
