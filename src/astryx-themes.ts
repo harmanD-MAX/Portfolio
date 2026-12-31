@@ -8,6 +8,7 @@ import "@astryxdesign/theme-gothic/theme.css";
 import "@astryxdesign/theme-gothic/fonts.css";
 import {chalkboardTheme as _astryxTheme1} from "./themes/chalkboard/chalkboard.js";
 import "./themes/chalkboard/chalkboard.css";
+import "./themes/chalkboard/chalkboard.fonts.css";
 
 export const themes = {
   "gothic": _astryxTheme0,

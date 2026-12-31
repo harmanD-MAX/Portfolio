@@ -92,9 +92,9 @@ export const chalkboardTheme = {
     "--_astryx-pre-tempo-duration-slow": "800ms",
     "--_astryx-pre-tempo-duration-slow-max": "1065ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "var(--font-chalk-body), \"Chalkboard SE\", \"Marker Felt\", sans-serif",
-    "--font-family-heading": "var(--font-chalk-body), \"Chalkboard SE\", \"Marker Felt\", sans-serif",
-    "--font-family-code": "var(--font-chalk-code), \"SF Mono\", ui-monospace, monospace",
+    "--font-family-body": "Inter, system-ui, sans-serif",
+    "--font-family-heading": "Inter, system-ui, sans-serif",
+    "--font-family-code": "ui-monospace, \"SF Mono\", ui-monospace, monospace",
     "--color-syntax-keyword": "#c39adb",
     "--color-syntax-string": "#a3c987",
     "--color-syntax-comment": "#7e8791",
@@ -114,22 +114,22 @@ export const chalkboardTheme = {
     "--color-syntax-diff-header": "transparent",
     "--color-syntax-added-marker": "#a3c987",
     "--color-syntax-removed-marker": "#d97580",
-    "--color-accent": "#eef1ea",
+    "--color-accent": "#ffbc8c",
     "--color-accent-muted": "rgba(238, 241, 234, 0.16)",
     "--color-neutral": "rgba(238, 241, 234, 0.12)",
-    "--color-background-surface": "#141917",
-    "--color-background-body": "#141917",
-    "--color-overlay": "rgba(20, 25, 23, 0.88)",
+    "--color-background-surface": "#202e40",
+    "--color-background-body": "#202e40",
+    "--color-overlay": "rgba(11, 22, 35, 0.9)",
     "--color-overlay-hover": "rgba(238, 241, 234, 0.07)",
     "--color-overlay-pressed": "rgba(238, 241, 234, 0.14)",
-    "--color-background-muted": "#202724",
-    "--color-text-primary": "#eef1ea",
-    "--color-text-secondary": "#b6bfb6",
-    "--color-text-disabled": "#6f7a71",
-    "--color-text-accent": "#eef1ea",
-    "--color-on-dark": "#eef1ea",
-    "--color-on-light": "#141917",
-    "--color-on-accent": "#141917",
+    "--color-background-muted": "#2b3d51",
+    "--color-text-primary": "#fff9ef",
+    "--color-text-secondary": "#d3ddea",
+    "--color-text-disabled": "#abc0d4",
+    "--color-text-accent": "#ffbc8c",
+    "--color-on-dark": "#fff9ef",
+    "--color-on-light": "#202e40",
+    "--color-on-accent": "#202e40",
     "--color-on-success": "#101314",
     "--color-on-error": "#101314",
     "--color-on-warning": "#101314",
@@ -144,13 +144,13 @@ export const chalkboardTheme = {
     "--color-on-success-muted": "#244023",
     "--color-on-warning-muted": "#573f0b",
     "--color-on-error-muted": "#4a2520",
-    "--color-icon-accent": "#eef1ea",
-    "--color-icon-primary": "#eef1ea",
-    "--color-icon-secondary": "#b6bfb6",
-    "--color-icon-disabled": "#6f7a71",
-    "--color-background-card": "#191f1c",
-    "--color-background-popover": "#202724",
-    "--color-background-inverted": "#eef1ea",
+    "--color-icon-accent": "#fff9ef",
+    "--color-icon-primary": "#fff9ef",
+    "--color-icon-secondary": "#d3ddea",
+    "--color-icon-disabled": "#abc0d4",
+    "--color-background-card": "#1b3247",
+    "--color-background-popover": "#2b3d51",
+    "--color-background-inverted": "#fff9ef",
     "--color-success": "#b3c79a",
     "--color-success-muted": "#b3c79a",
     "--color-error": "#c6a6a2",
@@ -158,7 +158,7 @@ export const chalkboardTheme = {
     "--color-error-muted": "#c6a6a2",
     "--color-warning": "#d3c490",
     "--color-warning-muted": "#d3c490",
-    "--color-border": "rgba(238, 241, 234, 0.24)",
+    "--color-border": "rgba(214, 228, 242, 0.19)",
     "--color-border-emphasized": "rgba(238, 241, 234, 0.44)",
     "--color-border-control": "rgba(238, 241, 234, 0.44)",
     "--color-skeleton": "#495056",
@@ -302,34 +302,27 @@ export const chalkboardTheme = {
         "lineHeight": "var(--text-supporting-leading)"
       },
       "type:display-1": {
-        "fontFamily": "var(--font-chalk-display), \"Chalkboard SE\", cursive, serif",
+        "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-1-size)",
-        "lineHeight": "var(--text-display-1-leading)",
-        "fontWeight": "400",
-        "letterSpacing": "0.015em"
+        "lineHeight": "var(--text-display-1-leading)"
       },
       "type:display-2": {
-        "fontFamily": "var(--font-chalk-display), \"Chalkboard SE\", cursive, serif",
+        "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-2-size)",
-        "lineHeight": "var(--text-display-2-leading)",
-        "fontWeight": "400",
-        "letterSpacing": "0.015em"
+        "lineHeight": "var(--text-display-2-leading)"
       },
       "type:display-3": {
-        "fontFamily": "var(--font-chalk-display), \"Chalkboard SE\", cursive, serif",
+        "fontFamily": "var(--font-family-heading)",
         "fontSize": "var(--text-display-3-size)",
-        "lineHeight": "var(--text-display-3-leading)",
-        "fontWeight": "400",
-        "letterSpacing": "0.015em"
+        "lineHeight": "var(--text-display-3-leading)"
       }
     },
     "button": {
       "variant:secondary": {
         "backgroundColor": "var(--color-background-gray)",
         "color": "var(--color-text-gray)",
-        "borderColor": "rgba(238, 241, 234, 0.44)",
-        "borderWidth": "1.5px",
-        "borderStyle": "dashed"
+        "borderColor": "transparent",
+        "borderWidth": "0"
       },
       "variant:ghost": {
         ":hover": {
@@ -339,9 +332,6 @@ export const chalkboardTheme = {
       "variant:destructive": {
         "backgroundColor": "var(--color-error)",
         "color": "var(--color-text-red)"
-      },
-      "base": {
-        "borderRadius": "var(--radius-element)"
       }
     },
     "selector": {
@@ -385,9 +375,7 @@ export const chalkboardTheme = {
     "badge": {
       "base": {
         "borderRadius": "var(--radius-element)",
-        "fontWeight": "var(--font-weight-medium)",
-        "borderWidth": "1px",
-        "borderStyle": "dashed"
+        "fontWeight": "var(--font-weight-medium)"
       },
       "variant:info": {
         "backgroundColor": "var(--color-background-blue)",
@@ -434,22 +422,17 @@ export const chalkboardTheme = {
     "card": {
       "base": {
         "padding": "var(--spacing-3)",
-        "borderRadius": "var(--radius-element)",
-        "borderWidth": "1.5px",
-        "borderStyle": "dashed",
-        "borderColor": "rgba(238, 241, 234, 0.24)"
+        "borderRadius": "var(--radius-container)"
       },
       "variant:default": {
-        "--color-text-primary": "#eef1ea",
-        "--color-text-secondary": "#b6bfb6",
-        "--color-text-accent": "#eef1ea",
-        "backgroundColor": "#191f1c"
+        "--color-text-primary": "#e8f1f6",
+        "--color-text-secondary": "#a7b1bb",
+        "--color-text-accent": "#e8f1f6"
       },
       "variant:muted": {
-        "--color-text-primary": "#eef1ea",
-        "--color-text-secondary": "#b6bfb6",
-        "--color-text-accent": "#eef1ea",
-        "backgroundColor": "#202724"
+        "--color-text-primary": "#e8f1f6",
+        "--color-text-secondary": "#a7b1bb",
+        "--color-text-accent": "#e8f1f6"
       },
       "variant:blue": {
         "--color-text-accent": "var(--color-text-blue)",
@@ -524,24 +507,14 @@ export const chalkboardTheme = {
     },
     "clickable-card": {
       "variant:default": {
-        "--color-text-primary": "#eef1ea",
-        "--color-text-secondary": "#b6bfb6",
-        "--color-text-accent": "#eef1ea",
-        "backgroundColor": "#191f1c"
+        "--color-text-primary": "#e8f1f6",
+        "--color-text-secondary": "#96a0ab",
+        "--color-text-accent": "#e8f1f6"
       },
       "variant:muted": {
         "--color-text-primary": "#e8f1f6",
         "--color-text-secondary": "#96a0ab",
         "--color-text-accent": "#e8f1f6"
-      },
-      "base": {
-        "borderWidth": "1.5px",
-        "borderStyle": "dashed",
-        "borderColor": "rgba(238, 241, 234, 0.24)",
-        "borderRadius": "var(--radius-element)",
-        ":hover": {
-          "borderColor": "rgba(238, 241, 234, 0.44)"
-        }
       }
     },
     "selectable-card": {
@@ -558,32 +531,21 @@ export const chalkboardTheme = {
     },
     "app-shell": {
       "variant:surface": {
-        "--color-text-primary": "#eef1ea",
-        "--color-text-secondary": "#b6bfb6",
-        "--color-text-accent": "#eef1ea",
-        "backgroundColor": "#141917"
+        "--color-text-primary": "#e8f1f6",
+        "--color-text-secondary": "#96a0ab",
+        "--color-text-accent": "#e8f1f6"
       },
       "variant:section": {
         "--color-text-primary": "#e8f1f6",
         "--color-text-secondary": "#96a0ab",
         "--color-text-accent": "#e8f1f6"
-      },
-      "base": {
-        "backgroundColor": "#141917",
-        "backgroundImage": "radial-gradient(ellipse at 20% 12%, rgba(238, 241, 234, 0.045), transparent 55%), radial-gradient(ellipse at 82% 68%, rgba(238, 241, 234, 0.03), transparent 50%)"
       }
     },
     "app-shell-header": {
       "variant:surface": {
-        "--color-text-primary": "#eef1ea",
-        "--color-text-secondary": "#b6bfb6",
-        "--color-text-accent": "#eef1ea",
-        "backgroundColor": "rgba(20, 25, 23, 0.94)"
-      },
-      "base": {
-        "borderBottomWidth": "1.5px",
-        "borderBottomStyle": "dashed",
-        "borderBottomColor": "rgba(238, 241, 234, 0.24)"
+        "--color-text-primary": "#e8f1f6",
+        "--color-text-secondary": "#96a0ab",
+        "--color-text-accent": "#e8f1f6"
       }
     },
     "app-shell-sidenav": {
@@ -670,20 +632,14 @@ export const chalkboardTheme = {
       "base": {
         "--color-text-primary": "#e8f1f6",
         "--color-text-secondary": "#96a0ab",
-        "--color-text-accent": "#e8f1f6",
-        "borderWidth": "1.5px",
-        "borderStyle": "dashed",
-        "borderColor": "rgba(238, 241, 234, 0.44)"
+        "--color-text-accent": "#e8f1f6"
       }
     },
     "text-area": {
       "base": {
         "--color-text-primary": "#e8f1f6",
         "--color-text-secondary": "#96a0ab",
-        "--color-text-accent": "#e8f1f6",
-        "borderWidth": "1.5px",
-        "borderStyle": "dashed",
-        "borderColor": "rgba(238, 241, 234, 0.44)"
+        "--color-text-accent": "#e8f1f6"
       }
     },
     "number-input": {
@@ -825,28 +781,6 @@ export const chalkboardTheme = {
         "--color-text-secondary": "#96a0ab",
         "--color-text-accent": "#e8f1f6"
       }
-    },
-    "divider": {
-      "base": {
-        "borderTopStyle": "dashed",
-        "borderTopWidth": "1.5px",
-        "borderTopColor": "rgba(238, 241, 234, 0.24)",
-        "borderInlineStartStyle": "dashed",
-        "borderInlineStartColor": "rgba(238, 241, 234, 0.24)"
-      }
-    },
-    "token": {
-      "base": {
-        "borderWidth": "1px",
-        "borderStyle": "dashed",
-        "borderColor": "rgba(238, 241, 234, 0.24)"
-      }
-    },
-    "top-nav-heading": {
-      "base": {
-        "fontFamily": "var(--font-chalk-display), \"Chalkboard SE\", cursive, serif",
-        "letterSpacing": "0.02em"
-      }
     }
   },
   __onDark: {
@@ -886,13 +820,13 @@ export const chalkboardTheme = {
         "ratio": 1.22
       },
       "body": {
-        "family": "var(--font-chalk-body)",
-        "fallbacks": "\"Chalkboard SE\", \"Marker Felt\", sans-serif",
+        "family": "Inter",
+        "fallbacks": "system-ui, sans-serif",
         "weight": "normal"
       },
       "heading": {
-        "family": "var(--font-chalk-body)",
-        "fallbacks": "\"Chalkboard SE\", \"Marker Felt\", sans-serif",
+        "family": "Inter",
+        "fallbacks": "system-ui, sans-serif",
         "weights": {
           "1": "normal",
           "2": "normal",
@@ -901,7 +835,7 @@ export const chalkboardTheme = {
         "weight": "normal"
       },
       "code": {
-        "family": "var(--font-chalk-code)",
+        "family": "ui-monospace",
         "fallbacks": "\"SF Mono\", ui-monospace, monospace"
       }
     },

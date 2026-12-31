@@ -167,8 +167,8 @@ export type ProjectEntry = {
   href: string;
   stack: string[];
   image?: string;
-  /** Show a demo request control that opens an email draft. */
-  demo?: boolean;
+  language: string;
+  id: string;
   award?: {
     label: string;
     links: { label: string; href: string }[];
@@ -177,10 +177,12 @@ export type ProjectEntry = {
 
 export const projects: ProjectEntry[] = [
   {
+    id: "geoscope",
+    language: "TypeScript",
     name: "GeoScope",
     kicker: "Location intelligence platform",
     description:
-      "Evaluates commercial sites using Google Maps Platform APIs and scoring models for foot traffic, safety, competition, and transit access. Includes 3D map visualizations and hourly traffic trends.",
+      "GeoScope helps small businesses choose where to open. It scores locations on foot traffic, transit, safety, and competition, then shows hourly trends on a 3D map.",
     href: "https://github.com/harmanD-MAX/GeoScope",
     image: "/assets/projects/geoscope.webp",
     award: {
@@ -191,8 +193,8 @@ export const projects: ProjectEntry[] = [
           href: "https://developers.google.com/profile/badges/events/gmp/hackathon/2025?u=110687617829643686175",
         },
         {
-          label: "GMP Awards Nominee",
-          href: "https://mapsplatform.google.com/awards/nominees/geoscope/",
+          label: "Best of Finance · 1st place & Top Fan Vote",
+          href: "https://mapsplatform.google.com/resources/blog/announcing-the-winners-of-the-first-annual-google-maps-platform-awards/",
         },
       ],
     },
@@ -205,37 +207,30 @@ export const projects: ProjectEntry[] = [
     ],
   },
   {
-    name: "Lyra",
-    kicker: "AI vocal studio",
+    id: "blueprint",
+    language: "C#",
+    name: "Blueprint",
+    kicker: "Repository architecture analyzer",
     description:
-      "Corrects pitch and timing on vocal takes and renders them in a trained voice via diffusion-based voice conversion. Exports studio stems and MIDI, with a Voice Lab, Google sign-in library, and low-resource Lite mode.",
-    href: "https://github.com/harmanD-MAX/Lyra",
-    demo: true,
-    image: "/assets/projects/lyra.webp",
+      "Turn a GitHub repository into a dependency graph. Blueprint maps API routes and uses Gemini to document the code and flag technical debt.",
+    href: "https://github.com/harmanD-MAX/Blueprint",
+    image: "/assets/projects/blueprint.webp",
     stack: [
-      "Python",
-      "Seed-VC (Diffusion)",
-      "RVC v2",
-      "Whisper",
-      "Firebase Auth",
-      "Cloudflare D1",
-      "Cloudflare R2",
+      ".NET 10",
+      "React 19",
+      "Gemini AI",
+      "Astra DB",
+      "SignalR",
+      "Hangfire",
     ],
   },
   {
-    name: "ArenaNet",
-    kicker: "Multiplayer game backend",
-    description:
-      "C++20 game backend for Unity and Godot covering login, friends, parties, lobbies, and matchmaking. Built on Asio async TCP with a custom binary protocol, PostgreSQL window-function ELO rankings, and Redis online tokens.",
-    href: "https://github.com/harmanD-MAX/ArenaNet",
-    image: "/assets/projects/arenanet.webp",
-    stack: ["C++20", "Asio", "TCP/IP", "PostgreSQL", "Redis"],
-  },
-  {
+    id: "tripwise",
+    language: "Java",
     name: "TripWise",
     kicker: "AI travel planner",
     description:
-      "Builds day-by-day itineraries from a destination, budget, and travel style. Uses a TSP solver over OSRM for route optimization, local-currency budget forecasts, issue flagging, and an in-app assistant.",
+      "TripWise turns a budget and destination into a daily itinerary. A route solver orders stops using real travel times and estimates costs in local currency.",
     href: "https://github.com/harmanD-MAX/TripWise",
     image: "/assets/projects/tripwise.webp",
     stack: [
@@ -249,10 +244,23 @@ export const projects: ProjectEntry[] = [
     ],
   },
   {
+    id: "arenanet",
+    language: "C++",
+    name: "ArenaNet",
+    kicker: "Multiplayer game backend",
+    description:
+      "A multiplayer backend for Unity and Godot. I built matchmaking over async TCP, tracked online players with Redis, and ranked them with PostgreSQL window functions.",
+    href: "https://github.com/harmanD-MAX/ArenaNet",
+    image: "/assets/projects/arenanet.webp",
+    stack: ["C++20", "Asio", "TCP/IP", "PostgreSQL", "Redis"],
+  },
+  {
+    id: "echo",
+    language: "JavaScript",
     name: "Echo",
     kicker: "Music streaming app",
     description:
-      "Web music player backed by the YouTube catalog with search, playlists, likes, and share codes. Features a real-time canvas audio visualizer, Google sign-in, and Firestore-synced playback history.",
+      "A music player with shareable playlists, a live audio visualizer, and playback history synced across devices through Firestore.",
     href: "https://github.com/harmanD-MAX/Echo",
     image: "/assets/projects/echo.webp",
     stack: [
@@ -265,26 +273,12 @@ export const projects: ProjectEntry[] = [
     ],
   },
   {
-    name: "Blueprint",
-    kicker: "Repository architecture analyzer",
-    description:
-      "Analyzes any GitHub repository to generate dependency graphs, technical debt audits, and REST endpoint maps across ASP.NET Core, Spring Boot, Express, Flask, and FastAPI using LibGit2Sharp, Gemini, and Cytoscape.js.",
-    href: "https://github.com/harmanD-MAX/Blueprint",
-    image: "/assets/projects/blueprint.webp",
-    stack: [
-      ".NET 10",
-      "React 19",
-      "Gemini AI",
-      "Astra DB",
-      "SignalR",
-      "Hangfire",
-    ],
-  },
-  {
+    id: "mood",
+    language: "Java",
     name: "Mood Tracker",
     kicker: "Android social app",
     description:
-      "University team-built Android application for logging mood entries with locations, timeline views, interactive maps, and a social feed synced in real time through Firebase.",
+      "An Android app our team built to log moods, map entries, and share updates in a live Firebase feed. We covered core flows with unit and UI tests.",
     href: "https://github.com/cmput301-w25/project-team_16",
     image: "/assets/projects/mood.webp",
     stack: [
@@ -295,7 +289,106 @@ export const projects: ProjectEntry[] = [
       "Spotify API",
     ],
   },
+  {
+    id: "lyra",
+    language: "Python",
+    name: "Lyra",
+    kicker: "AI vocal studio",
+    description:
+      "A vocal studio for correcting pitch and timing, converting voices with diffusion models, and exporting stems and MIDI.",
+    href: "https://github.com/harmanD-MAX/Lyra",
+    image: "/assets/projects/lyra.webp",
+    stack: [
+      "Python",
+      "Seed-VC (Diffusion)",
+      "RVC v2",
+      "Whisper",
+      "Firebase Auth",
+      "Cloudflare D1",
+      "Cloudflare R2",
+    ],
+  },
 ];
 
 export const moreProjectsUrl =
   "https://github.com/harmanD-MAX?tab=repositories";
+
+export const contributions = [
+  {
+    href: "https://github.com/meshery/meshery/pull/23820",
+    title: "Fix duplicate connections and active environment selection",
+    area: "React UI",
+    merged: "Nov 17, 2026",
+    added: 440,
+    removed: 43,
+    files: 4,
+  },
+  {
+    href: "https://github.com/meshery/meshery/pull/23812",
+    title: "Bound Kubernetes discovery with timeouts and cancellation",
+    area: "Go server",
+    merged: "Nov 17, 2026",
+    added: 164,
+    removed: 15,
+    files: 4,
+  },
+  {
+    href: "https://github.com/meshery/meshery/pull/23263",
+    title: "Exclude deleted connections from environment queries",
+    area: "Go server",
+    merged: "Nov 11, 2026",
+    added: 426,
+    removed: 15,
+    files: 2,
+  },
+  {
+    href: "https://github.com/volcano-sh/agentcube/pull/343",
+    title: "Respect custom idle timeouts during garbage collection",
+    area: "AgentCube",
+    merged: "May 25, 2026",
+    added: 96,
+    removed: 12,
+    files: 2,
+  },
+  {
+    href: "https://github.com/volcano-sh/agentcube/pull/341",
+    title: "Correct the HTTP status comment in the router",
+    area: "AgentCube",
+    merged: "May 19, 2026",
+    added: 1,
+    removed: 1,
+    files: 1,
+  },
+  {
+    href: "https://github.com/volcano-sh/agentcube/pull/274",
+    title: "Create and select the workspace at container startup",
+    area: "AgentCube",
+    merged: "Apr 17, 2026",
+    added: 163,
+    removed: 21,
+    files: 7,
+  },
+  {
+    href: "https://github.com/volcano-sh/agentcube/pull/281",
+    title: "Keep Redis cleanup running when a key disappears",
+    area: "AgentCube",
+    merged: "Apr 17, 2026",
+    added: 39,
+    removed: 1,
+    files: 2,
+  },
+  {
+    href: "https://github.com/volcano-sh/kthena/pull/795",
+    title: "Separate router test fixtures from workflow examples",
+    area: "Kthena",
+    merged: "Mar 4, 2026",
+    added: 557,
+    removed: 27,
+    files: 24,
+  },
+];
+
+export const contributionLinks = [
+  "https://github.com/pulls?q=is%3Apr%20author%3AharmanD-MAX%20org%3Ameshery",
+  "https://github.com/pulls?q=is%3Apr%20author%3Ahrmn3s%20org%3Avolcano-sh",
+];

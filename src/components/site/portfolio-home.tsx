@@ -1,472 +1,427 @@
 "use client";
 
-import { ArrowUpRight, Award, Github, Linkedin, Mail } from "lucide-react";
-import { AspectRatio } from "@astryxdesign/core/AspectRatio";
-import { Avatar } from "@astryxdesign/core/Avatar";
-import { Badge } from "@astryxdesign/core/Badge";
-import { Button } from "@astryxdesign/core/Button";
-import { Card } from "@astryxdesign/core/Card";
-import { Divider } from "@astryxdesign/core/Divider";
-import { Grid } from "@astryxdesign/core/Grid";
-import { Icon } from "@astryxdesign/core/Icon";
-import { Item } from "@astryxdesign/core/Item";
-import { HStack, VStack } from "@astryxdesign/core/Layout";
-import { Link } from "@astryxdesign/core/Link";
-import { List, ListItem } from "@astryxdesign/core/List";
-import { StatusDot } from "@astryxdesign/core/StatusDot";
-import { Heading, Text } from "@astryxdesign/core/Text";
-import { Token } from "@astryxdesign/core/Token";
-import { DemoRequest } from "@/components/site/demo-request";
-import { MergedPrTable } from "@/components/site/merged-pr-table";
-import { PortfolioShell } from "@/components/site/portfolio-shell";
-import { VisitorCounter } from "@/components/site/visitor-counter";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import {
-  SECTION_IDS,
+  ArrowUpRight,
+  ArrowUp,
+  Trophy,
+  Github,
+  Linkedin,
+  Mail,
+  Expand,
+  X,
+  GitMerge,
+  Search,
+  ArrowUpDown,
+  GraduationCap,
+} from "lucide-react";
+import { HStack, VStack } from "@astryxdesign/core/Layout";
+import { VisitorCounter } from "./visitor-counter";
+import {
+  profile,
+  skills,
+  projects,
   experiences,
   moreProjectsUrl,
-  profile,
-  projects,
-  skills,
+  contributions,
+  contributionLinks,
+  type ProjectEntry,
 } from "@/lib/site-data";
 
-const HIGHLIGHTS = [
-  {
-    figure: "2 CNCF projects",
-    detail: "Go server and UI contributions merged in Meshery and Volcano",
-  },
-  {
-    figure: "500+ users",
-    detail: "Production backend built for UNTAPPED at La Connexional",
-  },
-  {
-    figure: "1st place",
-    detail: "Google Maps Platform Hackathon 2025 winner for GeoScope",
-  },
+const entries = [
+  ["projects", "Projects"],
+  ["experience", "Experience"],
+  ["open-source", "Open source"],
+  ["skills", "Skills"],
 ] as const;
 
-const FOCUS_NOTES = [
-  {
-    title: "Java",
-    detail:
-      "REST APIs built with Spring Boot and Spring AI, plus a team-built Android application with unit and UI test coverage.",
-  },
-  {
-    title: "C++20",
-    detail:
-      "ArenaNet async TCP server on Asio with matchmaking, binary framing, and PostgreSQL ELO rankings.",
-  },
-  {
-    title: "Go",
-    detail:
-      "Cluster discovery timeouts in Meshery and Redis pipeline fixes in Volcano.",
-  },
-  {
-    title: "Summer 2027",
-    detail:
-      "Available for backend, distributed systems, or cloud infrastructure internships.",
-  },
-] as const;
-
-function renderBulletWithLinks(
-  bullet: string,
-  links?: { text: string; href: string }[],
-): React.ReactNode {
-  if (!links?.length) return bullet;
-  const match = links.find((l) => bullet.includes(l.text));
-  if (!match) return bullet;
-  const idx = bullet.indexOf(match.text);
-  const before = bullet.slice(0, idx);
-  const after = bullet.slice(idx + match.text.length);
+function Contents() {
+  const [active, setActive] = useState<string>("projects");
+  useEffect(() => {
+    const elements = entries.map(([id]) => document.getElementById(id)!);
+    function update() {
+      const current = elements
+        .filter((el) => el.getBoundingClientRect().top <= 120)
+        .pop();
+      const atEnd =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 3;
+      setActive(atEnd ? "skills" : (current?.id ?? "projects"));
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   return (
-    <>
-      {before}
-      <Link href={match.href} isExternalLink>
-        {match.text}
-      </Link>
-      {renderBulletWithLinks(after, links)}
-    </>
+    <nav aria-label="Sections" className="contents">
+      {entries.map(([id, title]) => (
+        <a
+          key={id}
+          aria-current={active === id ? "location" : undefined}
+          href={"#" + id}
+        >
+          {title}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+const focus = [
+  ["c", "C"],
+  ["java", "Java"],
+  ["javascript", "JavaScript"],
+  ["typescript", "TypeScript"],
+];
+function Profile() {
+  return (
+    <header id="about" className="profile">
+      <section className="intro" aria-label="About Harman">
+        <h1>
+          Harman<em>.</em>
+        </h1>
+        <p className="role">Software engineer</p>
+        <p className="bio">
+          I build backend services and developer tools. I contribute to
+          Kubernetes discovery in <a href="#meshery">Meshery</a> and I’m
+          building <a href="https://spotmile.com/">SpotMile</a>, a SaaS app for
+          group travel.
+        </p>
+        <nav className="contact" aria-label="Contact">
+          <a href={profile.github}>
+            <Github />
+            GitHub
+          </a>
+          <a href={profile.linkedin}>
+            <Linkedin />
+            LinkedIn
+          </a>
+          <a href={"mailto:" + profile.email}>
+            <Mail />
+            Email
+          </a>
+        </nav>
+        <p className="location">
+          <GraduationCap />
+          {profile.university} · Edmonton
+        </p>
+      </section>
+    </header>
+  );
+}
+
+function Project({ project: p }: { project: ProjectEntry }) {
+  const modal = useRef<HTMLDialogElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  const show = () => {
+    setLoaded(true);
+    modal.current?.showModal();
+  };
+  const featured = p.award;
+  return (
+    <article className={featured ? "project featured" : "project"} id={p.id}>
+      <button
+        type="button"
+        className="cover"
+        aria-label={"View " + p.name + " screenshot"}
+        onClick={show}
+      >
+        <Expand size={17} />
+      </button>
+      <VStack gap={3} hAlign="start" className="project-copy">
+        <header>
+          <h3>{p.name}</h3>
+          <a href={p.href} aria-label={p.name + " repository on GitHub"}>
+            <Github size={17} />
+            Code
+            <ArrowUpRight size={15} />
+          </a>
+        </header>
+        {featured && (
+          <a className="winner" href={featured.links[1].href}>
+            <Trophy size={19} />
+            Google Maps Platform Awards · Best of Finance · 1st place &amp; Top
+            Fan Vote
+          </a>
+        )}
+        <p>
+          {p.description}
+          {featured && (
+            <>
+              {" "}
+              <a href={featured.links[0].href}>2025 Hackathon winner</a>.
+            </>
+          )}
+        </p>
+        <small className="stack">
+          <b>{p.language}</b>
+          {p.stack
+            .filter((item) => !item.startsWith(p.language))
+            .slice(0, 3)
+            .map((item) => (
+              <i key={item}>{item}</i>
+            ))}
+        </small>
+      </VStack>
+      <dialog
+        aria-label={p.name + " screenshot"}
+        ref={modal}
+        onClick={(e) => {
+          if (e.target === modal.current) modal.current?.close();
+        }}
+      >
+        <header>
+          <strong>{p.name}</strong>
+          <button
+            aria-label="Close screenshot"
+            onClick={() => modal.current?.close()}
+          >
+            <X />
+          </button>
+        </header>
+        {loaded && p.image && (
+          <Image
+            src={p.image}
+            width={1200}
+            height={800}
+            alt={p.name + " interface"}
+          />
+        )}
+      </dialog>
+    </article>
+  );
+}
+
+function Experience() {
+  return (
+    <section id="experience">
+      <h2>Experience</h2>
+      <article className="position" id="spot">
+        <small>Currently building</small>
+        <h3>SpotMile</h3>
+        <p>
+          I’m building a shared workspace for group travel. Friends can vote on
+          plans, organize daily itineraries, keep bookings together, and track
+          shared expenses.
+        </p>
+        <a href="https://spotmile.com/">
+          Visit SpotMile <ArrowUpRight />
+        </a>
+      </article>
+      <article className="position">
+        <small>Software engineering intern · Jan – Apr 2026</small>
+        <h3>La Connexional</h3>
+        <p>
+          I built backend APIs for UNTAPPED, a platform serving{" "}
+          <strong>500+ users</strong> across Alberta. I handled OAuth sign-in,
+          password resets, profile management, payment tracking, and invoicing.
+        </p>
+        <p>
+          I added scheduled reminders and made payment processing safe to retry.
+          I covered payment flows with integration tests and shipped releases
+          with Docker and CI/CD.
+        </p>
+        <a href={experiences[2].certLink}>
+          Verified certificate <ArrowUpRight />
+        </a>
+      </article>
+      <article className="position">
+        <small>{profile.degree} · Final year</small>
+        <h3>{profile.university}</h3>
+        <p>
+          I’m looking for a summer 2027 internship in distributed systems or
+          cloud infrastructure. I’m especially interested in how queues, APIs,
+          and storage systems behave under load.
+        </p>
+      </article>
+    </section>
+  );
+}
+
+function OpenSource() {
+  const [filter, setFilter] = useState("");
+  const [oldest, setOldest] = useState(false);
+  const visible = contributions.filter((c) =>
+    [c.title, c.area, c.href, "#" + c.href.split("/").pop(), c.merged]
+      .join(" ")
+      .toLowerCase()
+      .includes(filter.trim().toLowerCase()),
+  );
+  return (
+    <section id="open-source">
+      <h2>Open source</h2>
+      {experiences.slice(0, 2).map((org, i) => (
+        <article
+          className="position"
+          key={org.company}
+          id={org.mergedPrs?.source}
+        >
+          <small>CNCF contributor · {org.duration}</small>
+          <h3>
+            <Image src={org.logo!} width={32} height={32} alt="" />
+            {org.mergedPrs?.label}
+          </h3>
+          {i === 0 ? (
+            <p>
+              One unreachable Kubernetes cluster could stall discovery. I passed
+              cancellation through the Go call chain and added timeouts. In
+              React, I removed duplicate connections and fixed how Meshery
+              tracks the active environment.
+            </p>
+          ) : (
+            <p>
+              A single evicted Redis key could stop an entire cleanup batch. I
+              fixed the pipeline to skip missing entries and added a regression
+              test with miniredis. I also fixed container startup in custom
+              workspaces.
+            </p>
+          )}
+          <HStack gap={5} wrap="wrap">
+            <a href={org.links![0].href}>
+              View the fix <ArrowUpRight />
+            </a>
+            <a href={contributionLinks[i]}>
+              All contributions <ArrowUpRight />
+            </a>
+          </HStack>
+        </article>
+      ))}
+      <h3 className="merge-title">Merged pull requests</h3>
+      <header className="filters">
+        <label>
+          <Search size={18} />
+          <input
+            aria-label="Filter pull requests"
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            placeholder="Search pull requests"
+            type="search"
+          />
+        </label>
+        <button onClick={() => setOldest(!oldest)}>
+          <ArrowUpDown size={17} />
+          {oldest ? "Oldest" : "Newest"}
+        </button>
+      </header>
+      <ul className="feed">
+        {(oldest ? visible.reverse() : visible).map((c) => (
+          <li key={c.href}>
+            <a href={c.href}>
+              <GitMerge size={19} />
+              <VStack gap={1}>
+                <strong>{c.title}</strong>
+                <small>
+                  {c.href.includes("meshery") ? "Meshery · " : ""}
+                  {c.area} #{c.href.split("/").pop()} · {c.merged} · {c.files}{" "}
+                  {c.files === 1 ? "file" : "files"}
+                </small>
+              </VStack>
+              <code>
+                <ins>+{c.added}</ins> <del>−{c.removed}</del>
+              </code>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {!visible.length && (
+        <p role="status">
+          No matches.{" "}
+          <button onClick={() => setFilter("")}>Clear search</button>
+        </p>
+      )}
+    </section>
+  );
+}
+
+const iconGroups = [
+  "cplusplus go python Database",
+  "Network Braces postgresql mysql redis mongodb",
+  "kubernetes docker amazonwebservices azure firebase cloudflare Workflow githubactions linux git",
+  "spring dotnetcore nodejs express react nextjs android Sparkles Sparkles Brain Wand",
+  "CodeXml ListChecks Bug Users",
+];
+function Skill({ title, icon }: { title: string; icon: string }) {
+  return (
+    <li>
+      <Image
+        className={/^[A-Z]/.test(icon) ? "line-icon" : "brand"}
+        src={"/redesign/icons/" + icon + ".svg"}
+        width={24}
+        height={24}
+        alt=""
+      />
+      {title}
+    </li>
+  );
+}
+function Skills() {
+  return (
+    <section id="skills">
+      <h2>Skills &amp; tools</h2>
+      <article>
+        <h3>Languages I use most</h3>
+        <ul className="primary">
+          {focus.map(([icon, title]) => (
+            <Skill key={title} title={title} icon={icon} />
+          ))}
+        </ul>
+      </article>
+      {skills.map((group, i) => (
+        <article key={group.title}>
+          <h3>{i === 0 ? "Other languages" : group.title}</h3>
+          <ul>
+            {(i === 0 ? ["C++", "Go", "Python", "SQL"] : group.items).map(
+              (title, j) => (
+                <Skill
+                  key={title}
+                  title={title}
+                  icon={iconGroups[i].split(" ")[j]}
+                />
+              ),
+            )}
+          </ul>
+        </article>
+      ))}
+    </section>
   );
 }
 
 export function PortfolioHome() {
-  const featuredProject = projects[0];
-  const totalTools = skills.reduce((sum, group) => sum + group.items.length, 0);
-
   return (
-    <PortfolioShell activeNav="home" footerEnd={<VisitorCounter />}>
-      <VStack gap={10}>
-        {/* Hero */}
-        <VStack
-          as="section"
-          id={SECTION_IDS.home}
-          gap={8}
-          paddingBlockStart={6}
-          className="scroll-mt-24"
-        >
-          <Grid columns={{ minWidth: 320, max: 2 }} gap={8} align="center">
-            <VStack gap={5} hAlign="start">
-              <HStack gap={2} vAlign="center" wrap="wrap">
-                <StatusDot variant="success" label="Open to Summer 2027" />
-                <Text type="supporting" color="secondary">
-                  {profile.degree} · {profile.university}
-                </Text>
-              </HStack>
-
-              <Heading level={1} type="display-1">
-                {profile.name}
-              </Heading>
-
-              <Text type="large" color="secondary" weight="normal">
-                Backend and infrastructure engineer building distributed
-                services, schedulers, and data layers in Java, C++, Go, and
-                Python.
-              </Text>
-
-              <HStack gap={3} wrap="wrap">
-                <Button
-                  label="View projects"
-                  variant="primary"
-                  size="lg"
-                  href={`#${SECTION_IDS.projects}`}
-                />
-                <Button
-                  label="GitHub"
-                  variant="secondary"
-                  size="lg"
-                  icon={<Icon icon={Github} />}
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              </HStack>
-            </VStack>
-
-            {featuredProject.image && (
-              <Card padding={4} elevation="none">
-                <VStack gap={3}>
-                  <Card padding={0} elevation="none">
-                    <AspectRatio ratio={16 / 10} fit="cover">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={featuredProject.image}
-                        alt={`${featuredProject.name} interface preview`}
-                      />
-                    </AspectRatio>
-                  </Card>
-                  <HStack gap={2} hAlign="between" vAlign="center" wrap="wrap">
-                    <VStack gap={0.5}>
-                      <Text type="label">{featuredProject.name}</Text>
-                      <Text type="supporting" color="secondary">
-                        {featuredProject.kicker}
-                      </Text>
-                    </VStack>
-                    <Badge variant="success" label="GMP Hackathon 2025 Winner" />
-                  </HStack>
-                </VStack>
-              </Card>
-            )}
-          </Grid>
-
-          <Grid columns={{ minWidth: 220, max: 3 }} gap={4}>
-            {HIGHLIGHTS.map((item) => (
-              <Card key={item.figure} padding={4} elevation="none">
-                <VStack gap={1}>
-                  <Text
-                    type="large"
-                    weight="semibold"
-                    hasTabularNumbers
-                  >
-                    {item.figure}
-                  </Text>
-                  <Text type="supporting" color="secondary">
-                    {item.detail}
-                  </Text>
-                </VStack>
-              </Card>
-            ))}
-          </Grid>
-        </VStack>
-
-        <Divider />
-
-        {/* About */}
-        <VStack
-          as="section"
-          id={SECTION_IDS.about}
-          gap={5}
-          className="scroll-mt-24"
-        >
-          <VStack gap={1}>
-            <Heading level={2} type="display-2">
-              About
-            </Heading>
-            <Text type="supporting" color="secondary">
-              Final-year Computer Science · {profile.university}
-            </Text>
-          </VStack>
-
-          <Grid columns={{ minWidth: 300, max: 2 }} gap={6} align="start">
-            <Card padding={5} elevation="none">
-              <VStack gap={4} hAlign="start">
-                <Heading level={3}>Backend systems</Heading>
-                <Text type="body" color="secondary">
-                  I focus on the parts of software that run behind the
-                  interface: API boundaries, job queues, cluster tooling, and
-                  storage layers that remain predictable under real load.
-                </Text>
-                <HStack gap={2} wrap="wrap">
-                  <Button
-                    label="Email me"
-                    variant="primary"
-                    size="sm"
-                    icon={<Icon icon={Mail} />}
-                    href={`mailto:${profile.email}`}
-                  />
-                  <Button
-                    label="GitHub"
-                    variant="secondary"
-                    size="sm"
-                    icon={<Icon icon={Github} />}
-                    href={profile.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                  <Button
-                    label="LinkedIn"
-                    variant="secondary"
-                    size="sm"
-                    icon={<Icon icon={Linkedin} />}
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  />
-                </HStack>
-              </VStack>
-            </Card>
-
-            <Card padding={4} elevation="none">
-              <List hasDividers density="compact">
-                {FOCUS_NOTES.map((note) => (
-                  <ListItem
-                    key={note.title}
-                    label={note.title}
-                    description={
-                      <Text type="supporting" color="secondary">
-                        {note.detail}
-                      </Text>
-                    }
-                  />
-                ))}
-              </List>
-            </Card>
-          </Grid>
-        </VStack>
-
-        <Divider />
-
-        {/* Experience */}
-        <VStack
-          as="section"
-          id={SECTION_IDS.experience}
-          gap={5}
-          className="scroll-mt-24"
-        >
-          <VStack gap={1}>
-            <Heading level={2} type="display-2">
-              Experience
-            </Heading>
-            <Text type="supporting" color="secondary" hasTabularNumbers>
-              {experiences.length} roles · 2 CNCF projects
-            </Text>
-          </VStack>
-
-          <VStack gap={4}>
-            {experiences.map((exp) => (
-              <Card
-                key={`${exp.company}-${exp.role}`}
-                padding={5}
-                elevation="none"
-              >
-                <VStack gap={4}>
-                  <Item
-                    align="center"
-                    startContent={
-                      <Avatar
-                        src={exp.logo}
-                        name={exp.company}
-                        shape="rounded"
-                        size="md"
-                        tooltip={false}
-                      />
-                    }
-                    label={
-                      <Heading level={3}>{exp.role}</Heading>
-                    }
-                    description={
-                      <Text type="supporting" color="secondary" hasTabularNumbers>
-                        {exp.company} · {exp.duration}
-                      </Text>
-                    }
-                    endContent={
-                      exp.certLink ? (
-                        <Link href={exp.certLink} isExternalLink type="supporting">
-                          {exp.certText ?? "Verified certificate"}
-                        </Link>
-                      ) : undefined
-                    }
-                  />
-
-                  <List listStyle="disc" density="compact">
-                    {exp.bullets.map((bullet) => (
-                      <ListItem
-                        key={bullet}
-                        label={renderBulletWithLinks(bullet, exp.links)}
-                      />
-                    ))}
-                  </List>
-
-                  {exp.mergedPrs && (
-                    <MergedPrTable
-                      source={exp.mergedPrs.source}
-                      label={exp.mergedPrs.label}
-                    />
-                  )}
-                </VStack>
-              </Card>
-            ))}
-          </VStack>
-        </VStack>
-
-        <Divider />
-
-        {/* Skills */}
-        <VStack
-          as="section"
-          id={SECTION_IDS.skills}
-          gap={5}
-          className="scroll-mt-24"
-        >
-          <VStack gap={1}>
-            <Heading level={2} type="display-2">
-              Skills
-            </Heading>
-            <Text type="supporting" color="secondary" hasTabularNumbers>
-              {skills.length} areas · {totalTools} tools
-            </Text>
-          </VStack>
-
-          <Grid columns={{ minWidth: 260, max: 3 }} gap={4}>
-            {skills.map((group) => (
-              <Card key={group.title} padding={4} elevation="none">
-                <VStack gap={3}>
-                  <Heading level={4}>{group.title}</Heading>
-                  <HStack gap={1.5} wrap="wrap">
-                    {group.items.map((item) => (
-                      <Token key={item} label={item} size="sm" />
-                    ))}
-                  </HStack>
-                </VStack>
-              </Card>
-            ))}
-          </Grid>
-        </VStack>
-
-        <Divider />
-
-        {/* Projects */}
-        <VStack
-          as="section"
-          id={SECTION_IDS.projects}
-          gap={5}
-          className="scroll-mt-24"
-        >
-          <HStack gap={4} hAlign="between" vAlign="end" wrap="wrap">
-            <VStack gap={1}>
-              <Heading level={2} type="display-2">
-                Projects
-              </Heading>
-              <Text type="supporting" color="secondary" hasTabularNumbers>
-                {projects.length} projects · 1 hackathon win
-              </Text>
-            </VStack>
-            <Button
-              label="All repositories"
-              variant="secondary"
-              size="sm"
-              endContent={<Icon icon={ArrowUpRight} size="sm" />}
-              href={moreProjectsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            />
+    <main id="home" className="portfolio">
+      <a className="skip" href="#projects">
+        Skip to projects
+      </a>
+      <Profile />
+      <section className="journal" aria-label="Portfolio">
+        <Contents />
+        <section id="projects" aria-label="Projects">
+          <h2 className="sr-only">Projects</h2>
+          {projects.map((project) => (
+            <Project key={project.id} project={project} />
+          ))}
+          <a className="all" href={moreProjectsUrl}>
+            All repositories <ArrowUpRight />
+          </a>
+        </section>
+        <Experience />
+        <OpenSource />
+        <Skills />
+        <footer>
+          <p lang="hi">{profile.hindiQuote}</p>
+          <HStack hAlign="between" vAlign="center">
+            <VisitorCounter />
+            <a href="#home">
+              Back to top <ArrowUp size={16} />
+            </a>
           </HStack>
-
-          <VStack gap={5}>
-            {projects.map((p) => (
-              <Card key={p.name} padding={5} elevation="none">
-                <Grid columns={{ minWidth: 280, max: 2 }} gap={6} align="center">
-                  <VStack gap={3} hAlign="start">
-                    <VStack gap={1}>
-                      <Heading level={3}>{p.name}</Heading>
-                      <Text type="supporting" color="secondary">
-                        {p.kicker}
-                      </Text>
-                    </VStack>
-
-                    <Text type="body" color="secondary">
-                      {p.description}
-                    </Text>
-
-                    <HStack gap={1.5} wrap="wrap">
-                      {p.stack.map((tech) => (
-                        <Token key={tech} label={tech} size="sm" />
-                      ))}
-                    </HStack>
-
-                    <HStack gap={2} wrap="wrap" vAlign="center">
-                      <Button
-                        label="Repository"
-                        variant="secondary"
-                        size="sm"
-                        endContent={<Icon icon={ArrowUpRight} size="sm" />}
-                        href={p.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      />
-                      {p.award?.links.map((awardLink) => (
-                        <Button
-                          key={awardLink.label}
-                          label={awardLink.label}
-                          variant="ghost"
-                          size="sm"
-                          icon={<Icon icon={Award} size="sm" />}
-                          href={awardLink.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        />
-                      ))}
-                    </HStack>
-
-                    {p.demo && <DemoRequest project={p.name} />}
-                  </VStack>
-
-                  {p.image && (
-                    <Card padding={0} elevation="none">
-                      <AspectRatio ratio={3 / 2} fit="cover">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={p.image}
-                          alt={`${p.name} interface`}
-                          loading="lazy"
-                        />
-                      </AspectRatio>
-                    </Card>
-                  )}
-                </Grid>
-              </Card>
-            ))}
-          </VStack>
-        </VStack>
-      </VStack>
-    </PortfolioShell>
+        </footer>
+      </section>
+    </main>
   );
 }

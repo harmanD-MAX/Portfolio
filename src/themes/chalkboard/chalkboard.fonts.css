@@ -1,0 +1,12 @@
+@font-face {
+  font-family: Inter;
+  src: url(/redesign/inter.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: SourceSerif;
+  src: url(/redesign/serif.woff2);
+  font-weight: 200 900;
+  font-display: swap;
+}
