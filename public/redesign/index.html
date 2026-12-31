@@ -1,68 +1,724 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harmanpreet Singh — Software Engineer</title><link rel=stylesheet href="style.css">
-<body id=home><a class=skip href="#main">Skip to content</a>
-<header><a class=logo href="#home">HS<span>.</span></a><nav><a href="#home">Overview</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div><button id=theme aria-label="Toggle dark mode"><svg class="mode" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path fill="currentColor" d="M10 2a8 8 0 0 1 0 16Z"/></svg></button><a href="mailto:harmanbofficial@gmail.com" target="_blank" rel="noopener">Get in touch <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div></header>
-<main id=main><div class=hero>
-<div class=intro><small><i></i> Software Engineer</small><h1>Harmanpreet<br>Singh<span>.</span></h1>
-<p>Backend and infrastructure engineer building distributed services, schedulers, and data layers in Java, C++, Go, and Python.</p><div class=actions><a class=primary href="#projects">View projects　↓</a><a href="https://github.com/harmanD-MAX" target="_blank" rel="noopener">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://www.linkedin.com/in/harmanp01" target="_blank" rel="noopener">LinkedIn <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div></div>
-<figure><img src="range.webp" alt="Wireframe mountain range beneath a vermilion sun"><small>FIG. 01　 /　 THE ROCKIES</small></figure></div>
-<div class=stats>
-<div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z M8 20h8 M12 16v4 M8 9l2 2-2 2M13 13h3"/></svg><strong>2 CNCF projects</strong><p>Go server and UI contributions merged in Meshery and Volcano</p></div>
-<div><svg viewBox="0 0 24 24"><path d="M15 21v-2a6 5 0 0 0-12 0v2 M9 12a4 4 0 1 1 0-8 4 4 0 1 1 0 8 M16 5q6 3 0 6 M17 15q5 1 4 6"/></svg><strong>500+ users</strong><p>Production backend built for UNTAPPED at La Connexional</p></div>
-<div><svg viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 7T6 8z M6 5H2q0 6 5 6 M18 5h4q0 6-5 6 M12 15v5 M7 21h10"/></svg><strong>1st place</strong><p>Google Maps Platform Hackathon 2025 winner for GeoScope</p></div>
-</div><section id=about><h2>About</h2><div class=grid><div><small>BSc Computer Science · University of Alberta</small><h3>Backend systems</h3><p>I focus on the parts of software that run behind the interface: API boundaries, job queues, cluster tooling, and storage layers that remain predictable under real load.</p><p>I'm in my final year. I’m available for backend, distributed systems, or cloud infrastructure internships in summer 2027.</p><a href="mailto:harmanbofficial@gmail.com" target="_blank" rel="noopener">Email me <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div><div>
-<b>Java</b><p>REST APIs built with Spring Boot and Spring AI, plus a team-built Android application with unit and UI test coverage.</p>
-<b>C++20</b><p>ArenaNet async TCP server on Asio with matchmaking, binary framing, and PostgreSQL ELO rankings.</p>
-<b>Go</b><p>Cluster discovery timeouts in Meshery and Redis pipeline fixes in Volcano.</p>
-</div></div></section><section id=experience><h2>Experience</h2>
-<article><div><small>Oct 2026 – Present</small><h3>Meshery (CNCF)</h3>Open-source contributor</div><div>
-<img width=50 src="meshery.svg" alt=""><p>Contributing across the Go server and React UI for Meshery, the CNCF cloud-native infrastructure manager.</p><ul>
-<li>Added timeout bounds and context propagation to Kubernetes cluster discovery so unreachable clusters fail cleanly instead of hanging (<a href="https://github.com/meshery/meshery/pull/23812" target="_blank" rel="noopener">#23812 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>).</li>
-<li>Deduplicated connection transfer lists and fixed active-environment state tracking in the Meshery UI (<a href="https://github.com/meshery/meshery/pull/23820" target="_blank" rel="noopener">#23820 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>).</li>
-</ul><details><summary>Merged pull requests (3)</summary><input type=search placeholder="Filter pull requests" aria-label="Filter pull requests"><button class=sort>Newest ↓</button><div>
-<div class=pr><a href="https://github.com/meshery/meshery/pull/23820" target="_blank" rel="noopener">[UI] Deduplicate connection transfer lists and fix active environment… · #23820 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p>Nov 17, 2026 · component/ui</p></div>
-<div class=pr><a href="https://github.com/meshery/meshery/pull/23812" target="_blank" rel="noopener">[Server] Add timeout bounds and context propagation for Kubernetes cluster discovery · #23812 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p>Nov 16, 2026 · component/server</p></div>
-<div class=pr><a href="https://github.com/meshery/meshery/pull/23263" target="_blank" rel="noopener">[Server] Exclude soft-deleted connections and mappings in GetEnvironmentConnections · #23263 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p>Nov 11, 2026 · component/server</p></div>
-</div><p hidden>No matching pull requests</p><a href="https://github.com/pulls?q=is%3Apr%20author%3AharmanD-MAX%20org%3Ameshery" target="_blank" rel="noopener">All on GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></details>
-</div></article>
-<article><div><small>Jan 2026 – Present</small><h3>Volcano-sh (CNCF)</h3>Open-source contributor</div><div>
-<img width=50 src="volcano.svg" alt=""><p>Contributing Go fixes and tests to Volcano-sh, a CNCF batch scheduling engine for high-performance computing.</p><ul>
-<li>Root-caused a Redis pipeline failure under LRU memory pressure that silently aborted GC batches to premature redis.Nil returns, and added a miniredis regression test (<a href="https://github.com/volcano-sh/agentcube/pull/281" target="_blank" rel="noopener">PR #281 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>).</li>
-<li>Fixed container startup failures in non-default workspaces (<a href="https://github.com/volcano-sh/agentcube/pull/274" target="_blank" rel="noopener">PR #274 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>).</li>
-<li>Separated test fixtures from workflow examples across the E2E scheduling test suite (<a href="https://github.com/volcano-sh/kthena/pull/795" target="_blank" rel="noopener">PR #795 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>).</li>
-</ul><details><summary>Merged pull requests (5)</summary><input type=search placeholder="Filter pull requests" aria-label="Filter pull requests"><button class=sort>Newest ↓</button><div>
-<div class=pr><a href="https://github.com/volcano-sh/agentcube/pull/343" target="_blank" rel="noopener">fix(agentd): use custom idle timeout annotation for garbage collection · #343 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p>May 25, 2026 · kind/bug / lgtm / approved</p></div>
-<div class=pr><a href="https://github.com/volcano-sh/agentcube/pull/341" target="_blank" rel="noopener">fix(router): correct HTTP status comment in server.go · #341 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p>May 19, 2026 · lgtm / approved / kind/cleanup</p></div>
-<div class=pr><a href="https://github.com/volcano-sh/agentcube/pull/274" target="_blank" rel="noopener">fix: create workspace directory at startup and default execution dir to workspace · #274 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p>Apr 16, 2026 · kind/bug / lgtm / approved</p></div>
-<div class=pr><a href="https://github.com/volcano-sh/agentcube/pull/281" target="_blank" rel="noopener">fix: skip redis.Nil in pipeline Exec to prevent GC batch abort on orphaned zset entries · #281 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p>Apr 16, 2026 · kind/bug / lgtm / approved</p></div>
-<div class=pr><a href="https://github.com/volcano-sh/kthena/pull/795" target="_blank" rel="noopener">test: add testdata dir under test/e2e/router for E2E tests · #795 <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p>Mar 3, 2026 · kind/documentation / lgtm / approved</p></div>
-</div><p hidden>No matching pull requests</p><a href="https://github.com/pulls?q=is%3Apr%20author%3Ahrmn3s%20org%3Avolcano-sh" target="_blank" rel="noopener">All on GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></details>
-</div></article>
-<article><div><small>Jan 2026 – Apr 2026</small><h3>La Connexional</h3>Software engineering intern</div><div>
-<a href="https://certificates.laconnexional.com/en/verify/28092057714046?ref=email" target="_blank" rel="noopener">Verified certificate <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><p>Built and maintained backend APIs for UNTAPPED, a production platform serving 500+ users across Alberta.</p><ul><li>Implemented endpoints for authentication, OAuth login, password resets, profile management, payment tracking, and invoicing.</li><li>Added event hooks, scheduled reminders, and idempotent payment processing backed by integration tests.</li><li>Shipped releases end to end with Docker, Git, and CI/CD pipelines.</li></ul>
-</div></article>
-</section><section id=projects><h2>Projects</h2><a href="https://github.com/harmanD-MAX?tab=repositories" target="_blank" rel="noopener">All repositories <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><div class="grid work">
-<div><img loading=lazy src="geoscope.webp" alt="GeoScope preview"><h3>GeoScope</h3><b>Location intelligence platform</b><p>Evaluates commercial sites using Google Maps Platform APIs and scoring models for foot traffic, safety, competition, and transit access. Includes 3D map visualizations and hourly traffic trends.</p><p class=tools>Next.js 14 · TypeScript · Google Maps API · Three.js · Tailwind CSS</p><a href="https://github.com/harmanD-MAX/GeoScope" target="_blank" rel="noopener">Repository <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-<a href="https://developers.google.com/profile/badges/events/gmp/hackathon/2025?u=110687617829643686175" target="_blank" rel="noopener">GMP Hackathon 2025 Winner <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a> <a href="https://mapsplatform.google.com/awards/nominees/geoscope/" target="_blank" rel="noopener">GMP Awards Nominee <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-</div>
-<div><div class=track><em>Sport Mile</em></div><h3>Sport Mile</h3><b>In development</b><p>I’m working on Sport Mile with my team.</p><a href="mailto:harmanbofficial@gmail.com?subject=Sport%20Mile">Ask about Sport Mile <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div>
-<div><img loading=lazy src="lyra.webp" alt="Lyra preview"><h3>Lyra</h3><b>AI vocal studio</b><p>Corrects pitch and timing on vocal takes and renders them in a trained voice via diffusion-based voice conversion. Exports studio stems and MIDI, with a Voice Lab, Google sign-in library, and low-resource Lite mode.</p><p class=tools>Python · Seed-VC (Diffusion) · RVC v2 · Whisper · Firebase Auth · Cloudflare D1 · Cloudflare R2</p><a href="https://github.com/harmanD-MAX/Lyra" target="_blank" rel="noopener">Repository <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-<a href="mailto:harmanbofficial@gmail.com?subject=Lyra%20demo&body=Hi%20Harman%2C%20I%27d%20like%20to%20book%20a%20Lyra%20demo.%20My%20availability%20is%20">Book a demo <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-</div>
-<div><img loading=lazy src="arenanet.webp" alt="ArenaNet preview"><h3>ArenaNet</h3><b>Multiplayer game backend</b><p>C++20 game backend for Unity and Godot covering login, friends, parties, lobbies, and matchmaking. Built on Asio async TCP with a custom binary protocol, PostgreSQL window-function ELO rankings, and Redis online tokens.</p><p class=tools>C++20 · Asio · TCP/IP · PostgreSQL · Redis</p><a href="https://github.com/harmanD-MAX/ArenaNet" target="_blank" rel="noopener">Repository <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-</div>
-<div><img loading=lazy src="tripwise.webp" alt="TripWise preview"><h3>TripWise</h3><b>AI travel planner</b><p>Builds day-by-day itineraries from a destination, budget, and travel style. Uses a TSP solver over OSRM for route optimization, local-currency budget forecasts, issue flagging, and an in-app assistant.</p><p class=tools>Spring Boot 3 · Next.js 16 · Spring AI · PostgreSQL · AWS · OSRM · Clerk</p><a href="https://github.com/harmanD-MAX/TripWise" target="_blank" rel="noopener">Repository <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-</div>
-<div><img loading=lazy src="echo.webp" alt="Echo preview"><h3>Echo</h3><b>Music streaming app</b><p>Web music player backed by the YouTube catalog with search, playlists, likes, and share codes. Features a real-time canvas audio visualizer, Google sign-in, and Firestore-synced playback history.</p><p class=tools>React 18 · Tailwind CSS · Firebase · Framer Motion · YouTube Data API · ReactPlayer</p><a href="https://github.com/harmanD-MAX/Echo" target="_blank" rel="noopener">Repository <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-</div>
-<div><img loading=lazy src="blueprint.webp" alt="Blueprint preview"><h3>Blueprint</h3><b>Repository architecture analyzer</b><p>Analyzes any GitHub repository to generate dependency graphs, technical debt audits, and REST endpoint maps across ASP.NET Core, Spring Boot, Express, Flask, and FastAPI using LibGit2Sharp, Gemini, and Cytoscape.js.</p><p class=tools>.NET 10 · React 19 · Gemini AI · Astra DB · SignalR · Hangfire</p><a href="https://github.com/harmanD-MAX/Blueprint" target="_blank" rel="noopener">Repository <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-</div>
-<div><img loading=lazy src="mood.webp" alt="Mood Tracker preview"><h3>Mood Tracker</h3><b>Android social app</b><p>University team-built Android application for logging mood entries with locations, timeline views, interactive maps, and a social feed synced in real time through Firebase.</p><p class=tools>Java · Android Studio · Firebase · Google Maps API · Spotify API</p><a href="https://github.com/cmput301-w25/project-team_16" target="_blank" rel="noopener">Repository <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
-</div>
-</div></section><section id=skills><h2>Skills</h2>
-<article><b>Languages</b><div>Java　·　C++　·　Go　·　Python　·　TypeScript　·　JavaScript　·　SQL</div></article>
-<article><b>Systems & data</b><div>Distributed systems　·　REST APIs　·　PostgreSQL　·　MySQL　·　Redis　·　MongoDB</div></article>
-<article><b>Cloud & DevOps</b><div>Kubernetes　·　Docker　·　AWS　·　Azure　·　Firebase　·　Cloudflare　·　CI/CD　·　GitHub Actions　·　Linux　·　Git</div></article>
-<article><b>Frameworks & AI</b><div>Spring Boot　·　.NET / ASP.NET Core　·　Node.js　·　Express　·　React　·　Next.js　·　Android　·　Gemini　·　Spring AI　·　LLMs　·　Diffusion models</div></article>
-<article><b>Engineering practice</b><div>Code reviews　·　Unit and E2E testing　·　Debugging　·　Agile / Scrum</div></article>
-</section></main><footer><p lang=hi>हारने का डर और जीतने की उम्मीद... इन दोनों के बीच जो एक टेंशन वाला वक़्त होता है ना... कमाल का होता है।</p><a href="mailto:harmanbofficial@gmail.com" target="_blank" rel="noopener">Email <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://github.com/harmanD-MAX" target="_blank" rel="noopener">GitHub <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://www.linkedin.com/in/harmanp01" target="_blank" rel="noopener">LinkedIn <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="#home">Back to top ↑</a><small id=count></small></footer><script src="main.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Harmanpreet Singh — Software Engineer</title
+  ><meta name="theme-color" content="#090c12" /><link
+    rel="stylesheet"
+    href="/redesign/style.css"
+  />
+  <body id="home">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="logo" aria-label="Harmanpreet Singh home" href="#home"
+        ><svg
+          width="35"
+          height="30"
+          viewBox="0 0 35 30"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+        >
+          <path
+            d="M3 25 9 4 M14 25 20 4 M4 15 19 13 M32 6Q28 1 23 10T28 16Q33 20 20 25"
+          /></svg
+      ></a>
+      <nav>
+        <a href="#projects">Projects</a><a href="#experience">Experience</a
+        ><a href="#about">About</a><a href="#skills">Skills</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <h1>Harmanpreet Singh</h1>
+        <p>
+          I’m a software engineer studying computer science at the University of
+          Alberta. I build distributed services, schedulers, and storage systems
+          in Java, C++, Go, and Python.
+        </p>
+        <div class="actions">
+          <a
+            href="https://github.com/harmanD-MAX"
+            target="_blank"
+            rel="noopener"
+            >GitHub
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M3 13L13 3M4 3H13V12" /></svg></a
+          ><a
+            href="https://www.linkedin.com/in/harmanp01"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M3 13L13 3M4 3H13V12" /></svg></a
+          ><a href="mailto:harmanbofficial@gmail.com"
+            >Email
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M3 13L13 3M4 3H13V12" /></svg
+          ></a>
+        </div>
+      </div>
+      <section id="projects">
+        <div class="title">
+          <h2>Projects</h2>
+          <a
+            href="https://github.com/harmanD-MAX?tab=repositories"
+            target="_blank"
+            rel="noopener"
+            >All repositories
+            <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+              <path d="M3 13L13 3M4 3H13V12" /></svg
+          ></a>
+        </div>
+        <details class="project">
+          <summary>
+            <svg viewBox="0 0 24 24" stroke="#9dd3ab">
+              <path
+                d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3z M9 3v15M15 6v15"
+              /></svg
+            ><strong>GeoScope</strong><span>Location intelligence platform</span
+            ><small>1st place · Hackathon</small>
+          </summary>
+          <div class="info">
+            <img
+              loading="lazy"
+              src="/redesign/geoscope.webp"
+              alt="GeoScope preview"
+            />
+            <div>
+              <p>
+                Evaluates commercial sites using Google Maps Platform APIs and
+                scoring models for foot traffic, safety, competition, and
+                transit access. Includes 3D map visualizations and hourly
+                traffic trends.
+              </p>
+              <p class="tools">
+                Next.js 14 · TypeScript · Google Maps API · Three.js · Tailwind
+                CSS
+              </p>
+              <a
+                href="https://github.com/harmanD-MAX/GeoScope"
+                target="_blank"
+                rel="noopener"
+                >Repository
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+              <a
+                href="https://developers.google.com/profile/badges/events/gmp/hackathon/2025?u=110687617829643686175"
+                target="_blank"
+                rel="noopener"
+                >GMP Hackathon 2025 Winner
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+              <a
+                href="https://mapsplatform.google.com/awards/nominees/geoscope/"
+                target="_blank"
+                rel="noopener"
+                >GMP Awards Nominee
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <svg viewBox="0 0 24 24" stroke="#ffad71">
+              <path
+                d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13ZM15 9a3 3 0 1 0-6 0 3 3 0 0 0 6 0"
+              /></svg
+            ><strong>SpotMile</strong><span>Project in development</span
+            ><small>Ongoing</small>
+          </summary>
+          <div class="info">
+            <div>
+              <a href="https://github.com/harmanD-MAX/SpotMile"
+                >Repository
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg></a
+              ><a href="mailto:harmanbofficial@gmail.com?subject=Spot%20Mile"
+                >Ask about SpotMile
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <svg viewBox="0 0 24 24" stroke="#d9b5ff">
+              <path d="M2 10v4M6 6v12M10 2v20M14 7v10M18 4v16M22 10v4" /></svg
+            ><strong>Lyra</strong><span>AI vocal studio</span
+            ><small>Python</small>
+          </summary>
+          <div class="info">
+            <img loading="lazy" src="/redesign/lyra.webp" alt="Lyra preview" />
+            <div>
+              <p>
+                Corrects pitch and timing on vocal takes and renders them in a
+                trained voice via diffusion-based voice conversion. Exports
+                studio stems and MIDI, with a Voice Lab, Google sign-in library,
+                and low-resource Lite mode.
+              </p>
+              <p class="tools">
+                Python · Seed-VC (Diffusion) · RVC v2 · Whisper · Firebase Auth
+                · Cloudflare D1 · Cloudflare R2
+              </p>
+              <a
+                href="https://github.com/harmanD-MAX/Lyra"
+                target="_blank"
+                rel="noopener"
+                >Repository
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+              <a
+                href="mailto:harmanbofficial@gmail.com?subject=Lyra%20demo&body=Hi%20Harman%2C%20I%27d%20like%20to%20book%20a%20Lyra%20demo.%20My%20availability%20is%20"
+                >Book a demo
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <svg viewBox="0 0 24 24" stroke="#8cb9ff">
+              <path d="M3 5l8 7-8 7M13 19h9" /></svg
+            ><strong>ArenaNet</strong><span>Multiplayer game backend</span
+            ><small>C++20</small>
+          </summary>
+          <div class="info">
+            <img
+              loading="lazy"
+              src="/redesign/arenanet.webp"
+              alt="ArenaNet preview"
+            />
+            <div>
+              <p>
+                C++20 game backend for Unity and Godot covering login, friends,
+                parties, lobbies, and matchmaking. Built on Asio async TCP with
+                a custom binary protocol, PostgreSQL window-function ELO
+                rankings, and Redis online tokens.
+              </p>
+              <p class="tools">C++20 · Asio · TCP/IP · PostgreSQL · Redis</p>
+              <a
+                href="https://github.com/harmanD-MAX/ArenaNet"
+                target="_blank"
+                rel="noopener"
+                >Repository
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <svg viewBox="0 0 24 24" stroke="#91dfde">
+              <path d="M2 10L22 2l-8 20-3-9zM11 13L22 2" /></svg
+            ><strong>TripWise</strong><span>AI travel planner</span
+            ><small>Java</small>
+          </summary>
+          <div class="info">
+            <img
+              loading="lazy"
+              src="/redesign/tripwise.webp"
+              alt="TripWise preview"
+            />
+            <div>
+              <p>
+                Builds day-by-day itineraries from a destination, budget, and
+                travel style. Uses a TSP solver over OSRM for route
+                optimization, local-currency budget forecasts, issue flagging,
+                and an in-app assistant.
+              </p>
+              <p class="tools">
+                Spring Boot 3 · Next.js 16 · Spring AI · PostgreSQL · AWS · OSRM
+                · Clerk
+              </p>
+              <a
+                href="https://github.com/harmanD-MAX/TripWise"
+                target="_blank"
+                rel="noopener"
+                >Repository
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <svg viewBox="0 0 24 24" stroke="#ffa6b6">
+              <path
+                d="M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0M21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0"
+              /></svg
+            ><strong>Echo</strong><span>Music streaming app</span
+            ><small>React</small>
+          </summary>
+          <div class="info">
+            <img loading="lazy" src="/redesign/echo.webp" alt="Echo preview" />
+            <div>
+              <p>
+                Web music player backed by the YouTube catalog with search,
+                playlists, likes, and share codes. Features a real-time canvas
+                audio visualizer, Google sign-in, and Firestore-synced playback
+                history.
+              </p>
+              <p class="tools">
+                React 18 · Tailwind CSS · Firebase · Framer Motion · YouTube
+                Data API · ReactPlayer
+              </p>
+              <a
+                href="https://github.com/harmanD-MAX/Echo"
+                target="_blank"
+                rel="noopener"
+                >Repository
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <svg viewBox="0 0 24 24" stroke="#879cff">
+              <path d="M12 2L2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10" /></svg
+            ><strong>Blueprint</strong
+            ><span>Repository architecture analyzer</span><small>.NET</small>
+          </summary>
+          <div class="info">
+            <img
+              loading="lazy"
+              src="/redesign/blueprint.webp"
+              alt="Blueprint preview"
+            />
+            <div>
+              <p>
+                Analyzes any GitHub repository to generate dependency graphs,
+                technical debt audits, and REST endpoint maps across ASP.NET
+                Core, Spring Boot, Express, Flask, and FastAPI using
+                LibGit2Sharp, Gemini, and Cytoscape.js.
+              </p>
+              <p class="tools">
+                .NET 10 · React 19 · Gemini AI · Astra DB · SignalR · Hangfire
+              </p>
+              <a
+                href="https://github.com/harmanD-MAX/Blueprint"
+                target="_blank"
+                rel="noopener"
+                >Repository
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+        <details class="project">
+          <summary>
+            <svg viewBox="0 0 24 24" stroke="#ffdc89">
+              <path
+                d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 14q4 6 8 0M9 9v1M15 9v1"
+              /></svg
+            ><strong>Mood Tracker</strong><span>Android social app</span
+            ><small>Android</small>
+          </summary>
+          <div class="info">
+            <img
+              loading="lazy"
+              src="/redesign/mood.webp"
+              alt="Mood Tracker preview"
+            />
+            <div>
+              <p>
+                University team-built Android application for logging mood
+                entries with locations, timeline views, interactive maps, and a
+                social feed synced in real time through Firebase.
+              </p>
+              <p class="tools">
+                Java · Android Studio · Firebase · Google Maps API · Spotify API
+              </p>
+              <a
+                href="https://github.com/cmput301-w25/project-team_16"
+                target="_blank"
+                rel="noopener"
+                >Repository
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section id="experience">
+        <h2>Experience</h2>
+        <article>
+          <div>
+            <small>Oct 2026 – Present</small>
+            <h3>Meshery (CNCF)</h3>
+            Open-source contributor
+          </div>
+          <div>
+            <img width="50" src="/redesign/meshery.svg" alt="" />
+            <p>
+              Contributing across the Go server and React UI for Meshery, the
+              CNCF cloud-native infrastructure manager.
+            </p>
+            <ul>
+              <li>
+                Added timeout bounds and context propagation to Kubernetes
+                cluster discovery so unreachable clusters fail cleanly instead
+                of hanging (<a
+                  href="https://github.com/meshery/meshery/pull/23812"
+                  target="_blank"
+                  rel="noopener"
+                  >#23812
+                  <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                    <path d="M3 13L13 3M4 3H13V12" /></svg></a
+                >).
+              </li>
+              <li>
+                Deduplicated connection transfer lists and fixed
+                active-environment state tracking in the Meshery UI (<a
+                  href="https://github.com/meshery/meshery/pull/23820"
+                  target="_blank"
+                  rel="noopener"
+                  >#23820
+                  <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                    <path d="M3 13L13 3M4 3H13V12" /></svg></a
+                >).
+              </li>
+            </ul>
+            <details>
+              <summary>Merged pull requests (3)</summary>
+              <input
+                type="search"
+                placeholder="Filter pull requests"
+                aria-label="Filter pull requests"
+              /><button class="sort">Newest ↓</button>
+              <div>
+                <div class="pr">
+                  <a
+                    href="https://github.com/meshery/meshery/pull/23820"
+                    target="_blank"
+                    rel="noopener"
+                    >[UI] Deduplicate connection transfer lists and fix active
+                    environment… · #23820
+                    <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                      <path d="M3 13L13 3M4 3H13V12" /></svg
+                  ></a>
+                  <p>Nov 17, 2026 · component/ui</p>
+                </div>
+                <div class="pr">
+                  <a
+                    href="https://github.com/meshery/meshery/pull/23812"
+                    target="_blank"
+                    rel="noopener"
+                    >[Server] Add timeout bounds and context propagation for
+                    Kubernetes cluster discovery · #23812
+                    <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                      <path d="M3 13L13 3M4 3H13V12" /></svg
+                  ></a>
+                  <p>Nov 16, 2026 · component/server</p>
+                </div>
+                <div class="pr">
+                  <a
+                    href="https://github.com/meshery/meshery/pull/23263"
+                    target="_blank"
+                    rel="noopener"
+                    >[Server] Exclude soft-deleted connections and mappings in
+                    GetEnvironmentConnections · #23263
+                    <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                      <path d="M3 13L13 3M4 3H13V12" /></svg
+                  ></a>
+                  <p>Nov 11, 2026 · component/server</p>
+                </div>
+              </div>
+              <p hidden>No matching pull requests</p>
+              <a
+                href="https://github.com/pulls?q=is%3Apr%20author%3AharmanD-MAX%20org%3Ameshery"
+                target="_blank"
+                rel="noopener"
+                >All on GitHub
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+            </details>
+          </div>
+        </article>
+        <article>
+          <div>
+            <small>Jan 2026 – Present</small>
+            <h3>Volcano-sh (CNCF)</h3>
+            Open-source contributor
+          </div>
+          <div>
+            <img width="50" src="/redesign/volcano.svg" alt="" />
+            <p>
+              Contributing Go fixes and tests to Volcano-sh, a CNCF batch
+              scheduling engine for high-performance computing.
+            </p>
+            <ul>
+              <li>
+                Root-caused a Redis pipeline failure under LRU memory pressure
+                that silently aborted GC batches to premature redis.Nil returns,
+                and added a miniredis regression test (<a
+                  href="https://github.com/volcano-sh/agentcube/pull/281"
+                  target="_blank"
+                  rel="noopener"
+                  >PR #281
+                  <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                    <path d="M3 13L13 3M4 3H13V12" /></svg></a
+                >).
+              </li>
+              <li>
+                Fixed container startup failures in non-default workspaces (<a
+                  href="https://github.com/volcano-sh/agentcube/pull/274"
+                  target="_blank"
+                  rel="noopener"
+                  >PR #274
+                  <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                    <path d="M3 13L13 3M4 3H13V12" /></svg></a
+                >).
+              </li>
+              <li>
+                Separated test fixtures from workflow examples across the E2E
+                scheduling test suite (<a
+                  href="https://github.com/volcano-sh/kthena/pull/795"
+                  target="_blank"
+                  rel="noopener"
+                  >PR #795
+                  <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                    <path d="M3 13L13 3M4 3H13V12" /></svg></a
+                >).
+              </li>
+            </ul>
+            <details>
+              <summary>Merged pull requests (5)</summary>
+              <input
+                type="search"
+                placeholder="Filter pull requests"
+                aria-label="Filter pull requests"
+              /><button class="sort">Newest ↓</button>
+              <div>
+                <div class="pr">
+                  <a
+                    href="https://github.com/volcano-sh/agentcube/pull/343"
+                    target="_blank"
+                    rel="noopener"
+                    >fix(agentd): use custom idle timeout annotation for garbage
+                    collection · #343
+                    <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                      <path d="M3 13L13 3M4 3H13V12" /></svg
+                  ></a>
+                  <p>May 25, 2026 · kind/bug / lgtm / approved</p>
+                </div>
+                <div class="pr">
+                  <a
+                    href="https://github.com/volcano-sh/agentcube/pull/341"
+                    target="_blank"
+                    rel="noopener"
+                    >fix(router): correct HTTP status comment in server.go ·
+                    #341
+                    <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                      <path d="M3 13L13 3M4 3H13V12" /></svg
+                  ></a>
+                  <p>May 19, 2026 · lgtm / approved / kind/cleanup</p>
+                </div>
+                <div class="pr">
+                  <a
+                    href="https://github.com/volcano-sh/agentcube/pull/274"
+                    target="_blank"
+                    rel="noopener"
+                    >fix: create workspace directory at startup and default
+                    execution dir to workspace · #274
+                    <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                      <path d="M3 13L13 3M4 3H13V12" /></svg
+                  ></a>
+                  <p>Apr 16, 2026 · kind/bug / lgtm / approved</p>
+                </div>
+                <div class="pr">
+                  <a
+                    href="https://github.com/volcano-sh/agentcube/pull/281"
+                    target="_blank"
+                    rel="noopener"
+                    >fix: skip redis.Nil in pipeline Exec to prevent GC batch
+                    abort on orphaned zset entries · #281
+                    <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                      <path d="M3 13L13 3M4 3H13V12" /></svg
+                  ></a>
+                  <p>Apr 16, 2026 · kind/bug / lgtm / approved</p>
+                </div>
+                <div class="pr">
+                  <a
+                    href="https://github.com/volcano-sh/kthena/pull/795"
+                    target="_blank"
+                    rel="noopener"
+                    >test: add testdata dir under test/e2e/router for E2E tests
+                    · #795
+                    <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                      <path d="M3 13L13 3M4 3H13V12" /></svg
+                  ></a>
+                  <p>Mar 3, 2026 · kind/documentation / lgtm / approved</p>
+                </div>
+              </div>
+              <p hidden>No matching pull requests</p>
+              <a
+                href="https://github.com/pulls?q=is%3Apr%20author%3Ahrmn3s%20org%3Avolcano-sh"
+                target="_blank"
+                rel="noopener"
+                >All on GitHub
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                  <path d="M3 13L13 3M4 3H13V12" /></svg
+              ></a>
+            </details>
+          </div>
+        </article>
+        <article>
+          <div>
+            <small>Jan 2026 – Apr 2026</small>
+            <h3>La Connexional</h3>
+            Software engineering intern
+          </div>
+          <div>
+            <a
+              href="https://certificates.laconnexional.com/en/verify/28092057714046?ref=email"
+              target="_blank"
+              rel="noopener"
+              >Verified certificate
+              <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+            <p>
+              Built and maintained backend APIs for UNTAPPED, a production
+              platform serving 500+ users across Alberta.
+            </p>
+            <ul>
+              <li>
+                Implemented endpoints for authentication, OAuth login, password
+                resets, profile management, payment tracking, and invoicing.
+              </li>
+              <li>
+                Added event hooks, scheduled reminders, and idempotent payment
+                processing backed by integration tests.
+              </li>
+              <li>
+                Shipped releases end to end with Docker, Git, and CI/CD
+                pipelines.
+              </li>
+            </ul>
+          </div>
+        </article>
+      </section>
+      <section id="about">
+        <h2>About</h2>
+        <div class="grid">
+          <div>
+            <small>BSc Computer Science · University of Alberta</small>
+            <h3>Backend systems</h3>
+            <p>
+              I focus on the parts of software that run behind the interface:
+              API boundaries, job queues, cluster tooling, and storage layers
+              that remain predictable under real load.
+            </p>
+            <p>
+              I'm in my final year. I’m available for backend, distributed
+              systems, or cloud infrastructure internships in summer 2027.
+            </p>
+            <a
+              href="mailto:harmanbofficial@gmail.com"
+              target="_blank"
+              rel="noopener"
+              >Email me
+              <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+                <path d="M3 13L13 3M4 3H13V12" /></svg
+            ></a>
+          </div>
+          <div>
+            <b>Java</b>
+            <p>
+              REST APIs built with Spring Boot and Spring AI, plus a team-built
+              Android application with unit and UI test coverage.
+            </p>
+            <b>C++20</b>
+            <p>
+              ArenaNet async TCP server on Asio with matchmaking, binary
+              framing, and PostgreSQL ELO rankings.
+            </p>
+            <b>Go</b>
+            <p>
+              Cluster discovery timeouts in Meshery and Redis pipeline fixes in
+              Volcano.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="skills">
+        <h2>Skills</h2>
+        <article>
+          <b>Languages</b>
+          <div>
+            Java　·　C++　·　Go　·　Python　·　TypeScript　·　JavaScript　·　SQL
+          </div>
+        </article>
+        <article>
+          <b>Systems & data</b>
+          <div>
+            Distributed systems　·　REST
+            APIs　·　PostgreSQL　·　MySQL　·　Redis　·　MongoDB
+          </div>
+        </article>
+        <article>
+          <b>Cloud & DevOps</b>
+          <div>
+            Kubernetes　·　Docker　·　AWS　·　Azure　·　Firebase　·　Cloudflare　·　CI/CD　·　GitHub
+            Actions　·　Linux　·　Git
+          </div>
+        </article>
+        <article>
+          <b>Frameworks & AI</b>
+          <div>
+            Spring Boot　·　.NET / ASP.NET
+            Core　·　Node.js　·　Express　·　React　·　Next.js　·　Android　·　Gemini　·　Spring
+            AI　·　LLMs　·　Diffusion models
+          </div>
+        </article>
+        <article>
+          <b>Engineering practice</b>
+          <div>
+            Code reviews　·　Unit and E2E testing　·　Debugging　·　Agile /
+            Scrum
+          </div>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <p lang="hi">
+        हारने का डर और जीतने की उम्मीद... इन दोनों के बीच जो एक टेंशन वाला वक़्त होता है
+        ना... कमाल का होता है।
+      </p>
+      <a href="mailto:harmanbofficial@gmail.com" target="_blank" rel="noopener"
+        >Email
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+          <path d="M3 13L13 3M4 3H13V12" /></svg></a
+      ><a href="https://github.com/harmanD-MAX" target="_blank" rel="noopener"
+        >GitHub
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+          <path d="M3 13L13 3M4 3H13V12" /></svg></a
+      ><a
+        href="https://www.linkedin.com/in/harmanp01"
+        target="_blank"
+        rel="noopener"
+        >LinkedIn
+        <svg class="arrow" aria-hidden="true" viewBox="0 0 16 16">
+          <path d="M3 13L13 3M4 3H13V12" /></svg></a
+      ><a href="#home">Back to top ↑</a><small id="count"></small>
+    </footer>
+    <script src="/redesign/main.js"></script>
+  </body>
+</html>
